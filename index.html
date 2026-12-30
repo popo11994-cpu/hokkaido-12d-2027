@@ -1018,6 +1018,12 @@
     color: #9a3412;
   }
 
+
+  /* === Stays Layout Badges (1廳2房 vs 訂2間房) === */
+  .s-badge-layout-2ldk { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+  .s-badge-layout-2rooms { background: #eef2ff; color: #3730a3; border: 1px solid #a5b4fc; }
+  .s-badge-layout-1room { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
 </style>
 </head>
 <body>
@@ -2381,19 +2387,13 @@
 </section>
 <section class="view-panel" id="tab-stays">
 <div class="section-card">
-<h2>🏨 住宿考慮名單（4 大 1 幼｜單間 4 人房・獨棟・公寓）</h2>
-<div class="stays-intro-note">整理 9 站（11 晚）經網路評價篩選並遞補後的 ，涵蓋 、 與 。每間卡片整合 ，並內建 （其中 22 間已滿 5 張以上），點擊照片即可放大瀏覽。</div><div class="stays-excluded-note"><strong>🚫 網路評價過低已自動排除（3 間）</strong>｜篩選門檻：飯店／旅館 Google &lt; 4.0/5 或 Booking &lt; 8.0/10；Airbnb &lt; 4.60/5 且 Google &lt; 4.0/5。<ul class="stays-excluded-list"><li><strong>N1｜Petit Hotel Gracey Tomamu</strong>：Google 3.6/5（247 則）、Booking 7.4/10（107 則）；22:00 後無人值班且 Wi-Fi 受限。</li><li><strong>N7｜The VILLA ABASHIRI</strong>：Airbnb 4.47/5（73 則）、Google 3.0/5（2 則）；室內有炭煙味、上下舖不利 2 歲幼童且距超商 25 分鐘。</li><li><strong>N8｜層雲峽 朝陽渡假飯店</strong>：Google 3.9/5（約 2,800 則）、Japanican 3.9/5（504 則）；大樣本低於 4.0，館體偏舊且幼兒餐食與取餐動線評價較弱。</li></ul></div>
+<h2>🏨 住宿考慮名單（4 大 1 幼｜優先 1 廳 2 房・無則訂 2 間房）</h2>
+<div class="stays-intro-note">整理 9 站（11 晚）經網路評價篩選並依原則重新整理的 ：其中 、（已同步調整為 2 房總價區間）、1 間為單一通舖備選。每間皆含實測網路評分、避雷重點與 （其中 22 間已滿 5 張以上，點擊可放大）。</div><div class="stays-excluded-note"><strong>🚫 已自動排除的住宿（4 間）</strong><ul class="stays-excluded-list"><li><strong>N1｜Petit Hotel Gracey Tomamu</strong>：Google 3.6/5（247 則）、Booking 7.4/10（107 則）；評分過低、22:00 後無人值班。</li><li><strong>N3｜Akan Terrace</strong>：1 廳 15 房（15–30 人團體包棟，¥110,000 起）、無餐廳無備品，房間數過多且極不划算。</li><li><strong>N7｜The VILLA ABASHIRI</strong>：Airbnb 4.47/5（73 則）、Google 3.0/5（2 則）；評分偏低、室內炭煙味且上下舖不利幼童。</li><li><strong>N8｜層雲峽 朝陽渡假飯店</strong>：Google 3.9/5（約 2,800 則）、Japanican 3.9/5（504 則）；大樣本低於 4.0，館體偏舊。</li></ul></div>
 <div class="stays-summary-bar" id="staysSummaryBar">
 <div>已選站點：<strong id="staysPickCount">0 / 9</strong>（每站最多可標記 1 間作為首選，紀錄自動儲存在此瀏覽器）</div>
 <div>預估總房費：<strong id="staysPickTotal">NT$0</strong></div>
 </div>
-<div class="stays-filter-row" id="staysTypeFilters">
-<button class="stays-chip type-chip active" data-type="all" onclick="filterStaysType('all')">全部類型</button>
-<button class="stays-chip type-chip" data-type="hotel" onclick="filterStaysType('hotel')">飯店 4 人房</button>
-<button class="stays-chip type-chip" data-type="villa" onclick="filterStaysType('villa')">獨棟・民宿・公寓</button>
-<button class="stays-chip type-chip" data-type="airbnb" onclick="filterStaysType('airbnb')">純 Airbnb</button>
-<button class="stays-chip type-chip" data-type="core" onclick="filterStaysType('core')">僅看核心區 (≤15分)</button>
-<button class="stays-chip type-chip" data-type="highrated" onclick="filterStaysType('highrated')">⭐ 僅看極高評／高評</button></div>
+<div class="stays-filter-row" id="staysTypeFilters"><button class="stays-chip type-chip active" data-type="all" onclick="filterStaysType('all')">全部 (28)</button><button class="stays-chip type-chip" data-type="2rooms" onclick="filterStaysType('2rooms')">🛏️ 改訂 2 間房</button><button class="stays-chip type-chip" data-type="highrated" onclick="filterStaysType('highrated')">⭐ 極高評／高評</button></div>
 <div class="stays-filter-row" id="staysStopFilters">
 <button class="stays-chip active" data-stop="all" onclick="filterStaysStop('all')">全部站點 (9)</button><button class="stays-chip" data-stop="n1" onclick="filterStaysStop('n1')">N1 星野</button><button class="stays-chip" data-stop="n2" onclick="filterStaysStop('n2')">N2 十勝川</button><button class="stays-chip" data-stop="n3" onclick="filterStaysStop('n3')">N3 阿寒湖</button><button class="stays-chip" data-stop="n4" onclick="filterStaysStop('n4')">N4 屈斜路湖</button><button class="stays-chip" data-stop="n56" onclick="filterStaysStop('n56')">N5–6 知床</button><button class="stays-chip" data-stop="n7" onclick="filterStaysStop('n7')">N7 網走</button><button class="stays-chip" data-stop="n8" onclick="filterStaysStop('n8')">N8 層雲峽</button><button class="stays-chip" data-stop="n9" onclick="filterStaysStop('n9')">N9 富良野</button><button class="stays-chip" data-stop="n1011" onclick="filterStaysStop('n1011')">N10–11 札幌</button>
 </div>
@@ -2404,17 +2404,17 @@
 <span class="stay-stop-meta">2027/06/20 (日) · 1 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="false" data-max="20000" data-min="14000" data-stay-id="n1-tower" data-stop="n1" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="false" data-layout="2rooms" data-max="20000" data-min="14000" data-stay-id="n1-tower" data-stop="n1" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n1-tower"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">星野 TOMAMU The Tower</div>
-<div class="stay-price est">預估 NT$14,000–20,000</div>
-<p class="stay-desc">家庭四人房 58㎡（4 張低床、雙衛浴，≤6歲免費）。</p>
+<div class="stay-price est">預估 NT$14,000–20,000（2 間雙人房）</div>
+<p class="stay-desc">【改訂 2 間雙床房】無 1 廳 2 房隔間，改訂 2 間雙人房（2 大＋2 大 1 幼，≤6 歲不佔床免費，雙衛浴更自在）。</p>
 <div class="stay-drive-note">🚗 園區內 0 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-mid">★ 中上</span><span class="stay-rating-scores">Google 4.1/5 (6.5K) · Agoda 8.5/10 (450) · 樂天 4.12/5 · Jalan 4.1/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>度假村正中央連通 Hotalu Street、早餐評價高（Jalan 4.5）、免費平面停車 300 格無車高問題。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>客房偏舊隔音一般、尖峰早餐需排隊、去微笑海灘須搭接駁車；建議選低床家庭房。</div></div>
 </div>
 <div class="stay-actions">
@@ -2425,17 +2425,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="false" data-max="42539" data-min="40566" data-stay-id="n1-risonare" data-stop="n1" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="false" data-layout="2rooms" data-max="52000" data-min="42000" data-stay-id="n1-risonare" data-stop="n1" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n1-risonare"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">RISONARE Tomamu</div>
-<div class="stay-price">實時 NT$40,566–42,539</div>
-<p class="stay-desc">Suite Quad 120㎡（按摩浴缸、三溫暖）。</p>
+<div class="stay-price">預估 NT$42,000–52,000（2 間套房）</div>
+<p class="stay-desc">【改訂 2 間 100㎡ 套房】原 Suite 120㎡ 僅 1 開放臥室，改訂 2 間套房享雙獨立臥室、雙按摩浴缸與桑拿。</p>
 <div class="stay-drive-note">🚗 園區內 0 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-mid">★ 中上</span><span class="stay-rating-scores">Google 4.3/5 (2.5K) · 樂天 4.42/5 (204) · Trip 8.4/10 · Jalan 3.9/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>全室 100㎡ 以上雙臥室套房配按摩浴缸與桑拿、雲海纜車住客優先接駁、免費平面停車。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>硬體老化與房價有落差（Jalan 3.9）、位於園區高處外出用餐與玩水皆需等接駁車。</div></div>
 </div>
 <div class="stay-actions">
@@ -2446,19 +2446,18 @@
 </div>
 </div>
 </article>
-
-<article class="stay-item" data-core="true" data-highrated="true" data-max="27567" data-min="14778" data-stay-id="n1-club-med-tomamu" data-stop="n1" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="27567" data-min="14778" data-stay-id="n1-club-med-tomamu" data-stop="n1" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n1-club-med-tomamu"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 <span class="s-badge" style="background:#dcfce7;color:#166534;">✨ 高評遞補</span>
 </div>
 <div class="stay-name">Club Med 渡假村 Tomamu 北海道</div>
-<div class="stay-price est">預估 NT$14,778–27,567（全包式）</div>
-<p class="stay-desc">Large Family Superior 64㎡／Family Suite（最多 5 人同室，含三餐酒水、雲海纜車與微笑海灘）。</p>
+<div class="stay-price est">預估 NT$14,778–27,567（2 房全包式）</div>
+<p class="stay-desc">【改訂 2 間雙人房／可申請連通房】採人頭計費全包式（含三餐酒水、雲海纜車與微笑海灘），2 房總價與家庭房相近。</p>
 <div class="stay-drive-note">🚗 距星野 The Tower 4 分（1.3 km）· 步行 3–5 分達雲海纜車</div>
 <div class="stay-review-box">
 <div class="stay-rating-line">
@@ -2483,17 +2482,17 @@
 <span class="stay-stop-meta">2027/06/21 (一) · 1 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="true" data-max="21747" data-min="16411" data-stay-id="n2-kangetsuen" data-stop="n2" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="23500" data-min="17200" data-stay-id="n2-kangetsuen" data-stop="n2" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n2-kangetsuen"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">十勝川溫泉 觀月苑</div>
-<div class="stay-price">實時 NT$16,411–21,747</div>
-<p class="stay-desc">白百合 60㎡／和室（1泊2食，2歲約 ¥2,700）。</p>
+<div class="stay-price">推估 NT$17,200–23,500（2 房一泊二食）</div>
+<p class="stay-desc">【改訂 2 間雙人和洋室／和室】人頭計費一泊二食（2 大＋2 大 1 幼，2 歲約 ¥2,700），2 房隱私更佳。</p>
 <div class="stay-drive-note">🚗 溫泉街核心</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.1/5 (2.0K) · Agoda 8.6/10 · 樂天 4.45/5 (2.1K) · Jalan 4.5/5 (3.1K)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>十勝川植物性美人湯與庭園露天風呂極受好評、免費停車 100 格、步行 5 分內有超商。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>未翻新基本和室偏舊，自助餐品項偏日式精簡；建議優先選翻新和洋室或露台房。</div></div>
 </div>
 <div class="stay-actions">
@@ -2504,17 +2503,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="false" data-highrated="true" data-max="11025" data-min="7872" data-stay-id="n2-feriendorf" data-stop="n2" data-type="villa">
+<article class="stay-item" data-core="false" data-highrated="true" data-layout="2ldk" data-max="11025" data-min="7872" data-stay-id="n2-feriendorf" data-stop="n2" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n2-feriendorf"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 3 房</span>
 <span class="s-badge s-badge-villa">獨棟・民宿</span>
 <span class="s-badge s-badge-far">需留意車程</span>
 </div>
 <div class="stay-name">中札內 Feriendorf</div>
 <div class="stay-price">實時 NT$7,872–11,025</div>
-<p class="stay-desc">100㎡ 德式獨棟小屋，距離十勝川與帶廣市區偏遠。</p>
+<p class="stay-desc">【1 廳 3 房獨棟】100㎡ 德式獨棟木屋（1F 50㎡ 客廳廚房＋2F 3 間獨立臥室），空間寬敞但距十勝川偏遠。</p>
 <div class="stay-drive-note far">🚗 ⚠️ 偏遠：距十勝川 44 分（40.6 km）／帶廣站 36 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.2/5 (353) · 樂天 4.55/5 (386) · Jalan 4.3/5 (543)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>德式森林獨棟空間大（3 房）、車停木屋旁極方便、2022 年新開天然溫泉與露台 BBQ 評價佳。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>6 月底森林蚊蟲多、2F 臥室樓梯偏陡（帶 2 歲幼童需緊盯）、不提供睡衣且 20:00 前須入住。</div></div>
 </div>
 <div class="stay-actions">
@@ -2525,19 +2524,18 @@
 </div>
 </div>
 </article>
-
-<article class="stay-item" data-core="true" data-highrated="true" data-max="18189" data-min="14738" data-stay-id="n2-tokachigawa-daiichi" data-stop="n2" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="20500" data-min="15800" data-stay-id="n2-tokachigawa-daiichi" data-stop="n2" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n2-tokachigawa-daiichi"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 <span class="s-badge" style="background:#dcfce7;color:#166534;">✨ 高評遞補</span>
 </div>
 <div class="stay-name">十勝川溫泉 第一飯店（豐洲亭・豆陽亭）</div>
-<div class="stay-price est">實價推估 NT$14,738–18,189（一泊二食）</div>
-<p class="stay-desc">推薦「豆陽亭」（認證歡迎嬰兒旅館）和室／和洋室（4 大 1 幼同室；2 歲不佔床 ¥4,400 含自助餐）。</p>
+<div class="stay-price est">推估 NT$15,800–20,500（2 房一泊二食）</div>
+<p class="stay-desc">【改訂 2 間豆陽亭雙人房】認證歡迎嬰兒館、人頭計費一泊二食（2 大＋2 大 1 幼，2 歲不佔床 ¥4,400 含自助餐）。</p>
 <div class="stay-drive-note">🚗 十勝川溫泉核心 2 分（0.7 km）</div>
 <div class="stay-review-box">
 <div class="stay-rating-line">
@@ -2562,17 +2560,17 @@
 <span class="stay-stop-meta">2027/06/22 (二) · 1 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="true" data-max="22089" data-min="19784" data-stay-id="n3-tsuruga" data-stop="n3" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="24500" data-min="20800" data-stay-id="n3-tsuruga" data-stop="n3" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n3-tsuruga"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">阿寒遊久之里 鶴雅</div>
-<div class="stay-price">實時 NT$19,784–22,089</div>
-<p class="stay-desc">本館和室／和洋室（1–5歲 ¥1,100+¥2,200）。</p>
+<div class="stay-price">推估 NT$20,800–24,500（2 房一泊二食）</div>
+<p class="stay-desc">【改訂 2 間雙人房】本館／Wings 館人頭計費一泊二食（2 大＋2 大 1 幼，1–5 歲 ¥1,100+¥2,200），兩房互不干擾。</p>
 <div class="stay-drive-note">🚗 湖畔核心 0 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.3/5 (3.5K) · Booking 8.6/10 (893) · 樂天 4.45/5 · Jalan 4.6/5 (3.9K)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>道東代表級溫泉（1F 庭園＋8F 展望露天風呂）、自助早晚餐極豐盛、≤6 歲幼兒泡湯友善。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>免費停車場不在館旁（須正門卸行李再搭 5 分鐘接駁車）、19:00 前未入住恐無法用晚餐、禁刺青。</div></div>
 </div>
 <div class="stay-actions">
@@ -2583,38 +2581,18 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="false" data-max="22330" data-min="22330" data-stay-id="n3-akanterrace" data-stop="n3" data-type="villa">
-<div class="stay-gallery-wrap" data-gallery-id="n3-akanterrace"></div>
-<div class="stay-body-pad">
-<div>
-<div class="stay-badges">
-<span class="s-badge s-badge-villa">獨棟・民宿</span>
-<span class="s-badge s-badge-core">核心區</span>
-</div>
-<div class="stay-name">Akan Terrace</div>
-<div class="stay-price est">預估約 NT$22,330（¥110,000）</div>
-<p class="stay-desc">阿寒湖溫泉街包棟別墅。</p>
-<div class="stay-drive-note">🚗 溫泉街內 0 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-sample">★ 樣本極少</span><span class="stay-rating-scores">Google 5.0/5 (僅 7 則，OTA 無公開評分)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>鶴雅集團整棟包棟（15 房）附天然溫泉與交誼廳，可付費預約使用鄰近鶴雅大浴場。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>定位為 15–30 人團體包棟，6 月旺季 10 人以下 ¥110,000 起不划算、無餐廳無備品且無無障礙動線。</div></div>
-</div>
-<div class="stay-actions">
-<div>
-<a class="stay-link-btn" href="https://www.akanterrace.com/" rel="noopener" target="_blank">官網 →</a>
-</div>
-<button class="stay-pick-btn" onclick="toggleStayPick('n3-akanterrace', 'n3')" type="button">☆ 選這間</button>
-</div>
-</div>
-</article>
-<article class="stay-item" data-core="false" data-highrated="true" data-max="9100" data-min="5100" data-stay-id="n3-aioi" data-stop="n3" data-type="airbnb">
+
+<article class="stay-item" data-core="false" data-highrated="true" data-layout="2ldk" data-max="9100" data-min="5100" data-stay-id="n3-aioi" data-stop="n3" data-type="airbnb">
 <div class="stay-gallery-wrap" data-gallery-id="n3-aioi"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房</span>
 <span class="s-badge s-badge-airbnb">純Airbnb</span>
 <span class="s-badge s-badge-warn">需留意車程</span>
 </div>
 <div class="stay-name">Aioi House（道之驛相生）</div>
 <div class="stay-price est">同區推估 NT$5,100–9,100（約 ¥25,000–45,000）</div>
-<p class="stay-desc">2 房（上限 4 人，需事先確認 2 歲幼兒可否入住）。</p>
+<p class="stay-desc">【1 廳 2 房】50㎡ 翻新獨棟（客廳＋2 間獨立臥室；上限標 4 人，預訂前需確認 2 歲幼兒入住規定）。</p>
 <div class="stay-drive-note">🚗 ⚠️ 稍遠：距阿寒湖 21 分（19.7 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Airbnb 4.90/5 (62 則，旅客最愛・超讚房東)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>50㎡ 翻新整潔安靜（2 臥室）、冷氣＋洗衣機＋廚房齊全、門口免費停車、房東回覆快。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>周邊零超商餐廳、同時開多電器易跳電、入夜山路無燈易遇梅花鹿；上限標 4 人須先確認 2 歲幼童規定。</div></div>
 </div>
 <div class="stay-actions">
@@ -2625,17 +2603,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="false" data-highrated="true" data-max="19300" data-min="12200" data-stay-id="n3-tsukushi" data-stop="n3" data-type="villa">
+<article class="stay-item" data-core="false" data-highrated="true" data-layout="2ldk" data-max="19300" data-min="12200" data-stay-id="n3-tsukushi" data-stop="n3" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n3-tsukushi"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房+</span>
 <span class="s-badge s-badge-villa">獨棟・民宿</span>
 <span class="s-badge s-badge-far">需留意車程</span>
 </div>
 <div class="stay-name">Tsukushi Village（鶴居村）</div>
 <div class="stay-price est">預估 NT$12,200–19,300</div>
-<p class="stay-desc">鶴居村獨棟別墅，往返阿寒湖車程長。</p>
+<p class="stay-desc">【1 廳 2 房+ 雙衛浴】鶴居村 2019 年獨棟別墅（獨立客餐廳＋多臥室＋雙衛浴），惟往返阿寒湖車程逾 1 小時。</p>
 <div class="stay-drive-note far">🚗 ⚠️ 太遠：距阿寒湖 1 小時（56.9 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.7/5 (32) · Booking 9.6/10 (67 則｜清潔 10.0／舒適 9.9)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>2019 年開業獨棟別墅清潔度滿分、配雙衛浴＋廚房＋洗衣機＋檜木浴池，附設餐廳水準極高。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>距阿寒湖車程逾 1 小時、15:00–18:00 限時入住、錯層階梯須看顧幼童、車機導航易誤導須用 Google Maps。</div></div>
 </div>
 <div class="stay-actions">
@@ -2654,17 +2632,17 @@
 <span class="stay-stop-meta">2027/06/23 (三) · 1 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="false" data-max="16000" data-min="13200" data-stay-id="n4-prince" data-stop="n4" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="false" data-layout="2rooms" data-max="18000" data-min="14000" data-stay-id="n4-prince" data-stop="n4" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n4-prince"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">屈斜路湖王子大飯店</div>
-<div class="stay-price est">預估 NT$13,200–16,000</div>
-<p class="stay-desc">家庭四人房 4 常設床（≤3歲食宿全免）。</p>
+<div class="stay-price est">推估 NT$14,000–18,000（2 間湖景房）</div>
+<p class="stay-desc">【改訂 2 間面湖雙床房】無 1 廳 2 房格局，改訂 2 間湖景雙床房（2 大＋2 大 1 幼，≤3 歲食宿全免，享雙衛浴）。</p>
 <div class="stay-drive-note">🚗 距砂湯約 10 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-mid">★ 中上</span><span class="stay-rating-scores">Google 4.0/5 (2.1K) · Booking 8.0/10 (320) · 樂天 4.14/5 · Jalan 4.0/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>屈斜路湖畔第一排全室面湖、189 格免費平面車位、有 4 床家庭房與電梯、早餐評價不錯。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>建物與家具明顯老舊、床邊插座少、大浴場偏小、周邊無超商且晚餐自助餐價高易排隊。</div></div>
 </div>
 <div class="stay-actions">
@@ -2675,17 +2653,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="false" data-max="20097" data-min="20097" data-stay-id="n4-wakkanupuri" data-stop="n4" data-type="villa">
+<article class="stay-item" data-core="true" data-highrated="false" data-layout="2ldk" data-max="20097" data-min="20097" data-stay-id="n4-wakkanupuri" data-stop="n4" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n4-wakkanupuri"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 3 房</span>
 <span class="s-badge s-badge-villa">獨棟・民宿</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">Wakkanupuri Fure</div>
 <div class="stay-price est">預估 2人起 NT$20,097+（4大另計）</div>
-<p class="stay-desc">100㎡ 湖畔獨棟，附私人源泉溫泉。</p>
+<p class="stay-desc">【1 廳 3 房獨棟】100㎡ 二層湖畔獨棟（客廳＋2 洋室＋和室），附 24 小時私人源泉赤湯。</p>
 <div class="stay-drive-note">🚗 湖畔核心</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-sample">★ 樣本極少</span><span class="stay-rating-scores">Google 主館 4.7/5 (51)／リゾーツ 5.0/5 (4) · 一休 Fure 個別評 4.5–5.0 (3 則)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>獨棟二層樓（2 洋室＋和室）直面屈斜路湖、24 小時源泉放流赤湯、懷石料理評價極高。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>住宿棟與餐廳棟分離須戶外步行約 50 步（雨天帶幼童不便）、雙層樓梯且周邊極偏僻。</div></div>
 </div>
 <div class="stay-actions">
@@ -2696,17 +2674,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="false" data-highrated="true" data-max="12500" data-min="10150" data-stay-id="n4-teshikaga" data-stop="n4" data-type="villa">
+<article class="stay-item" data-core="false" data-highrated="true" data-layout="2ldk" data-max="12500" data-min="10150" data-stay-id="n4-teshikaga" data-stop="n4" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n4-teshikaga"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房</span>
 <span class="s-badge s-badge-villa">獨棟・民宿</span>
 <span class="s-badge s-badge-warn">需留意車程</span>
 </div>
 <div class="stay-name">The Lodge 弟子屈</div>
 <div class="stay-price est">預估 NT$10,150–12,500（目安 ¥50,000〜未稅）</div>
-<p class="stay-desc">91㎡ 兩房 4 床獨棟。</p>
+<p class="stay-desc">【1 廳 2 房獨棟】91㎡ 現代木屋（1F 客餐廳廚房＋2F 2 間獨立臥室），附屋內天然溫泉與洗烘衣機。</p>
 <div class="stay-drive-note">🚗 ⚠️ 稍遠：距砂湯 24 分（22.5 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Booking 8.8/10 (36 則｜清潔 9.5) · Airbnb 4.68/5 (77 則，旅客精選)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>91㎡ 現代木屋極乾淨舒適、屋內引入天然溫泉＋全套廚房＋洗烘衣機、門口免費停 1–2 車。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>全棟僅 1 間衛浴、2F 臥室有樓梯、無人自助管理、16:00 後入住且距超商約 9 km。</div></div>
 </div>
 <div class="stay-actions">
@@ -2718,17 +2696,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="false" data-highrated="true" data-max="22000" data-min="12000" data-stay-id="n4-birch" data-stop="n4" data-type="airbnb">
+<article class="stay-item" data-core="false" data-highrated="true" data-layout="1room" data-max="22000" data-min="12000" data-stay-id="n4-birch" data-stop="n4" data-type="airbnb">
 <div class="stay-gallery-wrap" data-gallery-id="n4-birch"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-1room">⚠️ 1 廳 1 房通舖</span>
 <span class="s-badge s-badge-airbnb">純Airbnb</span>
 <span class="s-badge s-badge-warn">需留意車程</span>
 </div>
 <div class="stay-name">Birch &amp; Lake</div>
 <div class="stay-price est">同區推估 NT$12,000–22,000（約 ¥60,000–110,000）</div>
-<p class="stay-desc">附天然溫泉的獨棟民宿。</p>
+<p class="stay-desc">【僅 1 廳 1 房通舖】附私人天然溫泉的獨棟民宿，但 5 張單人床全在同一間 2F 臥室且無法拆訂兩房，在意分房隱私建議略過。</p>
 <div class="stay-drive-note">🚗 ⚠️ 稍遠：距湖畔約 20–25 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Airbnb 4.86/5 (51 則，超讚房東)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>步行 5 分鐘到屈斜路湖、房內私人天然溫泉、備有冷氣＋兒童餐椅＋洗衣機、門口免費停車。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>5 張單人床全在同一間 2F 臥室（無獨立分房隱私）、僅 1 衛浴、夏季易有蚊蟲且距超市 15 分車程。</div></div>
 </div>
 <div class="stay-actions">
@@ -2747,17 +2725,17 @@
 <span class="stay-stop-meta">2027/06/24 (四) – 06/25 (五) · 2 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="true" data-max="38922" data-min="38922" data-stay-id="n56-kiki" data-stop="n56" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="46000" data-min="41000" data-stay-id="n56-kiki" data-stop="n56" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n56-kiki"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">KIKI 知床自然度假村</div>
-<div class="stay-price">實時 NT$38,922／2晚</div>
-<p class="stay-desc">Natural Family Force 58㎡（雙床+上下舖，&lt;6歲 ¥4,000/晚）。</p>
+<div class="stay-price">推估 NT$41,000–46,000／2 晚（2 房）</div>
+<p class="stay-desc">【改訂 2 間雙人洋室／和洋室 ×2 晚】避開原本四人房上下舖，改訂 2 間房（&lt;6 歲 ¥4,000/晚）更適合 4 大 1 幼。</p>
 <div class="stay-drive-note">🚗 距宇登呂港約 5 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.4/5 (1.7K) · Booking 9.1/10 (479) · 樂天 4.63/5 (1.7K) · Jalan 4.6/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>2023 年全面翻新、全包式休息室飲品暢飲、4 種桑拿＋大型兒童球池遊戲室、120 格免費平面車位。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>位於宇登呂高地斜坡須開車進出、連住兩晚菜色重複度較高、連住僅第 3 晚打掃、禁刺青。</div></div>
 </div>
 <div class="stay-actions">
@@ -2768,17 +2746,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="true" data-max="36500" data-min="18300" data-stay-id="n56-house" data-stop="n56" data-type="airbnb">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2ldk" data-max="36500" data-min="18300" data-stay-id="n56-house" data-stop="n56" data-type="airbnb">
 <div class="stay-gallery-wrap" data-gallery-id="n56-house"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 3 房</span>
 <span class="s-badge s-badge-airbnb">純Airbnb</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">知床之家 Shiretoko House</div>
 <div class="stay-price est">同區推估 NT$18,300–36,500／2晚（單晚約 ¥45,000–90,000）</div>
-<p class="stay-desc">175㎡ 3 房大空間包棟。</p>
+<p class="stay-desc">【1 廳 3 房雙衛浴】175㎡ 海景大空間包棟（客餐廳＋1 西式房＋2 榻榻米房＋2 間衛浴），連住 2 晚最寬裕。</p>
 <div class="stay-drive-note">🚗 宇登呂周邊（近）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Airbnb 4.88/5 (137 則，旅客精選)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>175㎡ 超大海景獨棟（3 臥室含榻榻米＋2 間衛浴）、冷氣與洗烘衣機齊全、步行 500m 達超商餐廳。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>車庫僅 1 車位（須先向房東確認 1.9m 車高能否停入）、鄰海且屋內有未加欄杆高處須全程看緊幼童。</div></div>
 </div>
 <div class="stay-actions">
@@ -2789,17 +2767,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="true" data-max="24400" data-min="14200" data-stay-id="n56-utoro2023" data-stop="n56" data-type="airbnb">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2ldk" data-max="24400" data-min="14200" data-stay-id="n56-utoro2023" data-stop="n56" data-type="airbnb">
 <div class="stay-gallery-wrap" data-gallery-id="n56-utoro2023"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房</span>
 <span class="s-badge s-badge-airbnb">純Airbnb</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">Utoro 2023 Villa</div>
 <div class="stay-price est">同區推估 NT$14,200–24,400／2晚（單晚約 ¥35,000–60,000）</div>
-<p class="stay-desc">98㎡ 獨棟（留意：無浴缸，幼兒淋浴為主）。</p>
+<p class="stay-desc">【1 廳 2 房】98㎡ 2023 新建獨棟（1F 客餐廳＋2F 2 臥室拉門相隔；留意無浴缸、幼兒淋浴為主）。</p>
 <div class="stay-drive-note">🚗 宇登呂周邊（近）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Airbnb 4.97/5 (92 則，排名前 10%・超讚房東)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>2023 年底新建一塵不染、中央空調＋10kg 洗衣機＋瓦斯烘衣機＋兒童餐具、步行 5 分到道之驛。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>僅設淋浴間無浴缸（2 歲幼童洗澡較不便）、2F 兩臥室僅拉門相隔、遠端平板自助入住稍耗時。</div></div>
 </div>
 <div class="stay-actions">
@@ -2818,17 +2796,17 @@
 <span class="stay-stop-meta">2027/06/26 (六) · 1 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="false" data-max="16571" data-min="16571" data-stay-id="n7-abashirikoso" data-stop="n7" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="false" data-layout="2rooms" data-max="19500" data-min="17500" data-stay-id="n7-abashirikoso" data-stop="n7" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n7-abashirikoso"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">網走湖莊</div>
-<div class="stay-price">實時 NT$16,571</div>
-<p class="stay-desc">本館和室／和洋室（4–6F 附投幣洗衣機）。</p>
+<div class="stay-price">推估 NT$17,500–19,500（2 房一泊二食）</div>
+<p class="stay-desc">【改訂 2 間湖景雙人房】本館和室／和洋室人頭計費一泊二食（2 大＋2 大 1 幼），4–6F 附投幣洗衣機。</p>
 <div class="stay-drive-note">🚗 距網走監獄約 5 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-mid">★ 中上</span><span class="stay-rating-scores">Google 4.0/5 (1.6K) · Booking 8.4/10 (116) · 樂天 4.18/5 · Jalan 4.3/5 (1.2K)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>網走湖畔絕佳位置、100 格免費平面車位、大浴場分多水溫池對幼童友善、2026/07 翻新自助餐廳。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>建物具昭和歷史感、部分住客反映水壓偏弱與湖畔季節性昆蟲（椿象）、步行無超商建議訂含餐。</div></div>
 </div>
 <div class="stay-actions">
@@ -2839,17 +2817,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="false" data-highrated="true" data-max="9744" data-min="4263" data-stay-id="n7-lodge" data-stop="n7" data-type="villa">
+<article class="stay-item" data-core="false" data-highrated="true" data-layout="2ldk" data-max="9744" data-min="4263" data-stay-id="n7-lodge" data-stop="n7" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n7-lodge"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房</span>
 <span class="s-badge s-badge-villa">獨棟・民宿</span>
 <span class="s-badge s-badge-warn">需留意車程</span>
 </div>
 <div class="stay-name">The LODGE ABASHIRI</div>
 <div class="stay-price est">預估 NT$4,263–9,744</div>
-<p class="stay-desc">獨棟原木屋。</p>
+<p class="stay-desc">【1 廳 2 房獨棟】60㎡ 鄉野原木屋（客廳廚房＋上下層共 2 間拉門獨立臥室、4 張雙人床）。</p>
 <div class="stay-drive-note">🚗 ⚠️ 稍遠：距網走監獄 25 分（22.5 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Booking 8.8/10 (39 則) · Airbnb 4.64/5 (58 則)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>60㎡ 原木屋上下層共 2 獨立臥室（4 張雙人床＋拉門隱私佳）、廚房與戶外烤肉露台齊全。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>地點偏遠（Booking 地點 7.6、距網走市區 13 km）、僅 1 簡式衛浴、雙層樓梯且須確認車棚 1.9m 限高。</div></div>
 </div>
 <div class="stay-actions">
@@ -2860,19 +2838,18 @@
 </div>
 </div>
 </article>
-
-<article class="stay-item" data-core="true" data-highrated="true" data-max="23406" data-min="16910" data-stay-id="n7-hokuten-no-oka-tsuruga" data-stop="n7" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="25500" data-min="18000" data-stay-id="n7-hokuten-no-oka-tsuruga" data-stop="n7" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n7-hokuten-no-oka-tsuruga"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 <span class="s-badge" style="background:#dcfce7;color:#166534;">✨ 高評遞補</span>
 </div>
 <div class="stay-name">北天之丘 網走湖鶴雅休閒渡假飯店</div>
-<div class="stay-price est">預估 NT$16,910–23,406（一泊二食）</div>
-<p class="stay-desc">和洋室豪華房 58㎡（2 床＋2 布團）或 IZUBA 獨棟 52㎡（4 床）；2 歲幼兒設施＋餐飲費合計 ¥3,300。</p>
+<div class="stay-price est">推估 NT$18,000–25,500（2 房一泊二食）</div>
+<p class="stay-desc">【改訂 2 間雙人房】人頭計費一泊二食（2 大＋2 大 1 幼，2 歲設施＋餐飲合計 ¥3,300），比單間 4 人房更舒適。</p>
 <div class="stay-drive-note">🚗 距網走監獄博物館 8 分（6.3 km）</div>
 <div class="stay-review-box">
 <div class="stay-rating-line">
@@ -2897,18 +2874,18 @@
 <span class="stay-stop-meta">2027/06/27 (日) · 1 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="true" data-max="20503" data-min="13144" data-stay-id="n8-hotel-taisetsu" data-stop="n8" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="22000" data-min="14000" data-stay-id="n8-hotel-taisetsu" data-stop="n8" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n8-hotel-taisetsu"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 <span class="s-badge" style="background:#dcfce7;color:#166534;">✨ 高評遞補</span>
 </div>
 <div class="stay-name">層雲峽 大雪飯店（Hotel Taisetsu）</div>
-<div class="stay-price est">預估 NT$13,144–20,503（一泊二食）</div>
-<p class="stay-desc">峽谷景觀和洋室 56㎡（2 床＋4 布團，最多 6 人）；2027/04 起 1–2 歲設施費 ¥2,750／含餐 ¥8,250。</p>
+<div class="stay-price est">推估 NT$14,000–22,000（2 房一泊二食）</div>
+<p class="stay-desc">【改訂 2 間雙人和室／洋室】人頭計費一泊二食（2 大＋2 大 1 幼；2027/04 起 1–2 歲設施 ¥2,750／含餐 ¥8,250）。</p>
 <div class="stay-drive-note">🚗 距黑岳纜車 1 分（450 m，步行 5 分）</div>
 <div class="stay-review-box">
 <div class="stay-rating-line">
@@ -2925,18 +2902,17 @@
 </div>
 </div>
 </article>
-
-<article class="stay-item" data-core="false" data-highrated="false" data-max="16304" data-min="16304" data-stay-id="n8-higashikawa" data-stop="n8" data-type="villa">
+<article class="stay-item" data-core="false" data-highrated="false" data-layout="2ldk" data-max="16304" data-min="16304" data-stay-id="n8-higashikawa" data-stop="n8" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n8-higashikawa"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 3 房</span>
 <span class="s-badge s-badge-villa">獨棟・民宿</span>
 <span class="s-badge s-badge-far">需留意車程</span>
 </div>
 <div class="stay-name">Villa HIGASHIKAWA</div>
 <div class="stay-price">實時 NT$16,304</div>
-<p class="stay-desc">110㎡ 3LDK 獨棟別墅；距層雲峽超過 1 小時。</p>
+<p class="stay-desc">【1 廳 3 房獨棟】110㎡ 3LDK 獨棟別墅（挑高客餐廳＋3 臥室 6 床；其中 2 小房無門共用冷氣），距層雲峽逾 1 小時。</p>
 <div class="stay-drive-note far">🚗 ⚠️ 太遠：距黑岳纜車 1 小時 12 分（68.3 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-sample">★ 樣本極少</span><span class="stay-rating-scores">Google 5.0/5 (12 則) · Booking 9.7/10 (8 則)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>110㎡ 全新獨棟（3 房 6 床＋洗烘衣機＋兒童餐具 6 套）、眺望旭岳、門前免費平面停車。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>僅 1 間浴室且 2 小房無獨立門共用 1 台冷氣、行李箱禁拖入臥室、無櫃檯且距層雲峽黑岳逾 1 小時。</div></div>
 </div>
 <div class="stay-actions">
@@ -2947,17 +2923,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="false" data-highrated="false" data-max="19300" data-min="12300" data-stay-id="n8-asahidake" data-stop="n8" data-type="villa">
+<article class="stay-item" data-core="false" data-highrated="false" data-layout="2ldk" data-max="19300" data-min="12300" data-stay-id="n8-asahidake" data-stop="n8" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n8-asahidake"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 3 房</span>
 <span class="s-badge s-badge-villa">獨棟・民宿</span>
 <span class="s-badge s-badge-far">需留意車程</span>
 </div>
 <div class="stay-name">Villa ASAHIDAKE</div>
 <div class="stay-price est">預估 NT$12,300–19,300（US$385.52起）</div>
-<p class="stay-desc">130㎡ 三房（冬季旺季參考 ¥88,320–95,052）。</p>
+<p class="stay-desc">【1 廳 3 房獨棟】2026 全新 130㎡ 3LDK 包棟（大客餐廳＋3 間獨立臥室 6 床），距黑岳車程較遠。</p>
 <div class="stay-drive-note far">🚗 ⚠️ 極遠：距黑岳纜車 1 小時 46 分（98.6 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-sample">★ 樣本極少</span><span class="stay-rating-scores">Google 5.0/5 (6 則) · Booking 9.8/10 (11 則) · Airbnb 5.0/5 (15 則)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>2026 年全新 130㎡ 包棟（3 房 6 床）、清潔與舒適度滿分、免費平面停 3 車、窗外即見旭岳。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>新開幕樣本極少、非接觸自助入住、各平台標示衛浴數不一（1.5–2 間須預訂前確認）、距黑岳 1 小時 46 分。</div></div>
 </div>
 <div class="stay-actions">
@@ -2977,17 +2953,17 @@
 <span class="stay-stop-meta">2027/06/28 (一) · 1 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="true" data-max="15500" data-min="12900" data-stay-id="n9-naturwald" data-stop="n9" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="17500" data-min="13800" data-stay-id="n9-naturwald" data-stop="n9" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n9-naturwald"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">富良野自然森林飯店</div>
-<div class="stay-price est">預估 NT$12,900–15,500</div>
-<p class="stay-desc">白鴞和洋室（0–3歲食宿全免）。</p>
+<div class="stay-price est">推估 NT$13,800–17,500（2 間房）</div>
+<p class="stay-desc">【改訂 2 間雙人／親子房】避開單間和洋室無隔間，改訂 2 間房（2 大＋2 大 1 幼，0–3 歲食宿全免，享完整兒童遊戲設施）。</p>
 <div class="stay-drive-note">🚗 北之峰核心（距富田農場 15 分）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.0/5 (1.2K) · Booking 8.7/10 (546) · Agoda 8.6/10 · Jalan 4.1/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>富良野公認親子首選：兒童遊戲屋、免費推車借用、塌塌米低溫浴池、大廳免費點心與免費平面停車。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>建築與裝潢偏舊、大浴場規模偏小；4 大 1 小務必訂 50㎡ 雙臥室／和洋套房，避免標準房過小。</div></div>
 </div>
 <div class="stay-actions">
@@ -2998,17 +2974,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="true" data-max="20452" data-min="20452" data-stay-id="n9-fenix" data-stop="n9" data-type="villa">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2ldk" data-max="20452" data-min="20452" data-stay-id="n9-fenix" data-stop="n9" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n9-fenix"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房</span>
 <span class="s-badge s-badge-villa">公寓式</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">Fenix Furano</div>
 <div class="stay-price">實時 NT$20,452</div>
-<p class="stay-desc">71㎡ 兩房公寓。</p>
+<p class="stay-desc">【1 廳 2 房公寓】71㎡ 現代兩臥室尊榮公寓（獨立客餐廳＋完整廚房＋2 間臥室＋洗烘衣機）。</p>
 <div class="stay-drive-note">🚗 北之峰核心（距富田農場 15 分）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.5/5 (293) · Booking 8.9/10 (390 則｜舒適 9.4／員工 9.4)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>現代寬敞 2–3 臥室公寓（71㎡ 起）、附廚房與洗烘衣機、英語服務口碑極佳、附免費私人停車場。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>房價偏高且無溫泉／兒童設施、每兩天打掃一次、櫃檯僅 07:00–22:00、嬰兒床另收 ¥5,000/晚。</div></div>
 </div>
 <div class="stay-actions">
@@ -3019,17 +2995,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="true" data-max="15000" data-min="9000" data-stay-id="n9-freshpowder" data-stop="n9" data-type="villa">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2ldk" data-max="15000" data-min="9000" data-stay-id="n9-freshpowder" data-stop="n9" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n9-freshpowder"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房</span>
 <span class="s-badge s-badge-villa">公寓式</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">Fresh Powder Apartments</div>
 <div class="stay-price est">推估 NT$9,000–15,000</div>
-<p class="stay-desc">75–100㎡ 兩房（淡季1房約 CA$181／HK$445–526）。</p>
+<p class="stay-desc">【1 廳 2 房公寓】75–100㎡ 兩臥室一廳精品公寓（完整客餐廳廚房＋2 間臥室；務必指定 1 樓免搬行李）。</p>
 <div class="stay-drive-note">🚗 北之峰核心（距富田農場 15 分）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.7/5 (52) · Booking 9.5/10 (48) · Agoda 9.1/10 (278) · Airbnb 4.82/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>富良野評分最高精品公寓（Booking 員工 10.0）、全配廚房洗碗機＋洗衣機＋免費嬰兒床與免費停車。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>全棟 3 層樓無電梯（務必指定 1 樓房型）、入住時間僅到 18:00–19:00、僅 6 間極搶手且須嚴格垃圾分類。</div></div>
 </div>
 <div class="stay-actions">
@@ -3048,17 +3024,17 @@
 <span class="stay-stop-meta">2027/06/29 (二) – 06/30 (三) · 2 晚</span>
 </div>
 <div class="stay-grid">
-<article class="stay-item" data-core="true" data-highrated="true" data-max="21800" data-min="18300" data-stay-id="n1011-keio" data-stop="n1011" data-type="hotel">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="24000" data-min="19500" data-stay-id="n1011-keio" data-stop="n1011" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n1011-keio"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
-<span class="s-badge s-badge-hotel">飯店4人房</span>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">京王廣場飯店札幌</div>
-<div class="stay-price est">預估 NT$18,300–21,800／2晚</div>
-<p class="stay-desc">Standard Family 4 床（雙衛浴、2.1m 停車相容 W2，≤5歲早餐免費）。</p>
+<div class="stay-price est">推估 NT$19,500–24,000／2 晚（2 房）</div>
+<p class="stay-desc">【改訂 2 間雙床房 ×2 晚／可備註相鄰房】無 1 廳 2 房隔間，改訂 2 間雙床房享雙衛浴（≤5 歲早餐免費、2.1m 停車相容 W2）。</p>
 <div class="stay-drive-note">🚗 札幌站步行 5 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.2/5 (5.1K) · Booking 8.6/10 (1.3K) · Agoda 8.8/10 (9.6K) · Jalan 4.6/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>自走式立體停車場限高 2.1m（停 1.9m MPV 無壓力）、館內有 Toyota 租車據點、雙衛浴家庭房與高水準早餐。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>停車另收 ¥2,000/晚、距薄野／狸小路步行稍遠、泳池限 16 歲以上、部分標準房偏傳統商務感。</div></div>
 </div>
 <div class="stay-actions">
@@ -3069,17 +3045,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="true" data-max="12830" data-min="12830" data-stay-id="n1011-randor-suites" data-stop="n1011" data-type="villa">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2ldk" data-max="12830" data-min="12830" data-stay-id="n1011-randor-suites" data-stop="n1011" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n1011-randor-suites"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房</span>
 <span class="s-badge s-badge-villa">公寓式</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">Randor Hotel Sapporo Suites</div>
 <div class="stay-price">實時 NT$12,830／2晚</div>
-<p class="stay-desc">57㎡ 兩房一廳公寓式飯店。</p>
+<p class="stay-desc">【1 廳 2 房公寓】57㎡ 兩房一廳公寓套房（含客廳沙發、廚房與按摩浴缸），連住 2 晚高 CP 值。</p>
 <div class="stay-drive-note">🚗 薄野／大通核心</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.3/5 (394) · Booking 8.5/10 (2.0K) · Expedia 8.6/10</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>札幌市區少見超大坪數公寓套房（37–57㎡ 起）含客廳廚房與按摩浴缸、步行 3 分有 24h 超市、CP 值高。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>無飯店專用大型停車場（須自行找周邊可停 1.9m MPV 的投幣車位）、自助化管理毛巾需自換、偶有冷氣妥善率落差。</div></div>
 </div>
 <div class="stay-actions">
@@ -3090,17 +3066,17 @@
 </div>
 </div>
 </article>
-<article class="stay-item" data-core="true" data-highrated="true" data-max="24468" data-min="24468" data-stay-id="n1011-randor-heritage" data-stop="n1011" data-type="villa">
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2ldk" data-max="24468" data-min="24468" data-stay-id="n1011-randor-heritage" data-stop="n1011" data-type="villa">
 <div class="stay-gallery-wrap" data-gallery-id="n1011-randor-heritage"></div>
 <div class="stay-body-pad">
 <div>
-<div class="stay-badges">
+<div class="stay-badges"><span class="s-badge s-badge-layout-2ldk">✅ 1 廳 2 房</span>
 <span class="s-badge s-badge-villa">公寓式</span>
 <span class="s-badge s-badge-core">核心區</span>
 </div>
 <div class="stay-name">Randor Hotel Sapporo Heritage</div>
 <div class="stay-price">實時 NT$24,468／2晚</div>
-<p class="stay-desc">兩房公寓式飯店。</p>
+<p class="stay-desc">【1 廳 2 房公寓】2026 全新 78–108㎡ 雙臥室套房（獨立客餐廳＋2 臥室＋洗烘衣機＋ReFa 衛浴）。</p>
 <div class="stay-drive-note">🚗 薄野／大通核心</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.8/5 (106) · Booking 9.2/10 (391) · Agoda 8.8/10 (1.1K) · Expedia 9.4/10</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>2026 年全新開幕、50–108㎡ 超大房配洗烘衣機＋ReFa 吹風機＋乾濕分離衛浴、對面即 LAWSON。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>確定無館內停車場（須停周邊平面投幣停車場）、櫃檯僅 09:00–22:00、無免費每日打掃、無早餐且不收現金。</div></div>
 </div>
 <div class="stay-actions">
@@ -3807,6 +3783,8 @@
         let typeMatch = true;
         if (staysCurrentType === 'core') typeMatch = (item.dataset.core === 'true');
         else if (staysCurrentType === 'highrated') typeMatch = (item.dataset.highrated === 'true');
+        else if (staysCurrentType === '2ldk') typeMatch = (item.dataset.layout === '2ldk');
+        else if (staysCurrentType === '2rooms') typeMatch = (item.dataset.layout === '2rooms');
         else if (staysCurrentType !== 'all') typeMatch = (item.dataset.type === staysCurrentType);
         const show = stopMatch && typeMatch;
         item.classList.toggle('hidden', !show);
@@ -3838,7 +3816,7 @@
 <script>
   // 每間住宿照片陣列（建議每間填入至少 5 張真實飯店／房型照片網址）
   // 範例： "n1-tower": ["https://.../1.jpg", "https://.../2.jpg", "https://.../3.jpg", "https://.../4.jpg", "https://.../5.jpg"]
-  const STAYS_GALLERY_DATA = {"n1-tower": ["https://www.snowtomamu.jp/winter/hotel/tower/images/type05_room01.jpg", "https://www.snowtomamu.jp/winter/hotel/tower/images/type09_room01.jpg", "https://seascape.com.tw/wp-content/uploads/2026/10/tomamu-the-tower-rooms-2.jpg.webp", "https://lilliansblog.com/wp-content/uploads/2026/10/%E5%8C%97%E6%B5%B7%E9%81%93Tomamu%E6%98%9F%E9%87%8E%E5%BA%A6%E5%81%87%E6%9D%91%EF%BC%9Athe-tower%E6%88%BF%E9%96%93-6.jpg", "https://www.snowtomamu.jp/winter/hotel/tower/images/room_map_family_fourth.png"], "n1-risonare": ["https://www.snowtomamu.jp/winter/en/hotel/risonare/images/type01_pic01.jpg", "https://www.snowtomamu.jp/winter/en/hotel/risonare/images/type01_pic02.jpg", "https://www.snowtomamu.jp/summer/hotel/risonare/images/type03_pic01_02.jpg", "https://www.snowtomamu.jp/summer/hotel/risonare/images/skiers_pic05.jpg", "https://www.snowtomamu.jp/winter/hotel/risonare/images/room01.jpg", "https://powderholidays.com/sites/default/files/2020-12/TM-HRRT-R-bathroom2.JPG"], "n2-kangetsuen": ["https://ak-d.tripcdn.com/images/1mc2x12000d9pj9pz2678_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1mc6512000itktkgx4F63_W_750_1624_R5.webp", "https://www.hokkaidolibrary.com/img/hotel_pic/MG.jpg", "https://www.hokkaidolibrary.com/img/hotel_pic/MOON_WY.jpg", "https://www.hokkaidolibrary.com/img/hotel_pic/DOGG_WYSPC.jpg"], "n2-feriendorf": ["https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-42.jpg", "https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-49.jpg", "https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-58.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/479103257.jpg?k=858e8b5fc2be5591a1d592fdda6caff76f2d5a9ff47927f0ce60dffe61c819d1&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/219614820.jpg?k=9853cb1a08b7684dcbe41e20bc0a3a57339d15c9fd3a6ae3efdcf03a57a0a894&o="], "n3-tsuruga": ["https://www.tsuruga.com/rooms/annex/images/img_roo10_1.jpg", "https://www.tsuruga.com/rooms/annex/images/img_roo1_2.jpg", "https://www.tsuruga.com/rooms/rera/images/img_roo1_1.jpg", "https://www.tsuruga.com/rooms/rera/images/img_roo1_2.jpg", "https://ak-d.tripcdn.com/images/02053120008ywsvopA7E8_R_960_660_R5_D.webp"], "n3-akanterrace": ["https://www.tsurugagroup.com/en/imgs/bg/tsuruga_bg_1.jpg"], "n3-aioi": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1425790170855532409/original/5e90a2b3-cbc7-49fc-b074-a1738082941f.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1425790170855532409/original/64b04644-cb11-4e30-a006-b35088fc1081.jpeg"], "n3-tsukushi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/219634586.jpg?k=533501e847b886c83aec151b3a7791db83ceb5f3b9c863a56cbb47184b040ab6&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/519064602.jpg?k=3b02a4aa3dce4d4cdaa50c83ea24f2ed2a0e6bb1c5e934480088a84c84b3e7ed&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/519064751.jpg?k=b0cadb0c72ae2d972b827ee8b77e065b7178fa86afa271d2b9b3e41a3d2f1831&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/541910303.jpg?k=3bef1689229a659ede17304265de27c35597a656fd04b1a8c06e1b9dfd741f20&o=", "https://ac-a.static.booking.cn/xdata/images/hotel/square600/828484613.webp?k=898c12455232207c033ecc4f8f6c79bac43734fb31a6497964582a147c14ce4f&o="], "n4-prince": ["https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2019/08/family-room.jpg", "https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2024/04/014_%E5%B1%88%E6%96%9C%E8%B7%AF_%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC_03.jpg", "https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2019/08/twin-room-B-kussharo-prince-hotel.jpg", "https://uu-beihaidao.tw/wp/wp-content/uploads/2025/01/kussharo-prinnce117-scaled-e1733885947516-1.jpg", "https://uu-beihaidao.tw/wp/wp-content/uploads/2025/01/kussharo-prinnce116-scaled-e1733885870715-1-1024x577.jpg"], "n4-wakkanupuri": ["https://wakkanupuri.com/fure/assets/images/guestroom/slider/01.jpg", "https://wakkanupuri.com/fure/assets/images/guestroom/slider/02.jpg", "https://wakkanupuri.com/fure/assets/images/top/onsen.jpg", "https://wakkanupuri.com/wakkanupuri/assets/images/facility/slider/02.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/674270834.jpg?k=615fdcc5805805c3de6f14f49e89e3af2633ccac7ddde52973b3e150c6941bbe&o="], "n4-teshikaga": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/838564310.jpg?k=7689bde7278293d16dac1f0d496c8b8f6a897e5d9f1cb5579d6737c97f7a76ae&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/759851562.jpg?k=58f06216dedd20917ef30db0a4b4b5fa2b9357ec91019b23dbae42e9ea5f8c19&o=", "https://ak-d.tripcdn.com/images/1ik3712000sl0mlv1D8D3_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1ik4y12000tejblvm033F_R_960_660_R5_D.webp", "https://content.skyscnr.com/available/2625885093/2625885093_WxH.jpg"], "n4-birch": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MDE5OTAyODcyNDQyNzAxMw==/original/6550615d-583d-491a-b457-ef37622774ff.jpeg"], "n56-kiki": ["https://www.kikishiretoko.co.jp/kiki_wp/wp-content/themes/kikishiretoko_2026/imgs/rooms/natural-family-force/rooms_slide1.jpg", "https://www.kikishiretoko.co.jp/kiki_wp/wp-content/themes/kikishiretoko_2026/imgs/rooms/rooms_img10.jpg", "https://static.gltjp.com/glt/data/directory/17000/16296/20241010_090439_8261a99d_w1920.webp", "https://gogojp.tw/wp-content/uploads/2025/10/20251007163711_0_50da93.jpg", "https://img.travel.rakuten.co.jp/share/image_up/16554/LARGE/2c6a4f92d91548f22dd400601b5c25ef41d30d18.47.9.26.3.jpg"], "n56-house": ["https://a0.muscache.com/im/pictures/miso/Hosting-50476382/original/8690c46a-3c4a-4326-95d4-8ac04f9b6a12.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/miso/Hosting-50476382/original/65be7587-bdd5-4c27-b612-70002cbc261a.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/9c89b4ba-8cd4-44e1-8246-0460a801e7eb.jpg"], "n56-utoro2023": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1033168914398570218/original/538ee4e3-28b1-432a-bfaa-a39df9653a9c.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTAzMzE2ODkxNDM5ODU3MDIxOA%3D%3D/original/eb8a7f6b-b2df-4ce5-8d3c-ea2aa8574294.jpeg?im_w=720"], "n7-abashirikoso": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/470274577.jpg?k=db30304a4e520fd56c543429b64e01906b949985002b5ef76953b97cbe323586&o=", "https://pix10.agoda.net/hotelImages/411178/1136208567/214525579da6050371e193b4b27924d0.jpg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/hotelImages/411178/1136208567/e0ca0a5ded8aeb3f33e320c979991f23.jpeg?va=1&ce=3&s=800x600", "https://images.trvl-media.com/lodging/16000000/15420000/15412500/15412482/9e988aac.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://japanese-onsen.com/wp-content/uploads/2024/07/abashirikoso-hotel8.jpg"], "n7-lodge": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/477237105.jpg?k=04d61e2a5fd829a20f4830da578aba6d81602f3a798b1cc270d79e03b8dfe95a&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/475797803.jpg?k=230709a0192c80a5c1c8d13da969dad79ef0a1da2b7f2dc3995633917d7fc9ac&o=", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/05914080.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/b3c82e43.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/5bb58d97.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill"], "n8-higashikawa": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ0NTU4ODU1NTY3NTc4NTY1Mg==/original/eb8ebe37-e693-4184-81ed-291e1d1ad815.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ0NTU4ODU1NTY3NTc4NTY1Mg==/original/e9d87d43-087c-46fa-9aa3-e42ae159c966.jpeg?im_w=720"], "n8-asahidake": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/b5667031-9fcc-4ec1-b969-880e94efc84e.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/f76d606e-7c18-4409-a189-de5558392fe3.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/bb093cb6-8c15-49c9-a6e4-d3eebe1e1c5d.jpeg"], "n9-naturwald": ["https://pix10.agoda.net/hotelImages/336805/7286214/b28114f3b9487751f2274527a87a03f3.jpeg?va=1&ce=3&s=414x232", "https://q-xx.bstatic.com/xdata/images/hotel/max300/825507799.jpg?k=135ca8b7bbbdbb40a5175b25eb064a90663c7814c11707c67362b6984dd78e3c&o=", "https://img.gototravel.tw/2019/Hokkaido/hotel/Hotel-Naturwald-Furano/Hotel-Naturwald-Furano-12.jpg", "https://img.bobblog.tw/2019/Hokkaido/hotel/Hotel-Naturwald-Furano/Hotel-Naturwald-Furano-14.jpg", "https://i0.wp.com/itravelblog.net/wp-content/uploads/2016/05/26873327980_886d0ab59c_b.jpg"], "n9-fenix": ["https://www.powderlife.com/wp-content/uploads/2024/05/fenix-furano-two-bedroom-suite-01.jpg", "https://images.squarespace-cdn.com/content/v1/6551cac2fdcc0c0bcf420e60/1764822333117-AAGN0LZVYZLEF1YOOMQR/FF_02_1BR+Suite.jpg", "https://www.samuraisnow.com/sites/default/files/Fenix-Furano-1-Bedroom-Premier-Apartment-2_0.jpg", "https://www.samuraisnow.com/sites/default/files/Fenix-Furano-1-Bedroom-Premier-Apartment-7_0.jpg", "https://d1he78nyljqsh3.cloudfront.net/properties/Fenix-West/_480x317_crop_center-center_60_line/15-Fenix.jpg"], "n9-freshpowder": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694085.jpg?k=9930f1e7d32c4222f053b98c0f588527223d109453e87bbc642303cea8b085ef&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694795.jpg?k=a2673afb74ecad15ce60cac184dafa10688fa4a4884859825d76b66f38672f65&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694877.jpg?k=9847ab54353ea542d56fb9afe6020c809928619b9b27979ed13ef756499e1b84&o=", "https://images.trvl-media.com/lodging/16000000/15390000/15382500/15382453/b8bd6ade.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://pix10.agoda.net/hotelImages/407966/-1/cf35467d286f410df55e5b8a5a0c7341.jpg?va=1&ca=9&ce=1&s=414x232&ar=16x9"], "n1011-keio": ["https://pix10.agoda.net/property/42890/1315383625/5b62c55cc5df3eda8fd62c39204826eb.jpeg?va=1&ce=3&s=1024x768", "https://ak-d.tripcdn.com/images/1mc5212000lch484pF562_W_750_1624_R5.webp", "https://pix10.agoda.net/hotelImages/42890/4639711/c4d7f9fea501e75d81a64cfa78217fa7.jpeg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/hotelImages/42890/3379511/3a6148a4e9b0adff91cfadc5263c9c8c.jpeg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/generic/7723e2b1339f4e83c943384867705be2.jpeg?va=1&ce=2&s=1024x768"], "n1011-randor-suites": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/291012853.jpg?k=d2f0c4413ca3e2fbc11d624c4ed4dbf71c789329c8e3196e37e567f70b4c4a09&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/291012987.jpg?k=3b359f0ac627fe94d33b8d5a30a82570355c86b6f4ea9c65605dcf46ea7724c0&o=", "https://ak-d.tripcdn.com/images/0225g120009t9wh3p3079_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/0221c120009ta08gg0C70_W_750_1624_R5.webp", "https://ak-d.tripcdn.com/images/0222y120009t9xgxq4DD0_W_750_1624_R5.webp"], "n1011-randor-heritage": ["https://images.trvl-media.com/lodging/128000000/127560000/127552500/127552447/v2/191b9d35.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://imgservice.sonder.com/jpg/500x245/AzRT8xsWDLcQL9frPSuXFfBPP68gnzkfmgGPsxCmnowuVp_VK83QtIkP7Bd-6IIMwiROphjXkWPkqfgA6G3uzOKrlUBOvNimzZ_CJuGLmCA0n6pTjieCCxOX48uLTzep2Jp_MA5Rn-bq0E_K3LKcpMEi9bdGczhGuVq4ns_1yhBYujI2bXIWEBWimD0Wkrd7", "https://imgservice.sonder.com/jpg/960x515/AzRT8xsWDLcQL9frPSuXFfBPP68gnzkfmgGPsxCmnowuVp_VK83QtIkP7Bd-6IIMwiROpx3ZkWDiqfgH6G3uzOsDWZ9tn84Je0tj_FKRqDvagmaTit3eBIjUADu730WddR2mv2hmEbaJW2SjI7uqSI1_FVn3nPg9cTO-P4reVNUUn_7Fmy-DD43O7kdVvZEd?property_id=BC-16015624", "https://www.img-ikyu.com/contents/biz/dg/guide/acc2/00082782/img/a_ss_02_260717.jpg?auto=compress,format&fit=crop&h=500&lossless=0&w=750", "https://q-xx.bstatic.com/xdata/images/hotel/max500/849318647.jpg?k=41ee23c4e831b16ba4d199139549294bc73cdb8ee31ca24cf9839482b561436d&o="], "n1-club-med-tomamu": ["https://assets.dream.clubmed/pm_7531_209_209674-q2in9rbuas-swhr.jpg", "https://cdn.tatlerasia.com/tatlerasia/i/2024/08/27105221-club-med-tomamu-dexlue-room-forest-view_cover_1599x1066.jpg", "https://www.img-ikyu.com/contents/common/image/acc4/00030824/1/org/13053154.jpg?auto=compress,format&fit=crop&h=440&lossless=0&w=750", "https://ak-d.tripcdn.com/images/1mi35224x98lq9h0r337D_Q90.jpg?proc=source/trip", "https://westminstertravel.com/images/travel/travel_products/gallery/WTL/Japan/Hokkaido/Club_Med_Tomamu/Club_Med_Tomamu.jpg"], "n2-tokachigawa-daiichi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/536507833.jpg?k=c907b1aa1057757181fb4d25cdffcffd41eba35856ddc020ac66008b808b439e&o=", "https://images.trvl-media.com/lodging/8000000/7220000/7212900/7212870/df1994fe.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/8000000/7220000/7212900/7212870/2e7b98eb.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://www.img-ikyu.com/contents/common/image/acc7/00000877/2/org/12686088.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596", "https://www.img-ikyu.com/contents/common/image/acc7/00000877/2/org/10004917.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596"], "n7-hokuten-no-oka-tsuruga": ["https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/7433abb9.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/c7e3ea4f.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/7e2cbcb9.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://res.klook.com/klook-hotel/image/upload/w_750,c_fill,q_85/travelapi/5000000/4030000/4022600/4022579/2b39dd93_z.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/498784736.jpg?k=ac5fc275a709b3f04f2925b457a4cf1f6b9b09873fc064512d92392776024502&o="], "n8-hotel-taisetsu": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/166513880.jpg?k=88eec63b5c394f42aedda54d3ef8000305e4980d92ef7002dde91c650d192761&o=", "https://uu-nippon.com/hokkaido/wp/wp-content/uploads/2024/10/taisetsu_room_a02-1.jpg", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/382973142.jpg?k=aef9e1a745c44365e99d69bfb75973a7e8210224a1609d6a68187f3ef1c44487&o=", "https://www.img-ikyu.com/contents/common/image/acc7/00001617/2/org/11726774.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596", "https://selected-ryokan.com/wp-content/uploads/2015/04/hotel-taisetsu_zo002.jpg"]};
+  const STAYS_GALLERY_DATA = {"n1-tower": ["https://www.snowtomamu.jp/winter/hotel/tower/images/type05_room01.jpg", "https://www.snowtomamu.jp/winter/hotel/tower/images/type09_room01.jpg", "https://seascape.com.tw/wp-content/uploads/2026/10/tomamu-the-tower-rooms-2.jpg.webp", "https://lilliansblog.com/wp-content/uploads/2026/10/%E5%8C%97%E6%B5%B7%E9%81%93Tomamu%E6%98%9F%E9%87%8E%E5%BA%A6%E5%81%87%E6%9D%91%EF%BC%9Athe-tower%E6%88%BF%E9%96%93-6.jpg", "https://www.snowtomamu.jp/winter/hotel/tower/images/room_map_family_fourth.png"], "n1-risonare": ["https://www.snowtomamu.jp/winter/en/hotel/risonare/images/type01_pic01.jpg", "https://www.snowtomamu.jp/winter/en/hotel/risonare/images/type01_pic02.jpg", "https://www.snowtomamu.jp/summer/hotel/risonare/images/type03_pic01_02.jpg", "https://www.snowtomamu.jp/summer/hotel/risonare/images/skiers_pic05.jpg", "https://www.snowtomamu.jp/winter/hotel/risonare/images/room01.jpg", "https://powderholidays.com/sites/default/files/2020-12/TM-HRRT-R-bathroom2.JPG"], "n2-kangetsuen": ["https://ak-d.tripcdn.com/images/1mc2x12000d9pj9pz2678_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1mc6512000itktkgx4F63_W_750_1624_R5.webp", "https://www.hokkaidolibrary.com/img/hotel_pic/MG.jpg", "https://www.hokkaidolibrary.com/img/hotel_pic/MOON_WY.jpg", "https://www.hokkaidolibrary.com/img/hotel_pic/DOGG_WYSPC.jpg"], "n2-feriendorf": ["https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-42.jpg", "https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-49.jpg", "https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-58.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/479103257.jpg?k=858e8b5fc2be5591a1d592fdda6caff76f2d5a9ff47927f0ce60dffe61c819d1&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/219614820.jpg?k=9853cb1a08b7684dcbe41e20bc0a3a57339d15c9fd3a6ae3efdcf03a57a0a894&o="], "n3-tsuruga": ["https://www.tsuruga.com/rooms/annex/images/img_roo10_1.jpg", "https://www.tsuruga.com/rooms/annex/images/img_roo1_2.jpg", "https://www.tsuruga.com/rooms/rera/images/img_roo1_1.jpg", "https://www.tsuruga.com/rooms/rera/images/img_roo1_2.jpg", "https://ak-d.tripcdn.com/images/02053120008ywsvopA7E8_R_960_660_R5_D.webp"], "n3-aioi": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1425790170855532409/original/5e90a2b3-cbc7-49fc-b074-a1738082941f.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1425790170855532409/original/64b04644-cb11-4e30-a006-b35088fc1081.jpeg"], "n3-tsukushi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/219634586.jpg?k=533501e847b886c83aec151b3a7791db83ceb5f3b9c863a56cbb47184b040ab6&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/519064602.jpg?k=3b02a4aa3dce4d4cdaa50c83ea24f2ed2a0e6bb1c5e934480088a84c84b3e7ed&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/519064751.jpg?k=b0cadb0c72ae2d972b827ee8b77e065b7178fa86afa271d2b9b3e41a3d2f1831&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/541910303.jpg?k=3bef1689229a659ede17304265de27c35597a656fd04b1a8c06e1b9dfd741f20&o=", "https://ac-a.static.booking.cn/xdata/images/hotel/square600/828484613.webp?k=898c12455232207c033ecc4f8f6c79bac43734fb31a6497964582a147c14ce4f&o="], "n4-prince": ["https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2019/08/family-room.jpg", "https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2024/04/014_%E5%B1%88%E6%96%9C%E8%B7%AF_%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC_03.jpg", "https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2019/08/twin-room-B-kussharo-prince-hotel.jpg", "https://uu-beihaidao.tw/wp/wp-content/uploads/2025/01/kussharo-prinnce117-scaled-e1733885947516-1.jpg", "https://uu-beihaidao.tw/wp/wp-content/uploads/2025/01/kussharo-prinnce116-scaled-e1733885870715-1-1024x577.jpg"], "n4-wakkanupuri": ["https://wakkanupuri.com/fure/assets/images/guestroom/slider/01.jpg", "https://wakkanupuri.com/fure/assets/images/guestroom/slider/02.jpg", "https://wakkanupuri.com/fure/assets/images/top/onsen.jpg", "https://wakkanupuri.com/wakkanupuri/assets/images/facility/slider/02.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/674270834.jpg?k=615fdcc5805805c3de6f14f49e89e3af2633ccac7ddde52973b3e150c6941bbe&o="], "n4-teshikaga": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/838564310.jpg?k=7689bde7278293d16dac1f0d496c8b8f6a897e5d9f1cb5579d6737c97f7a76ae&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/759851562.jpg?k=58f06216dedd20917ef30db0a4b4b5fa2b9357ec91019b23dbae42e9ea5f8c19&o=", "https://ak-d.tripcdn.com/images/1ik3712000sl0mlv1D8D3_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1ik4y12000tejblvm033F_R_960_660_R5_D.webp", "https://content.skyscnr.com/available/2625885093/2625885093_WxH.jpg"], "n4-birch": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MDE5OTAyODcyNDQyNzAxMw==/original/6550615d-583d-491a-b457-ef37622774ff.jpeg"], "n56-kiki": ["https://www.kikishiretoko.co.jp/kiki_wp/wp-content/themes/kikishiretoko_2026/imgs/rooms/natural-family-force/rooms_slide1.jpg", "https://www.kikishiretoko.co.jp/kiki_wp/wp-content/themes/kikishiretoko_2026/imgs/rooms/rooms_img10.jpg", "https://static.gltjp.com/glt/data/directory/17000/16296/20241010_090439_8261a99d_w1920.webp", "https://gogojp.tw/wp-content/uploads/2025/10/20251007163711_0_50da93.jpg", "https://img.travel.rakuten.co.jp/share/image_up/16554/LARGE/2c6a4f92d91548f22dd400601b5c25ef41d30d18.47.9.26.3.jpg"], "n56-house": ["https://a0.muscache.com/im/pictures/miso/Hosting-50476382/original/8690c46a-3c4a-4326-95d4-8ac04f9b6a12.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/miso/Hosting-50476382/original/65be7587-bdd5-4c27-b612-70002cbc261a.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/9c89b4ba-8cd4-44e1-8246-0460a801e7eb.jpg"], "n56-utoro2023": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1033168914398570218/original/538ee4e3-28b1-432a-bfaa-a39df9653a9c.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTAzMzE2ODkxNDM5ODU3MDIxOA%3D%3D/original/eb8a7f6b-b2df-4ce5-8d3c-ea2aa8574294.jpeg?im_w=720"], "n7-abashirikoso": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/470274577.jpg?k=db30304a4e520fd56c543429b64e01906b949985002b5ef76953b97cbe323586&o=", "https://pix10.agoda.net/hotelImages/411178/1136208567/214525579da6050371e193b4b27924d0.jpg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/hotelImages/411178/1136208567/e0ca0a5ded8aeb3f33e320c979991f23.jpeg?va=1&ce=3&s=800x600", "https://images.trvl-media.com/lodging/16000000/15420000/15412500/15412482/9e988aac.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://japanese-onsen.com/wp-content/uploads/2024/07/abashirikoso-hotel8.jpg"], "n7-lodge": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/477237105.jpg?k=04d61e2a5fd829a20f4830da578aba6d81602f3a798b1cc270d79e03b8dfe95a&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/475797803.jpg?k=230709a0192c80a5c1c8d13da969dad79ef0a1da2b7f2dc3995633917d7fc9ac&o=", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/05914080.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/b3c82e43.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/5bb58d97.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill"], "n8-higashikawa": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ0NTU4ODU1NTY3NTc4NTY1Mg==/original/eb8ebe37-e693-4184-81ed-291e1d1ad815.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ0NTU4ODU1NTY3NTc4NTY1Mg==/original/e9d87d43-087c-46fa-9aa3-e42ae159c966.jpeg?im_w=720"], "n8-asahidake": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/b5667031-9fcc-4ec1-b969-880e94efc84e.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/f76d606e-7c18-4409-a189-de5558392fe3.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/bb093cb6-8c15-49c9-a6e4-d3eebe1e1c5d.jpeg"], "n9-naturwald": ["https://pix10.agoda.net/hotelImages/336805/7286214/b28114f3b9487751f2274527a87a03f3.jpeg?va=1&ce=3&s=414x232", "https://q-xx.bstatic.com/xdata/images/hotel/max300/825507799.jpg?k=135ca8b7bbbdbb40a5175b25eb064a90663c7814c11707c67362b6984dd78e3c&o=", "https://img.gototravel.tw/2019/Hokkaido/hotel/Hotel-Naturwald-Furano/Hotel-Naturwald-Furano-12.jpg", "https://img.bobblog.tw/2019/Hokkaido/hotel/Hotel-Naturwald-Furano/Hotel-Naturwald-Furano-14.jpg", "https://i0.wp.com/itravelblog.net/wp-content/uploads/2016/05/26873327980_886d0ab59c_b.jpg"], "n9-fenix": ["https://www.powderlife.com/wp-content/uploads/2024/05/fenix-furano-two-bedroom-suite-01.jpg", "https://images.squarespace-cdn.com/content/v1/6551cac2fdcc0c0bcf420e60/1764822333117-AAGN0LZVYZLEF1YOOMQR/FF_02_1BR+Suite.jpg", "https://www.samuraisnow.com/sites/default/files/Fenix-Furano-1-Bedroom-Premier-Apartment-2_0.jpg", "https://www.samuraisnow.com/sites/default/files/Fenix-Furano-1-Bedroom-Premier-Apartment-7_0.jpg", "https://d1he78nyljqsh3.cloudfront.net/properties/Fenix-West/_480x317_crop_center-center_60_line/15-Fenix.jpg"], "n9-freshpowder": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694085.jpg?k=9930f1e7d32c4222f053b98c0f588527223d109453e87bbc642303cea8b085ef&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694795.jpg?k=a2673afb74ecad15ce60cac184dafa10688fa4a4884859825d76b66f38672f65&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694877.jpg?k=9847ab54353ea542d56fb9afe6020c809928619b9b27979ed13ef756499e1b84&o=", "https://images.trvl-media.com/lodging/16000000/15390000/15382500/15382453/b8bd6ade.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://pix10.agoda.net/hotelImages/407966/-1/cf35467d286f410df55e5b8a5a0c7341.jpg?va=1&ca=9&ce=1&s=414x232&ar=16x9"], "n1011-keio": ["https://pix10.agoda.net/property/42890/1315383625/5b62c55cc5df3eda8fd62c39204826eb.jpeg?va=1&ce=3&s=1024x768", "https://ak-d.tripcdn.com/images/1mc5212000lch484pF562_W_750_1624_R5.webp", "https://pix10.agoda.net/hotelImages/42890/4639711/c4d7f9fea501e75d81a64cfa78217fa7.jpeg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/hotelImages/42890/3379511/3a6148a4e9b0adff91cfadc5263c9c8c.jpeg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/generic/7723e2b1339f4e83c943384867705be2.jpeg?va=1&ce=2&s=1024x768"], "n1011-randor-suites": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/291012853.jpg?k=d2f0c4413ca3e2fbc11d624c4ed4dbf71c789329c8e3196e37e567f70b4c4a09&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/291012987.jpg?k=3b359f0ac627fe94d33b8d5a30a82570355c86b6f4ea9c65605dcf46ea7724c0&o=", "https://ak-d.tripcdn.com/images/0225g120009t9wh3p3079_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/0221c120009ta08gg0C70_W_750_1624_R5.webp", "https://ak-d.tripcdn.com/images/0222y120009t9xgxq4DD0_W_750_1624_R5.webp"], "n1011-randor-heritage": ["https://images.trvl-media.com/lodging/128000000/127560000/127552500/127552447/v2/191b9d35.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://imgservice.sonder.com/jpg/500x245/AzRT8xsWDLcQL9frPSuXFfBPP68gnzkfmgGPsxCmnowuVp_VK83QtIkP7Bd-6IIMwiROphjXkWPkqfgA6G3uzOKrlUBOvNimzZ_CJuGLmCA0n6pTjieCCxOX48uLTzep2Jp_MA5Rn-bq0E_K3LKcpMEi9bdGczhGuVq4ns_1yhBYujI2bXIWEBWimD0Wkrd7", "https://imgservice.sonder.com/jpg/960x515/AzRT8xsWDLcQL9frPSuXFfBPP68gnzkfmgGPsxCmnowuVp_VK83QtIkP7Bd-6IIMwiROpx3ZkWDiqfgH6G3uzOsDWZ9tn84Je0tj_FKRqDvagmaTit3eBIjUADu730WddR2mv2hmEbaJW2SjI7uqSI1_FVn3nPg9cTO-P4reVNUUn_7Fmy-DD43O7kdVvZEd?property_id=BC-16015624", "https://www.img-ikyu.com/contents/biz/dg/guide/acc2/00082782/img/a_ss_02_260717.jpg?auto=compress,format&fit=crop&h=500&lossless=0&w=750", "https://q-xx.bstatic.com/xdata/images/hotel/max500/849318647.jpg?k=41ee23c4e831b16ba4d199139549294bc73cdb8ee31ca24cf9839482b561436d&o="], "n1-club-med-tomamu": ["https://assets.dream.clubmed/pm_7531_209_209674-q2in9rbuas-swhr.jpg", "https://cdn.tatlerasia.com/tatlerasia/i/2024/08/27105221-club-med-tomamu-dexlue-room-forest-view_cover_1599x1066.jpg", "https://www.img-ikyu.com/contents/common/image/acc4/00030824/1/org/13053154.jpg?auto=compress,format&fit=crop&h=440&lossless=0&w=750", "https://ak-d.tripcdn.com/images/1mi35224x98lq9h0r337D_Q90.jpg?proc=source/trip", "https://westminstertravel.com/images/travel/travel_products/gallery/WTL/Japan/Hokkaido/Club_Med_Tomamu/Club_Med_Tomamu.jpg"], "n2-tokachigawa-daiichi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/536507833.jpg?k=c907b1aa1057757181fb4d25cdffcffd41eba35856ddc020ac66008b808b439e&o=", "https://images.trvl-media.com/lodging/8000000/7220000/7212900/7212870/df1994fe.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/8000000/7220000/7212900/7212870/2e7b98eb.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://www.img-ikyu.com/contents/common/image/acc7/00000877/2/org/12686088.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596", "https://www.img-ikyu.com/contents/common/image/acc7/00000877/2/org/10004917.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596"], "n7-hokuten-no-oka-tsuruga": ["https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/7433abb9.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/c7e3ea4f.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/7e2cbcb9.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://res.klook.com/klook-hotel/image/upload/w_750,c_fill,q_85/travelapi/5000000/4030000/4022600/4022579/2b39dd93_z.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/498784736.jpg?k=ac5fc275a709b3f04f2925b457a4cf1f6b9b09873fc064512d92392776024502&o="], "n8-hotel-taisetsu": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/166513880.jpg?k=88eec63b5c394f42aedda54d3ef8000305e4980d92ef7002dde91c650d192761&o=", "https://uu-nippon.com/hokkaido/wp/wp-content/uploads/2024/10/taisetsu_room_a02-1.jpg", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/382973142.jpg?k=aef9e1a745c44365e99d69bfb75973a7e8210224a1609d6a68187f3ef1c44487&o=", "https://www.img-ikyu.com/contents/common/image/acc7/00001617/2/org/11726774.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596", "https://selected-ryokan.com/wp-content/uploads/2015/04/hotel-taisetsu_zo002.jpg"]};
 
   function openStayLightbox(src, alt) {
     const lb = document.getElementById('stayLightbox');
