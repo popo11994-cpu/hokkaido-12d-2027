@@ -1039,6 +1039,360 @@
   }
   .stays-reset-btn:hover { background: #fef9c3; border-color: #eab308; }
 
+
+/* === Stays Location Map & Quick Comparison Matrix === */
+.stays-sum-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13.5px; }
+.stays-sum-sep { color: #94a3b8; }
+.stays-map-panel {
+  margin: 12px 0 18px;
+  padding: 14px;
+  background: #f8fbf9;
+  border: 1px solid #d5e6dc;
+  border-radius: 14px;
+}
+.stays-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.stays-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #334155;
+  font-weight: 600;
+}
+.stays-map-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.stays-map-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.stays-map-shell {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 3px 12px rgba(15,42,29,0.06);
+}
+#staysLeafletMap {
+  width: 100%;
+  height: 390px;
+  z-index: 1;
+  background: #d8ecf8;
+}
+@media (max-width: 640px) {
+  #staysLeafletMap { height: 320px; }
+}
+.stays-dist-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.sdist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-size: 12px;
+  color: #1e293b;
+  cursor: pointer;
+  transition: all .15s;
+}
+.sdist-pill:hover { border-color: #1e5631; background: #f0fdf4; }
+.sdist-pill.is-picked { border-color: #d97706; background: #fffbeb; font-weight: 700; }
+.sdist-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.stay-compare-wrap {
+  margin: 0 0 14px;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+.stay-compare-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  min-width: 720px;
+}
+.stay-compare-tbl th {
+  background: #f1f5f9;
+  color: #334155;
+  text-align: left;
+  padding: 8px 9px;
+  font-weight: 700;
+  border-bottom: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+.stay-compare-tbl td {
+  padding: 7px 9px;
+  border-bottom: 1px solid #eef2f6;
+  vertical-align: middle;
+  color: #1e293b;
+}
+.stay-compare-tbl tr:last-child td { border-bottom: none; }
+.stay-compare-tbl tr.cmp-picked { background: #fffbeb; }
+.stay-compare-tbl tr:hover { background: #f8fafc; }
+.stay-compare-tbl tr.cmp-picked:hover { background: #fef3c7; }
+.cmp-name-link {
+  font-weight: 700;
+  color: #0f2a1d;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: #cbd5e1;
+  text-underline-offset: 2px;
+}
+.cmp-name-link:hover { color: #15803d; text-decoration-color: #15803d; }
+.cmp-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cmp-tag-2ldk { background: #ccfbf1; color: #0f766e; }
+.cmp-tag-2rooms { background: #e0f2fe; color: #0369a1; }
+.cmp-tag-1room { background: #f3e8ff; color: #7e22ce; }
+.cmp-act-group { display: inline-flex; gap: 5px; white-space: nowrap; }
+.cmp-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cmp-btn:hover { border-color: #1e5631; color: #1e5631; background: #f0fdf4; }
+.cmp-btn.cmp-btn-picked { background: #d97706; border-color: #d97706; color: #fff; }
+.stay-map-jump-btn {
+  margin-left: 6px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f5c6e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.stay-map-jump-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+.stay-item.highlight-flash {
+  outline: 3px solid #d97706;
+  box-shadow: 0 0 0 6px rgba(217,119,6,0.18);
+  transition: box-shadow 0.4s ease;
+}
+
+
+/* === UI & VIEWING EXPERIENCE UPGRADE === */
+.stay-gallery-wrap { height: 196px !important; background: #e8efe9; }
+.stay-gallery-slide img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform 0.25s ease; }
+.stay-gallery-wrap:hover .stay-gallery-slide img { transform: scale(1.02); }
+.stay-gal-zoom-hint {
+  position: absolute; top: 8px; left: 8px; z-index: 4;
+  background: rgba(15, 23, 42, 0.68); color: #fff; font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 999px; pointer-events: none; opacity: 0.88;
+  backdrop-filter: blur(4px);
+}
+.stay-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; gap: 14px !important; }
+.stay-item {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+.stay-item:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08); }
+.stay-card-map-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #f8fafc; color: #334155; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.15s ease;
+}
+.stay-card-map-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+/* Sticky toolbar on desktop + mobile horizontal scroll for stop chips */
+.stays-toolbar-shell {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid #dce5de;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+@media (min-width: 820px) {
+  .stays-toolbar-shell { position: sticky; top: 8px; z-index: 350; }
+}
+.stays-view-controls {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2e8f0;
+  font-size: 12.5px; color: #475569;
+}
+.stays-sort-group, .stays-mode-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.stays-sort-select {
+  padding: 4px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #fff; color: #1e293b; font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.stays-mode-btn {
+  padding: 4px 10px; border-radius: 8px; border: 1px solid #cbd5e1;
+  background: #f8fafc; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.stays-mode-btn.active { background: #1e40af; color: #fff; border-color: #1e40af; }
+#tab-stays.compact-table-mode .stay-grid { display: none !important; }
+@media (max-width: 768px) {
+  #staysStopFilters { flex-wrap: nowrap !important; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  #staysStopFilters .stays-chip { flex: 0 0 auto; white-space: nowrap; }
+}
+
+/* Comparison table thumbnail */
+.cmp-stay-cell { display: flex; align-items: center; gap: 9px; min-width: 190px; }
+.cmp-thumb-wrap {
+  position: relative; width: 54px; height: 40px; flex-shrink: 0;
+  border-radius: 7px; overflow: hidden; cursor: zoom-in; background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+}
+.cmp-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cmp-thumb-cnt {
+  position: absolute; right: 2px; bottom: 2px;
+  background: rgba(15,23,42,0.78); color: #fff; font-size: 9px; font-weight: 700;
+  padding: 1px 4px; border-radius: 4px; line-height: 1.2;
+}
+.cmp-name-link { cursor: pointer; font-weight: 700; color: #0f172a; line-height: 1.3; }
+.cmp-name-link:hover { color: #15803d; text-decoration: underline; }
+
+/* Map Popup Photo Preview */
+.l-popup-photo-wrap {
+  position: relative; width: 100%; height: 112px; border-radius: 8px;
+  overflow: hidden; margin: 6px 0 8px; cursor: zoom-in; background: #e2e8f0;
+}
+.l-popup-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.l-popup-photo-badge {
+  position: absolute; right: 6px; bottom: 6px; background: rgba(15,23,42,0.76);
+  color: #fff; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+}
+
+/* Full Interactive Lightbox */
+.stay-lightbox {
+  flex-direction: column; gap: 12px; padding: 16px 14px 20px !important;
+  backdrop-filter: blur(6px);
+}
+.stay-lb-stage {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: 100%; max-width: 1040px; flex: 1; min-height: 0;
+}
+.stay-lightbox img#stayLightboxImg {
+  max-width: 90vw; max-height: 74vh; object-fit: contain;
+  border-radius: 12px; box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+}
+.stay-lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(15,23,42,0.68); color: #fff; font-size: 26px; line-height: 1;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s ease; z-index: 3;
+}
+.stay-lb-nav:hover { background: rgba(255,255,255,0.24); }
+.stay-lb-prev { left: 8px; }
+.stay-lb-next { right: 8px; }
+.stay-lb-meta {
+  color: #f8fafc; font-size: 14px; font-weight: 700; text-align: center;
+  display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap;
+}
+.stay-lb-counter {
+  background: rgba(255,255,255,0.16); padding: 2px 10px; border-radius: 999px; font-size: 12.5px;
+}
+.stay-lb-thumbs {
+  display: flex; gap: 8px; overflow-x: auto; max-width: 92vw; padding: 4px 2px;
+  justify-content: center;
+}
+.stay-lb-thumb {
+  width: 60px; height: 42px; object-fit: cover; border-radius: 6px; cursor: pointer;
+  opacity: 0.52; border: 2px solid transparent; flex-shrink: 0; transition: all 0.15s ease;
+}
+.stay-lb-thumb.active, .stay-lb-thumb:hover { opacity: 1; border-color: #fbbf24; transform: scale(1.05); }
+
+/* === NEW TAB: TODDLER-FRIENDLY CANDIDATE SPOTS === */
+.spots-hero-note {
+  background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+  border: 1px solid #bbf7d0; border-radius: 14px; padding: 14px 16px;
+  margin-bottom: 14px; font-size: 13.5px; line-height: 1.65; color: #1e293b;
+}
+.spots-summary-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+  padding: 10px 14px; margin-bottom: 12px; font-size: 13px; color: #78350f;
+}
+.spots-filter-row {
+  display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px;
+}
+.spot-chip {
+  padding: 6px 12px; border-radius: 999px; border: 1px solid #cbd5e1;
+  background: #fff; color: #334155; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: all 0.15s ease;
+}
+.spot-chip.active { background: #15803d; color: #fff; border-color: #15803d; }
+.spots-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px;
+}
+.spot-card {
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.04); transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.spot-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.08); }
+.spot-card.saved { border-color: #15803d; background: #f0fdf4; box-shadow: 0 0 0 1px #15803d; }
+.spot-card.hidden { display: none; }
+.spot-top-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.spot-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+}
+.spot-badge-day { background: #1e293b; color: #fff; }
+.spot-badge-replace { background: #fee2e2; color: #b91c1c; }
+.spot-badge-add { background: #dcfce7; color: #15803d; }
+.spot-badge-rain { background: #e0e7ff; color: #3730a3; }
+.spot-badge-warn { background: #fef3c7; color: #92400e; }
+.spot-title { font-size: 16px; font-weight: 800; color: #0f172a; margin: 2px 0 0; }
+.spot-sub { font-size: 12px; color: #64748b; }
+.spot-action-box {
+  background: #f8fafc; border-left: 3px solid #15803d; border-radius: 6px;
+  padding: 8px 10px; font-size: 12.5px; line-height: 1.55; color: #1e293b;
+}
+.spot-card[data-mode="replace"] .spot-action-box { border-left-color: #dc2626; background: #fef2f2; }
+.spot-card[data-mode="warn"] .spot-action-box { border-left-color: #d97706; background: #fffbeb; }
+.spot-meta-list {
+  display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #334155;
+}
+.spot-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.spot-mini-tag {
+  font-size: 11px; background: #f1f5f9; color: #475569; padding: 2px 7px; border-radius: 6px;
+}
+.spot-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-top: 8px; border-top: 1px solid #eef2f6;
+}
+.spot-save-btn {
+  padding: 6px 12px; border-radius: 8px; border: 1px solid #15803d;
+  background: #fff; color: #15803d; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.spot-card.saved .spot-save-btn { background: #15803d; color: #fff; }
+.spot-map-link {
+  font-size: 12px; font-weight: 600; color: #1d4ed8; text-decoration: none;
+}
+.spot-map-link:hover { text-decoration: underline; }
+
 </style>
 </head>
 <body>
@@ -1054,6 +1408,7 @@
 <button class="tab-btn" data-tab="budget" onclick="switchTab('budget')">💰 費用比價</button>
 <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')">✅ 行前清單</button>
 <button class="tab-btn" data-tab="stays" onclick="switchTab('stays')">🏨 住宿名單</button>
+<button class="tab-btn" data-tab="spots" onclick="switchTab('spots')">🎡 親子候選景點</button>
 </nav>
 </div>
 <div class="day-bar-wrap" id="dayBarWrap">
@@ -2400,21 +2755,67 @@
 <section class="view-panel" id="tab-stays">
 <div class="section-card">
 <h2>🏨 住宿考慮名單（4 大 1 幼｜優先 1 廳 2 房・無則訂 2 間房）</h2>
-<div class="stays-intro-note">整理 9 站（11 晚）經網路評價篩選並依原則重新整理的 ：其中 、（已同步調整為 2 房總價區間）、1 間為單一通舖備選。每間皆含實測網路評分、避雷重點與 （其中 22 間已滿 5 張以上，點擊可放大）。</div><div class="stays-excluded-note"><strong>🚫 已自動排除的住宿（4 間）</strong><ul class="stays-excluded-list"><li><strong>N1｜Petit Hotel Gracey Tomamu</strong>：Google 3.6/5（247 則）、Booking 7.4/10（107 則）；評分過低、22:00 後無人值班。</li><li><strong>N3｜Akan Terrace</strong>：1 廳 15 房（15–30 人團體包棟，¥110,000 起）、無餐廳無備品，房間數過多且極不划算。</li><li><strong>N7｜The VILLA ABASHIRI</strong>：Airbnb 4.47/5（73 則）、Google 3.0/5（2 則）；評分偏低、室內炭煙味且上下舖不利幼童。</li><li><strong>N8｜層雲峽 朝陽渡假飯店</strong>：Google 3.9/5（約 2,800 則）、Japanican 3.9/5（504 則）；大樣本低於 4.0，館體偏舊。</li></ul></div>
+<div class="stays-intro-note">已擴充至 <strong>9 站 × 5 家＝全 45 間高評分候選住宿</strong>（其中 <strong>14 間為 1 廳 2–3 房包棟／公寓</strong>、<strong>30 間為改訂 2 間房飯店</strong>、1 間為單一通舖備選），<strong>全 68 條官方／訂房連結皆實測 HTTP 200 可正常開啟，並收錄 <strong>175 張實景照片</strong>（保留全部 124 張原圖＋補齊 17 間新增住宿各 3 張實拍，支援全螢幕燈箱左右翻頁與比較表縮圖預覽）</strong>。可直接使用下方<strong>「住宿位置與景點距離互動總覽地圖」</strong>與每站頂部的<strong>「5 家並排快速比較表」</strong>一鍵定位、比價並即時試算全趟預算！</div><div class="stays-excluded-note"><strong>🚫 已自動排除的住宿（4 間）</strong><ul class="stays-excluded-list"><li><strong>N1｜Petit Hotel Gracey Tomamu</strong>：Google 3.6/5（247 則）、Booking 7.4/10（107 則）；評分過低、22:00 後無人值班。</li><li><strong>N3｜Akan Terrace</strong>：1 廳 15 房（15–30 人團體包棟，¥110,000 起）、無餐廳無備品，房間數過多且極不划算。</li><li><strong>N7｜The VILLA ABASHIRI</strong>：Airbnb 4.47/5（73 則）、Google 3.0/5（2 則）；評分偏低、室內炭煙味且上下舖不利幼童。</li><li><strong>N8｜層雲峽 朝陽渡假飯店</strong>：Google 3.9/5（約 2,800 則）、Japanican 3.9/5（504 則）；大樣本低於 4.0，館體偏舊。</li></ul></div>
+<div class="stays-toolbar-shell" id="staysStickyToolbar">
 <div class="stays-summary-bar" id="staysSummaryBar">
-<div>已選站點：<strong id="staysPickCount">0 / 9</strong>（每站最多可標記 1 間作為首選，紀錄自動儲存在此瀏覽器）<button class="stays-reset-btn" onclick="resetToRecommendedStays()" type="button">👑 套用拍板 9 站首選</button></div>
-<div>預估總房費：<strong id="staysPickTotal">NT$0</strong></div>
+<div class="stays-sum-left">已選站點：<strong id="staysPickCount">9 / 9</strong>（點擊地圖、比較表或卡片皆可即時切換首選）<button class="stays-reset-btn" onclick="resetToRecommendedStays()" type="button">👑 套用拍板混搭 9 站首選</button></div>
+<div class="stays-sum-right">
+<span>11 晚房費：<strong id="staysPickTotal">NT$151,002–205,952</strong></span>
+<span class="stays-sum-sep">｜</span>
+<span>機＋酒＋車固定合計：<strong id="staysTripFixedTotal">NT$293,428–358,378</strong></span>
 </div>
-<div class="stays-filter-row" id="staysTypeFilters"><button class="stays-chip type-chip active" data-type="all" onclick="filterStaysType('all')">全部 (28)</button><button class="stays-chip type-chip" data-type="2rooms" onclick="filterStaysType('2rooms')">🛏️ 改訂 2 間房</button><button class="stays-chip type-chip" data-type="highrated" onclick="filterStaysType('highrated')">⭐ 極高評／高評</button></div>
+</div>
+<div class="stays-filter-row" id="staysTypeFilters"><button class="stays-chip type-chip active" data-type="all" onclick="filterStaysType('all')">全部 (45)</button><button class="stays-chip type-chip" data-type="2ldk" onclick="filterStaysType('2ldk')">🏡 1 廳 2–3 房 (14)</button><button class="stays-chip type-chip" data-type="2rooms" onclick="filterStaysType('2rooms')">🛏️ 改訂 2 間房 (30)</button><button class="stays-chip type-chip" data-type="highrated" onclick="filterStaysType('highrated')">⭐ 極高評／高評</button></div>
 <div class="stays-filter-row" id="staysStopFilters">
 <button class="stays-chip active" data-stop="all" onclick="filterStaysStop('all')">全部站點 (9)</button><button class="stays-chip" data-stop="n1" onclick="filterStaysStop('n1')">N1 星野</button><button class="stays-chip" data-stop="n2" onclick="filterStaysStop('n2')">N2 十勝川</button><button class="stays-chip" data-stop="n3" onclick="filterStaysStop('n3')">N3 阿寒湖</button><button class="stays-chip" data-stop="n4" onclick="filterStaysStop('n4')">N4 屈斜路湖</button><button class="stays-chip" data-stop="n56" onclick="filterStaysStop('n56')">N5–6 知床</button><button class="stays-chip" data-stop="n7" onclick="filterStaysStop('n7')">N7 網走</button><button class="stays-chip" data-stop="n8" onclick="filterStaysStop('n8')">N8 層雲峽</button><button class="stays-chip" data-stop="n9" onclick="filterStaysStop('n9')">N9 富良野</button><button class="stays-chip" data-stop="n1011" onclick="filterStaysStop('n1011')">N10–11 札幌</button>
 </div>
+<div class="stays-view-controls">
+  <div class="stays-sort-group">
+    <span>⚡ 快速排序：</span>
+    <select class="stays-sort-select" id="staysSortSelect" onchange="sortStaysView(this.value)">
+      <option value="default">預設推薦順序</option>
+      <option value="price-asc">預估總價：由低到高</option>
+      <option value="price-desc">預估總價：由高到低</option>
+      <option value="rating-desc">Google 評分：由高到低</option>
+    </select>
+  </div>
+  <div class="stays-mode-group">
+    <button type="button" class="stays-mode-btn active" data-mode="full" onclick="setStaysViewMode('full')">🖼️ 比較表＋照片卡片</button>
+    <button type="button" class="stays-mode-btn" data-mode="compact" onclick="setStaysViewMode('compact')">📋 僅看精簡比較表</button>
+  </div>
+</div>
+</div>
+<div class="stays-map-panel" id="staysOverviewMapWrap">
+  <div class="stays-map-head">
+    <div>
+      <h3 style="margin:0;font-size:15.5px;color:#0f2a1d;">🗺️ 住宿位置與景點距離互動總覽圖（點擊站點或比較表快速定位）</h3>
+      <p style="margin:3px 0 0;font-size:12.5px;color:#475569;" id="staysMapSubtitle">全 9 站總覽模式：顯示各站目前已選首選（👑）與核心景點（📍）；點選上方任一站點（如 N4、N5–6、N9）立即展開該站 5 家住宿與景點距離連線！</p>
+    </div>
+    <div class="stays-map-legend">
+      <span><i style="background:#d97706;"></i>👑 已選首選</span>
+      <span><i style="background:#0d9488;"></i>🏡 1廳2–3房</span>
+      <span><i style="background:#2563eb;"></i>🏨 2間房飯店</span>
+      <span><i style="background:#e11d48;"></i>📍 核心景點</span>
+    </div>
+  </div>
+  <div class="stays-map-shell">
+    <div aria-label="切換住宿地圖底圖" class="basemap-switcher" role="group">
+      <button class="bm-btn stays-bm-btn active" data-sbm="street" onclick="setStaysBasemap('street')" type="button">🗺️ 街道</button>
+      <button class="bm-btn stays-bm-btn" data-sbm="gsi" onclick="setStaysBasemap('gsi')" type="button">🇯🇵 日本地圖</button>
+      <button class="bm-btn stays-bm-btn" data-sbm="sat" onclick="setStaysBasemap('sat')" type="button">🛰️ 衛星</button>
+    </div>
+    <div id="staysLeafletMap" aria-label="各站住宿與景點距離互動地圖"></div>
+  </div>
+  <div class="stays-dist-strip" id="staysDistStrip"></div>
+</div>
+
 </div>
 <div class="stay-stop-card" data-stop="n1">
 <div class="stay-stop-header">
 <h3 class="stay-stop-title">N1｜星野 TOMAMU</h3>
 <span class="stay-stop-meta">2027/06/20 (日) · 1 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n1"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="false" data-layout="2rooms" data-max="20000" data-min="14000" data-stay-id="n1-tower" data-stop="n1" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n1-tower"></div>
@@ -2432,6 +2833,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.tomamu.com.tw/room.php?id=232" rel="noopener" target="_blank">官方房型 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1', 'n1-tower')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n1-tower', 'n1')" type="button">☆ 選這間</button>
 </div>
@@ -2453,6 +2855,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://hoshinoresorts.com/en/hotels/risonaretomamu/" rel="noopener" target="_blank">官網 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1', 'n1-risonare')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n1-risonare', 'n1')" type="button">☆ 選這間</button>
 </div>
@@ -2481,8 +2884,53 @@
 </div>
 </div>
 <div class="stay-actions">
-<div><a class="stay-link-btn" href="https://www.clubmed.com/tomc" rel="noopener" target="_blank">官方網站 →</a> <a class="stay-link-btn" href="https://travel.rakuten.co.jp/HOTEL/161222/161222.html" rel="noopener" target="_blank">樂天旅遊 →</a></div>
+<div><a class="stay-link-btn" href="https://www.clubmed.com/tomc" rel="noopener" target="_blank">官方網站 →</a> <a class="stay-link-btn" href="https://travel.rakuten.co.jp/HOTEL/161222/161222.html" rel="noopener" target="_blank">樂天旅遊 →</a><button class="stay-map-jump-btn" onclick="focusStayOnMap('n1', 'n1-club-med-tomamu')" type="button">📍 看位置</button>
+</div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n1-club-med-tomamu', 'n1')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="8930" data-min="6330" data-stay-id="n1-ing-tomamu" data-stop="n1" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n1-ing-tomamu"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">英格トマム民宿（Pension Ing Tomamu）</div>
+<div class="stay-price est">預估 NT$6,330–8,930（2 間雙人房・含早/素泊）</div>
+<p class="stay-desc">【改訂 2 間平面雙人房】館內 4 人房為爬梯閣樓不適合 2 歲幼兒，改訂 2 間平面雙人房更安全且價格親民。</p>
+<div class="stay-drive-note">🚗 距星野雲海纜車 6 分（4.5 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.3/5 (109) · Jalan 4.5/5 · Agoda 8.7/10</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>距星野雲海纜車僅 6 分鐘、房價遠低於本館，附小型溫泉浴場且老闆親切、法式晚餐口碑佳。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>客房無冷氣（僅電風扇，6 月底偶有悶熱日）；免費停車位有限，務必避開閣樓房並確認占冠村住宿稅。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://www.jalan.net/yad325346/" rel="noopener" target="_blank">Jalan →</a><a class="stay-link-btn" href="https://www.agoda.com/en-sg/pension-ing-tomamu/hotel/furano-jp.html" rel="noopener" target="_blank">Agoda →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1', 'n1-ing-tomamu')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n1-ing-tomamu', 'n1')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="false" data-highrated="false" data-layout="2rooms" data-max="12180" data-min="7590" data-stay-id="n1-sahoro-resort" data-stop="n1" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n1-sahoro-resort"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-far">需留意車程</span>
+</div>
+<div class="stay-name">佐幌渡假村飯店（Sahoro Resort Hotel）</div>
+<div class="stay-price est">預估 NT$7,590–12,180（2 間豪華雙床房・含早/素泊）</div>
+<p class="stay-desc">【改訂 2 間 30–35㎡ 豪華雙床房】全館有空調、大浴場與桑拿，無入住年齡限制，順遊熊山與十勝動線順暢。</p>
+<div class="stay-drive-note">🚗 ⚠️ 稍遠：距星野雲海纜車 38 分（33.5 km）｜距熊山 2 分</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-mid">★ 中上</span><span class="stay-rating-scores">Google 4.1/5 (197) · Booking 8.0/10 (51)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>全館空調＋大浴場與 3 間餐廳、親子友善，免費平面停車場無限高好停 1.9m MPV，往帶廣方向少走回頭路。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>距星野雲海纜車單程約 38 分鐘，隔日追雲海須更早出發；2 歲幼兒餐食需事先備註。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://www.booking.com/hotel/jp/sahororesorthotel.zh-tw.html" rel="noopener" target="_blank">Booking →</a><a class="stay-link-btn" href="https://www.jalan.net/yad326425/" rel="noopener" target="_blank">Jalan →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1', 'n1-sahoro-resort')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n1-sahoro-resort', 'n1')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
@@ -2493,6 +2941,7 @@
 <h3 class="stay-stop-title">N2｜十勝川溫泉／中札內</h3>
 <span class="stay-stop-meta">2027/06/21 (一) · 1 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n2"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="23500" data-min="17200" data-stay-id="n2-kangetsuen" data-stop="n2" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n2-kangetsuen"></div>
@@ -2510,6 +2959,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.kangetsuen.com/rooms/" rel="noopener" target="_blank">官方房型 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n2', 'n2-kangetsuen')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n2-kangetsuen', 'n2')" type="button">☆ 選這間</button>
 </div>
@@ -2531,6 +2981,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.chillnn.com/ja/19ea5751daf395/room/" rel="noopener" target="_blank">官網 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n2', 'n2-feriendorf')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n2-feriendorf', 'n2')" type="button">☆ 選這間</button>
 </div>
@@ -2559,8 +3010,53 @@
 </div>
 </div>
 <div class="stay-actions">
-<div><a class="stay-link-btn" href="https://www.daiichihotel.com/" rel="noopener" target="_blank">官方網站 →</a> <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/tokachigawadaiichihotel.ja.html" rel="noopener" target="_blank">Booking →</a></div>
+<div><a class="stay-link-btn" href="https://www.daiichihotel.com/" rel="noopener" target="_blank">官方網站 →</a> <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/tokachigawadaiichihotel.ja.html" rel="noopener" target="_blank">Booking →</a><button class="stay-map-jump-btn" onclick="focusStayOnMap('n2', 'n2-tokachigawa-daiichi')" type="button">📍 看位置</button>
+</div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n2-tokachigawa-daiichi', 'n2')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="13800" data-min="8930" data-stay-id="n2-fuji-hotel" data-stop="n2" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n2-fuji-hotel"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">十勝川溫泉 富士飯店（Fuji Hotel）</div>
+<div class="stay-price est">預估 NT$8,930–13,800（2 間和洋室/和室・一泊二食）</div>
+<p class="stay-desc">【改訂 2 間 40㎡ 川側和洋室／10 疊和室】自家源泉植物性美人湯＋專人上菜創作和洋會席，CP 值極高。</p>
+<div class="stay-drive-note">🚗 十勝川溫泉核心 1 分（0.4 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.3/5 (522) · 樂天 4.58/5 (932) · Expedia 8.6/10</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>自家源泉 Moor 美人湯泉質滑順、專人上菜和洋會席免帶幼兒排自助餐，家族接待口碑極佳。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>免費戶外平面停車 40–60 格（無限高好停）；建築偏傳統且大浴場無露天風呂（僅室內溫泉＋桑拿）。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://travel.rakuten.co.jp/HOTEL/18664/18664.html" rel="noopener" target="_blank">樂天旅遊 →</a><a class="stay-link-btn" href="https://www.expedia.co.jp/Otofuke-Hotels-Tokachigawa-Onsen-Fuji-Hotel.h36849328.Hotel-Information" rel="noopener" target="_blank">Expedia →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n2', 'n2-fuji-hotel')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n2-fuji-hotel', 'n2')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="false" data-highrated="true" data-layout="2rooms" data-max="12990" data-min="8550" data-stay-id="n2-hokkaido-hotel" data-stop="n2" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n2-hokkaido-hotel"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-far">需留意車程</span>
+</div>
+<div class="stay-name">森之 SPA 渡假村 北海道飯店（Hokkaido Hotel）</div>
+<div class="stay-price est">預估 NT$8,550–12,990（2 間豪華雙床房・含早/素泊）</div>
+<p class="stay-desc">【改訂 2 間 31–33㎡ 豪華雙床房】帶廣市區指標森林飯店，引有十勝 Moor 溫泉與桑拿，市區美食機能最強。</p>
+<div class="stay-drive-note">🚗 距帶廣站 5 分｜距十勝川溫泉核心 22 分（10.6 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.3/5 (2.4K) · 樂天 4.52/5 · Yahoo 4.55/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>帶廣市區高人氣森林溫泉飯店，館內同樣泡得到 Moor 美人湯，步行或短車程就能吃豚丼、六花亭與市區餐廳。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>免費停車 180 台（立體限高 2.1m，建議直接停無限高戶外平面區）；現場須另繳北海道＋帶廣市住宿稅與入湯稅。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://travel.rakuten.co.jp/HOTEL/1019/1019.html" rel="noopener" target="_blank">樂天旅遊 →</a><a class="stay-link-btn" href="https://www.jalan.net/yad320984/" rel="noopener" target="_blank">Jalan →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n2', 'n2-hokkaido-hotel')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n2-hokkaido-hotel', 'n2')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
@@ -2571,6 +3067,7 @@
 <h3 class="stay-stop-title">N3｜阿寒湖溫泉周邊</h3>
 <span class="stay-stop-meta">2027/06/22 (二) · 1 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n3"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="24500" data-min="20800" data-stay-id="n3-tsuruga" data-stop="n3" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n3-tsuruga"></div>
@@ -2588,6 +3085,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.tsuruga.com/tw/rooms/" rel="noopener" target="_blank">官方房型 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n3', 'n3-tsuruga')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n3-tsuruga', 'n3')" type="button">☆ 選這間</button>
 </div>
@@ -2609,6 +3107,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.airbnb.jp/lake-akan-japan/stays" rel="noopener" target="_blank">Airbnb →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n3', 'n3-aioi')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n3-aioi', 'n3')" type="button">☆ 選這間</button>
 </div>
@@ -2630,8 +3129,53 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/tsukushi-village.ja.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n3', 'n3-tsukushi')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n3-tsukushi', 'n3')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="21360" data-min="16890" data-stay-id="n3-la-vista-akangawa" data-stop="n3" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n3-la-vista-akangawa"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">拉比斯塔阿寒川（La Vista Akangawa）</div>
+<div class="stay-price est">預估 NT$16,890–21,360（2 間河景雙床房・一泊二食）</div>
+<p class="stay-desc">【改訂 2 間 38㎡ 河景雙床房】共立集團溪谷溫泉飯店，房內皆附天然溫泉檜木浴池＋免費貸切露天風呂＋宵夜拉麵。</p>
+<div class="stay-drive-note">🚗 距阿寒湖溫泉街 7 分（5.4 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.3/5 (1.4K) · Booking 9.0/10 (435)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>無入住年齡限制且房內就有天然溫泉檜木池，帶 2 歲幼兒泡湯超省心，附免費冰棒與夜鳴拉麵、免費平面停車 50 格。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>周邊無超商與餐廳，務必訂一泊二食並提早 Check-in 搶早場晚餐；下訂前須確認 2 歲幼兒收費規定。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://www.booking.com/hotel/jp/kamuinotang-rabisutaa-han-chuan.ja.html" rel="noopener" target="_blank">Booking →</a><a class="stay-link-btn" href="https://travel.rakuten.co.jp/HOTEL/149147/149147.html" rel="noopener" target="_blank">樂天旅遊 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n3', 'n3-la-vista-akangawa')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n3-la-vista-akangawa', 'n3')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="20710" data-min="15930" data-stay-id="n3-hanayuuka" data-stop="n3" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n3-hanayuuka"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">阿寒之森 鶴雅渡假飯店 花悠香（THE FOREST AKAN）</div>
+<div class="stay-price est">預估 NT$15,930–20,710（2 間雙床/和室房・一泊二食）</div>
+<p class="stay-desc">【改訂 2 間雙床／和室房】鶴雅旗下森林系湖畔溫泉飯店，自助早晚餐豐富、價格比本館親民，可搭接駁體驗本館浴場。</p>
+<div class="stay-drive-note">🚗 距阿寒湖溫泉街 2 分（0.4 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.1/5 (1.0K) · Booking 8.6/10 (514)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>氣氛溫馨親子友善，自助早晚餐選擇豐富，附免費專用平面停車場（無限高），並可搭系列館接駁逛本館。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>設施較本館遊久之里簡約；預訂時留意避開「トゥラノ館」攜帶寵物樓層，以免幼兒毛髮過敏。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://www.booking.com/hotel/jp/akan-no-mori-tsuruga-resort-hanayuuka.ja.html" rel="noopener" target="_blank">Booking →</a><a class="stay-link-btn" href="https://www.jalan.net/yad323069/" rel="noopener" target="_blank">Jalan →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n3', 'n3-hanayuuka')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n3-hanayuuka', 'n3')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
@@ -2642,6 +3186,7 @@
 <h3 class="stay-stop-title">N4｜屈斜路湖／弟子屈</h3>
 <span class="stay-stop-meta">2027/06/23 (三) · 1 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n4"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="false" data-layout="2rooms" data-max="18000" data-min="14000" data-stay-id="n4-prince" data-stop="n4" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n4-prince"></div>
@@ -2659,6 +3204,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.princehotels.co.jp/kussharo/plan/princebasicstandard_SBE/" rel="noopener" target="_blank">官方方案 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n4', 'n4-prince')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n4-prince', 'n4')" type="button">☆ 選這間</button>
 </div>
@@ -2680,6 +3226,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.ikyu.com/00051657/" rel="noopener" target="_blank">一休 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n4', 'n4-wakkanupuri')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n4-wakkanupuri', 'n4')" type="button">☆ 選這間</button>
 </div>
@@ -2702,6 +3249,7 @@
 <div>
 <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/the-retreat-di-zi-qu.ja.html" rel="noopener" target="_blank">Booking →</a>
 <a class="stay-ref-link" href="https://stayflowapp.com/stays/enabler-lodge-teshikaga" rel="noopener" target="_blank">(Stayflow)</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n4', 'n4-teshikaga')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n4-teshikaga', 'n4')" type="button">☆ 選這間</button>
 </div>
@@ -2723,8 +3271,31 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.airbnb.jp/rooms/1480199028724427013" rel="noopener" target="_blank">Airbnb →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n4', 'n4-birch')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n4-birch', 'n4')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="13500" data-min="8800" data-stay-id="n4-bettei-suikazura" data-stop="n4" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n4-bettei-suikazura"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">お宿欣喜湯 別邸 忍冬（SUIKAZURA）</div>
+<div class="stay-price est">預估 NT$8,800–13,500（2 間和洋室/和室・含早～一泊二食）</div>
+<p class="stay-desc">【改訂 2 間和洋室／純和風房】川湯溫泉現役口碑最佳和風溫泉旅館，源泉掛流強酸性硫磺泉＋桑拿質感極佳。</p>
+<div class="stay-drive-note">🚗 距屈斜路湖砂湯 9 分（7.8 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.0/5 (714) · Booking 8.2/10 (292) · Yahoo 4.23/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>獲選人氣溫泉旅館 250 選，強酸性硫磺泉與在地食材餐點水準高，免費戶外專用停車場無車高限制。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>川湯溫泉街周邊夜間較冷清；2 歲幼兒設施費與餐點計價須於訂房前再向館方確認（另加北海道宿泊稅）。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="http://suikazura.jp/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/osu-xin-xi-tang-bie-di-ren-dong-suikazura.ja.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n4', 'n4-bettei-suikazura')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n4-bettei-suikazura', 'n4')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
@@ -2735,6 +3306,7 @@
 <h3 class="stay-stop-title">N5–6｜知床宇登呂（連住 2 晚）</h3>
 <span class="stay-stop-meta">2027/06/24 (四) – 06/25 (五) · 2 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n56"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="46000" data-min="41000" data-stay-id="n56-kiki" data-stop="n56" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n56-kiki"></div>
@@ -2752,6 +3324,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://kids-stay.com/hotel/kiki-shiretoko-natural-resort/" rel="noopener" target="_blank">官網介紹 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n56', 'n56-kiki')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n56-kiki', 'n56')" type="button">☆ 選這間</button>
 </div>
@@ -2773,6 +3346,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.airbnb.jp/rooms/50476382" rel="noopener" target="_blank">Airbnb →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n56', 'n56-house')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n56-house', 'n56')" type="button">☆ 選這間</button>
 </div>
@@ -2794,8 +3368,53 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.airbnb.jp/rooms/1033168914398570218" rel="noopener" target="_blank">Airbnb →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n56', 'n56-utoro2023')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n56-utoro2023', 'n56')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="39500" data-min="32200" data-stay-id="n56-kitakobushi" data-stop="n56" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n56-kitakobushi"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">北辛夷知床渡假飯店（Kitakobushi Shiretoko）</div>
+<div class="stay-price est">預估 NT$32,200–39,500／2 晚（2 間海景雙床房・一泊二食）</div>
+<p class="stay-desc">【改訂 2 間 36–42㎡ 海景雙床房 ×2 晚】宇登呂港正對面知床旗艦飯店，8F 鄂霍次克海景大浴場＋免費借推車/離乳食。</p>
+<div class="stay-drive-note">🚗 距宇登呂港 2 分（0.65 km）｜距知床五湖 18 分（13.5 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.4/5 (3.0K) · Booking 9.0/10 (283) · 樂天 4.62/5 (1,662)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>知床口碑第一的旗艦溫泉飯店，免費借嬰兒推車／嬰兒床／離乳食，100–150 格免費戶外停車場輕鬆停 1.9m MPV。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>0–5 歲幼兒設施料為 ¥6,600/晚（2 晚約 NT$2,680，已計入總價）；先到先停，旺季連住 2 晚需提早卡位。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://www.shiretoko.co.jp/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/shiretoko-grand-kitakobushi.ja.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n56', 'n56-kitakobushi')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n56-kitakobushi', 'n56')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="45000" data-min="30800" data-stay-id="n56-shiretoko-daiichi" data-stop="n56" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n56-shiretoko-daiichi"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">知床第一飯店（Shiretoko Daiichi Hotel）</div>
+<div class="stay-price est">預估 NT$30,800–45,000／2 晚（2 間西館和室/雙床・一泊二食）</div>
+<p class="stay-desc">【改訂 2 間 36㎡ 西館和室雙床 ×2 晚】館內設室內溫水兒童戲水池（Aqua Land）＋招牌 80 品自助餐，2 歲費僅 ¥1,100/晚。</p>
+<div class="stay-drive-note">🚗 距宇登呂港 4 分（1.4 km）｜距知床五湖 20 分（14.6 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.2/5 (2.6K) · Booking 8.6/10 (662) · 樂天晚餐 4.60/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>館內兒童溫水戲水池超放電、80 品和洋中自助晚餐口碑極佳，2 歲幼兒設施費僅 ¥1,100/晚，120 格免費戶外車位。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>位於宇登呂高台上，晚餐後步行下山至港口較不便；部分戶外車位距入口需走幾分鐘。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://shiretoko-1.com/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/shiretoko-daiichi.ja.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n56', 'n56-shiretoko-daiichi')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n56-shiretoko-daiichi', 'n56')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
@@ -2806,6 +3425,7 @@
 <h3 class="stay-stop-title">N7｜網走湖／稻富地區</h3>
 <span class="stay-stop-meta">2027/06/26 (六) · 1 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n7"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="false" data-layout="2rooms" data-max="19500" data-min="17500" data-stay-id="n7-abashirikoso" data-stop="n7" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n7-abashirikoso"></div>
@@ -2823,6 +3443,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.abashirikoso.com/faq" rel="noopener" target="_blank">官網 FAQ →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n7', 'n7-abashirikoso')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n7-abashirikoso', 'n7')" type="button">☆ 選這間</button>
 </div>
@@ -2844,6 +3465,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/the-lodge-abashiri-45m-by-car-from-memanbetsu.zh-tw.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n7', 'n7-lodge')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n7-lodge', 'n7')" type="button">☆ 選這間</button>
 </div>
@@ -2872,8 +3494,53 @@
 </div>
 </div>
 <div class="stay-actions">
-<div><a class="stay-link-btn" href="https://www.hokutennooka.com/" rel="noopener" target="_blank">官方網站 →</a> <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/hokuten-no-oka-tsuruga-resort.ja.html" rel="noopener" target="_blank">Booking →</a></div>
+<div><a class="stay-link-btn" href="https://www.hokutennooka.com/" rel="noopener" target="_blank">官方網站 →</a> <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/hokuten-no-oka-tsuruga-resort.ja.html" rel="noopener" target="_blank">Booking →</a><button class="stay-map-jump-btn" onclick="focusStayOnMap('n7', 'n7-hokuten-no-oka-tsuruga')" type="button">📍 看位置</button>
+</div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n7-hokuten-no-oka-tsuruga', 'n7')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="9500" data-min="5500" data-stay-id="n7-dormy-inn-abashiri" data-stop="n7" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n7-dormy-inn-abashiri"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">天然溫泉 天都之湯 多美迎網走（Dormy Inn Abashiri）</div>
+<div class="stay-price est">預估 NT$5,500–9,500（2 間雙人/雙床房・素泊/含早）</div>
+<p class="stay-desc">【改訂 2 間商務雙床／雙人房】網走市中心高 CP 值首選，頂樓海景天然溫泉＋免費宵夜拉麵，周邊餐廳選擇最多。</p>
+<div class="stay-drive-note">🚗 距網走監獄 7 分（4.7 km）｜距流冰館 8 分（4.8 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.2/5 (2.0K) · Booking 8.4/10 (1,145)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>頂樓鄂霍次克海景大浴場＋免費夜鳴拉麵與冰棒，位於市中心吃海鮮晚餐超方便，週六房價相對溫泉飯店親民許多。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>標準房較小（13.4–15.3㎡）開大行李略擠；停車 ¥800/晚先到先停（平面 25 格＋立體限高 2.05m，1.9m MPV 可停）。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://dormy-hotels.com/dormyinn/hotels/abashiri/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.jalan.net/yad363985/" rel="noopener" target="_blank">Jalan →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n7', 'n7-dormy-inn-abashiri')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n7-dormy-inn-abashiri', 'n7')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="34248" data-min="13688" data-stay-id="n7-kita-no-dandan" data-stop="n7" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n7-kita-no-dandan"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">旅館 北之暖暖（Auberge Kita no Dandan）</div>
+<div class="stay-price est">預估 NT$13,688–34,248（2 間房・含早～一泊二食晚宴）</div>
+<p class="stay-desc">【改訂 2 間雙床／家庭房】全館僅 13 室的網走湖高評價美食旅宿，距網走監獄僅 2 分鐘，主打鄂霍次克全套料理。</p>
+<div class="stay-drive-note">🚗 距網走監獄 2 分（1.3 km）｜距流冰館 3 分（1.8 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.6/5 (147) · 樂天 4.65/5 (138) · Jalan 4.6/5</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>離網走監獄與流冰館最近（2–3 分鐘），全館 13 室安靜溫馨、海鮮全套料理評價極高，附 15 格免費戶外平面停車。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>⚠️ 官網 2026/10 公告「露天風呂設備故障暫停使用」，下訂前務必確認是否已修復，並同步確認 2 歲幼兒費用。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="http://kitanodandan.com/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.yukoyuko.net/8889" rel="noopener" target="_blank">ゆこゆこ →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n7', 'n7-kita-no-dandan')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n7-kita-no-dandan', 'n7')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
@@ -2884,6 +3551,7 @@
 <h3 class="stay-stop-title">N8｜層雲峽／東川／旭岳</h3>
 <span class="stay-stop-meta">2027/06/27 (日) · 1 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n8"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="22000" data-min="14000" data-stay-id="n8-hotel-taisetsu" data-stop="n8" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n8-hotel-taisetsu"></div>
@@ -2908,7 +3576,8 @@
 </div>
 </div>
 <div class="stay-actions">
-<div><a class="stay-link-btn" href="https://www.hotel-taisetsu.com/" rel="noopener" target="_blank">官方網站 →</a> <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/taisetsu.ja.html" rel="noopener" target="_blank">Booking →</a></div>
+<div><a class="stay-link-btn" href="https://www.hotel-taisetsu.com/" rel="noopener" target="_blank">官方網站 →</a> <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/taisetsu.ja.html" rel="noopener" target="_blank">Booking →</a><button class="stay-map-jump-btn" onclick="focusStayOnMap('n8', 'n8-hotel-taisetsu')" type="button">📍 看位置</button>
+</div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n8-hotel-taisetsu', 'n8')" type="button">☆ 選這間</button>
 </div>
 </div>
@@ -2929,6 +3598,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://villa-higashikawa.com/" rel="noopener" target="_blank">官網 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n8', 'n8-higashikawa')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n8-higashikawa', 'n8')" type="button">☆ 選這間</button>
 </div>
@@ -2951,8 +3621,53 @@
 <div>
 <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/villa-asahidake.html" rel="noopener" target="_blank">Booking →</a>
 <a class="stay-ref-link" href="https://www.booking.com/villas/city/jp/higashikawa-jp.html" rel="noopener" target="_blank">(價格參考)</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n8', 'n8-asahidake')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n8-asahidake', 'n8')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="false" data-highrated="true" data-layout="2rooms" data-max="25903" data-min="19338" data-stay-id="n8-lavista-daisetsuzan" data-stop="n8" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n8-lavista-daisetsuzan"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-far">需留意車程</span>
+</div>
+<div class="stay-name">拉維斯塔大雪山（La Vista Daisetsuzan）</div>
+<div class="stay-price est">預估 NT$19,338–25,903（2 間 32㎡ 和洋室・一泊二食）</div>
+<p class="stay-desc">【改訂 2 間 32㎡ 標準和洋室】共立集團歐風山岳溫泉飯店，含免費私人貸切湯屋與宵夜拉麵，和洋室榻榻米適合幼兒。</p>
+<div class="stay-drive-note">🚗 距旭岳纜車 1 分（0.65 km）｜距旭山動物園 49 分（41.4 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.2/5 (1.1K) · Booking 8.6/10 (332) · 樂天 4.33/5 (1,133)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>免費私人貸切風呂＋免費宵夜拉麵＋質感一泊二食，免費平面停車場好停 1.9m MPV，隔天順玩旭岳纜車與旭山動物園超順。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>位於旭岳溫泉而非層雲峽（不適合隔早再回黑岳纜車）；標準房僅淋浴無浴缸，需帶幼兒去貸切風呂洗澡。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://dormy-hotels.com/resort/hotels/la_daisetsuzan/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/la-vista-daisetsuzan.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n8', 'n8-lavista-daisetsuzan')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n8-lavista-daisetsuzan', 'n8')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="false" data-highrated="false" data-layout="2rooms" data-max="11368" data-min="7008" data-stay-id="n8-omo7-asahikawa" data-stop="n8" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n8-omo7-asahikawa"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-far">需留意車程</span>
+</div>
+<div class="stay-name">星野集團 OMO7 旭川（OMO7 Asahikawa）</div>
+<div class="stay-price est">預估 NT$7,008–11,368（2 間 36㎡ 和洋雙床房・素泊/含早）</div>
+<p class="stay-desc">【改訂 2 間 36㎡ 榻榻米雙床房】星野都市設計飯店，離旭山動物園僅 24 分，大廳有動物園導覽講座且房價極親民。</p>
+<div class="stay-drive-note">🚗 距旭山動物園 24 分（9.6 km）｜距層雲峽 82 分（65 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-mid">★ 中上</span><span class="stay-rating-scores">Google 4.0/5 (4.2K) · Booking 8.0/10 (1,254) · Agoda 8.0/10</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>隔天一早直衝旭山動物園開門最省車程！周邊旭川拉麵與居酒屋選擇豐富，大廳空間寬敞親子友善。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>須前一天下午先逛完層雲峽再開進旭川市區；戶外專用停車 ¥1,000/晚先到先停（無限高，每次進出計費）。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://hoshinoresorts.com/ja/hotels/omo7asahikawa/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/xing-ye-rizoto-omo7-xu-chuan.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n8', 'n8-omo7-asahikawa')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n8-omo7-asahikawa', 'n8')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
@@ -2963,6 +3678,7 @@
 <h3 class="stay-stop-title">N9｜富良野北之峰核心</h3>
 <span class="stay-stop-meta">2027/06/28 (一) · 1 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n9"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="17500" data-min="13800" data-stay-id="n9-naturwald" data-stop="n9" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n9-naturwald"></div>
@@ -2980,6 +3696,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://naturwald-furano.com/stay/6427" rel="noopener" target="_blank">官方方案 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n9', 'n9-naturwald')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n9-naturwald', 'n9')" type="button">☆ 選這間</button>
 </div>
@@ -3001,6 +3718,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/fenix-furano.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n9', 'n9-fenix')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n9-fenix', 'n9')" type="button">☆ 選這間</button>
 </div>
@@ -3022,8 +3740,53 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.booking.com/hotel/jp/fresh-powder-apartment.zh-tw.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n9', 'n9-freshpowder')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n9-freshpowder', 'n9')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="16240" data-min="13804" data-stay-id="n9-lavista-furano-hills" data-stop="n9" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n9-lavista-furano-hills"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">富良野拉維斯塔山飯店（La Vista Furano Hills）</div>
+<div class="stay-price est">預估 NT$13,804–16,240（2 間 26–37㎡ 雙床房・素泊/含早）</div>
+<p class="stay-desc">【改訂 2 間 26–37㎡ 雙床房】富良野車站旁極高評溫泉飯店，頂樓 3 間免費免預約貸切風呂＋宵夜拉麵，0–2 歲免費。</p>
+<div class="stay-drive-note">🚗 距森林精靈露台 12 分（6.3 km）｜距富田農場 14 分（9.1 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.5/5 (1.6K) · Agoda 9.0/10 (10.2K) · Booking 8.8/10 (1.9K)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>頂樓天然溫泉＋3 間免費貸切風呂（帶 2 歲幼兒泡湯超讚）＋免費宵夜拉麵／冰棒，富良野市區覓食最方便。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>免費停車立體區限高 2.1m 但車寬標註 1.7m 較緊，開 ~1.73m 寬 Noah/Voxy 抵達時請現場人員引導停戶外平面區。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://dormy-hotels.com/dormyinn/hotels/furano/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/la-vista-furano-hills.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n9', 'n9-lavista-furano-hills')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n9-lavista-furano-hills', 'n9')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="12180" data-min="7308" data-stay-id="n9-nozo-hotel" data-stop="n9" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n9-nozo-hotel"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">富良野 Nozo 飯店（Nozo Hotel）</div>
+<div class="stay-price est">預估 NT$7,308–12,180（2 間 28㎡ 豪華雙床房・素泊/含早）</div>
+<p class="stay-desc">【改訂 2 間 28㎡ 豪華雙床房】2023 年全新開幕北之峰現代設計飯店，附專屬兒童遊戲室（Kids Room）、大浴場與洗衣房。</p>
+<div class="stay-drive-note">🚗 距森林精靈露台 7 分（3.9 km）｜距富田農場 19 分（10.8 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.4/5 (282) · Agoda 9.0/10 (3.0K) · Booking 8.8/10 (1.0K)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>2023 全新硬體＋專屬兒童遊戲室＋洗衣房，免費平面停車場無限高好停，價格在 6 月底富良野極具競爭力。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>大浴場為人工溫浴（非天然溫泉），且除套房外房內無浴缸（僅淋浴間）；建議選 28㎡ 以上房型避免行李擁擠。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://nozohotel.com/en/rooms/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/nozo-fu-liang-ye-shi.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n9', 'n9-nozo-hotel')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n9-nozo-hotel', 'n9')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
@@ -3034,6 +3797,7 @@
 <h3 class="stay-stop-title">N10–11｜札幌市區（連住 2 晚）</h3>
 <span class="stay-stop-meta">2027/06/29 (二) – 06/30 (三) · 2 晚</span>
 </div>
+<div class="stay-compare-wrap" data-compare-stop="n1011"></div>
 <div class="stay-grid">
 <article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="24000" data-min="19500" data-stay-id="n1011-keio" data-stop="n1011" data-type="hotel">
 <div class="stay-gallery-wrap" data-gallery-id="n1011-keio"></div>
@@ -3051,6 +3815,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.keioplaza-sapporo.co.jp/hotels/scene/family.html" rel="noopener" target="_blank">家庭房 →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1011', 'n1011-keio')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n1011-keio', 'n1011')" type="button">☆ 選這間</button>
 </div>
@@ -3072,6 +3837,7 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.orbitz.com/Sapporo-Hotels-Randor-Residential-Hotel-Sapporo-Suites.h35303147.Hotel-Information" rel="noopener" target="_blank">Orbitz →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1011', 'n1011-randor-suites')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n1011-randor-suites', 'n1011')" type="button">☆ 選這間</button>
 </div>
@@ -3093,14 +3859,82 @@
 <div class="stay-actions">
 <div>
 <a class="stay-link-btn" href="https://www.hotels.com/ho4082678304/" rel="noopener" target="_blank">Hotels.com →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1011', 'n1011-randor-heritage')" type="button">📍 看位置</button>
 </div>
 <button class="stay-pick-btn" onclick="toggleStayPick('n1011-randor-heritage', 'n1011')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="34591" data-min="29882" data-stay-id="n1011-jr-tower-nikko" data-stop="n1011" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n1011-jr-tower-nikko"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">JR 塔日航札幌飯店（JR Tower Hotel Nikko）</div>
+<div class="stay-price est">預估 NT$29,882–34,591／2 晚（2 間 30㎡ 雙床房・素泊）</div>
+<p class="stay-desc">【改訂 2 間 30㎡ 雙床房 ×2 晚】直結 JR 札幌站與百貨商場，推車雨天零阻礙，JR Tower East 停車場限高 2.2m 穩停 MPV。</p>
+<div class="stay-drive-note">🚗 札幌車站直結 0 分（0.25 km）｜距大通公園 10 分（1.9 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-top">★ 極高評</span><span class="stay-rating-scores">Google 4.5/5 (3.7K) · Agoda 9.2/10 (8.9K) · Booking 9.1/10 (1.5K)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>札幌最高評級五星飯店，直結車站與地下街、12 歲以下不佔床免費，合作立體停車場限高 2.2m（¥1,650/晚）可停 Noah/Voxy。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>總價較高，22F 高空溫泉 Spa 僅限 18 歲以上（大人須輪流）；札幌站周邊施工中，停車場不可預約。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://www.jrhotels.co.jp/tower/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/jr-tower-nikko-sapporo.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1011', 'n1011-jr-tower-nikko')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n1011-jr-tower-nikko', 'n1011')" type="button">☆ 選這間</button>
+</div>
+</div>
+</article>
+<article class="stay-item" data-core="true" data-highrated="true" data-layout="2rooms" data-max="22736" data-min="14839" data-stay-id="n1011-sapporo-grand" data-stop="n1011" data-type="hotel">
+<div class="stay-gallery-wrap" data-gallery-id="n1011-sapporo-grand"></div>
+<div class="stay-body-pad">
+<div>
+<div class="stay-badges"><span class="s-badge s-badge-layout-2rooms">🛏️ 改訂 2 間房</span>
+<span class="s-badge s-badge-hotel">飯店</span>
+<span class="s-badge s-badge-core">核心區</span>
+</div>
+<div class="stay-name">札幌格蘭大飯店（Sapporo Grand Hotel）</div>
+<div class="stay-price est">預估 NT$14,839–22,736／2 晚（2 間雙床/連通房・素泊/含早）</div>
+<p class="stay-desc">【改訂 2 間 27㎡ 雙床房或 70㎡ 連通房 ×2 晚】直結駅前通地下步行空間，位居札幌站與大通公園正中央，亦可選脫鞋和洋室。</p>
+<div class="stay-drive-note">🚗 距札幌車站 4 分（0.5 km）｜距大通公園 5 分（0.85 km）</div><div class="stay-review-box"><div class="stay-rating-line"><span class="rating-tier-pill tier-high">★ 高評</span><span class="stay-rating-scores">Google 4.3/5 (3.2K) · Booking 8.8/10 (1.5K) · 樂天 4.45/5 (6.8K)</span></div><div class="stay-review-pros">👍 <strong>好評：</strong>直結地下道雨天好推車、早餐口碑極佳，2 晚總價比日航親民許多，且提供 0–2 歲嬰兒床租借（¥1,600/晚）。</div><div class="stay-review-cons">⚠️ <strong>避雷：</strong>⚠️ 機械車位限高 1.55m 不可停 MPV，務必向櫃台申請「戶外平面大型車位」（¥3,500/晚，無車高限制）。</div></div>
+</div>
+<div class="stay-actions">
+<div>
+<a class="stay-link-btn" href="https://grand1934.com/" rel="noopener" target="_blank">官網 →</a><a class="stay-link-btn" href="https://www.booking.com/hotel/jp/sapporo-grand.html" rel="noopener" target="_blank">Booking →</a>
+<button class="stay-map-jump-btn" onclick="focusStayOnMap('n1011', 'n1011-sapporo-grand')" type="button">📍 看位置</button>
+</div>
+<button class="stay-pick-btn" onclick="toggleStayPick('n1011-sapporo-grand', 'n1011')" type="button">☆ 選這間</button>
 </div>
 </div>
 </article>
 </div>
 </div>
 </section>
+
+<section class="view-panel" id="tab-spots">
+<div class="section-card">
+  <h2>🎡 2 歲幼兒友善・親子候選景點名單（新增／取代建議）</h2>
+  <div class="spots-hero-note">
+    綜合台灣與日本親子自駕實測攻略，針對 <strong>2 歲男寶（悠悠，午睡窗 12:00–14:00）</strong> 精選 <strong>16 個高口碑親子景點</strong>，並已逐一核對 <strong>2027/06/20–07/01 實際星期幾與公休日</strong>！直接標註建議<strong>「🔄 取代哪個原景點」</strong>或<strong>「➕ 哪一天順路新增」</strong>，點選卡片右下角可收藏進口袋名單。
+  </div>
+  <div class="spots-summary-bar">
+    <div>⭐ 口袋名單已收藏：<strong id="spotsSavedCount">0</strong> 個候選景點（自動儲存在本機瀏覽器）</div>
+    <div style="font-size:12px;">💡 必看 2027 實務提醒：<strong>旭山動物園 2027/4/29 起大人票漲至 ¥1,400</strong>｜<strong>白金青池停車費 ¥1,000</strong>｜<strong>網走監獄蠟像恐嚇哭 2 歲幼童</strong></div>
+  </div>
+  <div class="spots-filter-row" id="spotsFilterBar">
+    <button type="button" class="spot-chip active" data-sfilter="all" onclick="filterToddlerSpots('all')">全部候選 (16)</button>
+    <button type="button" class="spot-chip" data-sfilter="replace" onclick="filterToddlerSpots('replace')">🔄 強烈建議取代 (5)</button>
+    <button type="button" class="spot-chip" data-sfilter="add" onclick="filterToddlerSpots('add')">➕ 順路新增放電 (8)</button>
+    <button type="button" class="spot-chip" data-sfilter="animal" onclick="filterToddlerSpots('animal')">🐾 動物互動 (6)</button>
+    <button type="button" class="spot-chip" data-sfilter="indoor" onclick="filterToddlerSpots('indoor')">🌧️ 室內／雨備 (6)</button>
+    <button type="button" class="spot-chip" data-sfilter="saved" onclick="filterToddlerSpots('saved')">⭐ 我的口袋名單</button>
+  </div>
+  <div class="spots-grid" id="toddlerSpotsGrid"></div>
+</div>
+</section>
+
 </main>
 <script>
   const STORAGE_KEY = 'hokkaido_2027_12d_checklist_v1';
@@ -3111,6 +3945,9 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (tabName === 'map' && typeof window.ensureLeafletMapReady === 'function') {
       setTimeout(() => window.ensureLeafletMapReady(), 90);
+    }
+    if (tabName === 'stays' && typeof window.ensureStaysMapReady === 'function') {
+      setTimeout(() => window.ensureStaysMapReady(), 90);
     }
   }
   function selectDay(dayVal) {
@@ -3830,6 +4667,18 @@
         totalEl.textContent = rangeStr + (unpriced > 0 ? `（另有 ${unpriced} 站依 Airbnb 實價）` : '');
       }
     }
+    const fixedEl = document.getElementById('staysTripFixedTotal');
+    if (fixedEl) {
+      if (pickedStops.length === 0) {
+        fixedEl.textContent = 'NT$142,426–152,426（未含住宿）';
+      } else {
+        const fMin = 99426 + 43000 + minSum;
+        const fMax = 99426 + 53000 + maxSum;
+        fixedEl.textContent = `${fmtNtd(fMin)}–${fmtNtd(fMax)}` + (unpriced > 0 ? '＋實價' : '');
+      }
+    }
+    if (typeof window.renderStayCompareTables === 'function') window.renderStayCompareTables();
+    if (typeof window.renderStaysMap === 'function' && window._staysMapInit) window.renderStaysMap();
   }
   function toggleStayPick(stayId, stopId) {
     const picks = loadStayPicks();
@@ -3856,12 +4705,15 @@
       card.classList.toggle('hidden', !stopMatch || !anyVisible);
     });
   }
-  function filterStaysStop(stopId) {
-    staysCurrentStop = stopId;
-    document.querySelectorAll('#staysStopFilters .stays-chip').forEach(b => {
-      b.classList.toggle('active', b.dataset.stop === stopId);
+  function filterStaysStop(stopVal) {
+    staysCurrentStop = stopVal;
+    document.querySelectorAll('#staysStopFilters .stays-chip').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.stop === stopVal);
     });
     applyStayFilters();
+    if (typeof window.renderStaysMap === 'function' && window._staysMapInit) {
+      window.renderStaysMap();
+    }
   }
   function filterStaysType(typeVal) {
     staysCurrentType = typeVal;
@@ -3873,26 +4725,111 @@
   document.addEventListener('DOMContentLoaded', renderStayPicks);
 </script>
 <div class="stay-lightbox" id="stayLightbox" onclick="closeStayLightbox(event)">
-<button class="stay-lightbox-close" onclick="closeStayLightbox()" type="button">×</button>
-<img alt="飯店照片預覽" id="stayLightboxImg" referrerpolicy="no-referrer" src=""/>
+<button class="stay-lightbox-close" onclick="closeStayLightbox()" type="button" aria-label="關閉預覽">×</button>
+<div class="stay-lb-stage">
+  <button class="stay-lb-nav stay-lb-prev" id="stayLbPrev" onclick="stepStayLightbox(-1, event)" type="button" aria-label="上一張">‹</button>
+  <img alt="飯店照片預覽" id="stayLightboxImg" referrerpolicy="no-referrer" src=""/>
+  <button class="stay-lb-nav stay-lb-next" id="stayLbNext" onclick="stepStayLightbox(1, event)" type="button" aria-label="下一張">›</button>
+</div>
+<div class="stay-lb-meta">
+  <span id="stayLbTitle">飯店照片</span>
+  <span class="stay-lb-counter" id="stayLbCounter">1 / 1</span>
+</div>
+<div class="stay-lb-thumbs" id="stayLbThumbs"></div>
 </div>
 <script>
   // 每間住宿照片陣列（建議每間填入至少 5 張真實飯店／房型照片網址）
   // 範例： "n1-tower": ["https://.../1.jpg", "https://.../2.jpg", "https://.../3.jpg", "https://.../4.jpg", "https://.../5.jpg"]
-  const STAYS_GALLERY_DATA = {"n1-tower": ["https://www.snowtomamu.jp/winter/hotel/tower/images/type05_room01.jpg", "https://www.snowtomamu.jp/winter/hotel/tower/images/type09_room01.jpg", "https://seascape.com.tw/wp-content/uploads/2026/10/tomamu-the-tower-rooms-2.jpg.webp", "https://lilliansblog.com/wp-content/uploads/2026/10/%E5%8C%97%E6%B5%B7%E9%81%93Tomamu%E6%98%9F%E9%87%8E%E5%BA%A6%E5%81%87%E6%9D%91%EF%BC%9Athe-tower%E6%88%BF%E9%96%93-6.jpg", "https://www.snowtomamu.jp/winter/hotel/tower/images/room_map_family_fourth.png"], "n1-risonare": ["https://www.snowtomamu.jp/winter/en/hotel/risonare/images/type01_pic01.jpg", "https://www.snowtomamu.jp/winter/en/hotel/risonare/images/type01_pic02.jpg", "https://www.snowtomamu.jp/summer/hotel/risonare/images/type03_pic01_02.jpg", "https://www.snowtomamu.jp/summer/hotel/risonare/images/skiers_pic05.jpg", "https://www.snowtomamu.jp/winter/hotel/risonare/images/room01.jpg", "https://powderholidays.com/sites/default/files/2020-12/TM-HRRT-R-bathroom2.JPG"], "n2-kangetsuen": ["https://ak-d.tripcdn.com/images/1mc2x12000d9pj9pz2678_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1mc6512000itktkgx4F63_W_750_1624_R5.webp", "https://www.hokkaidolibrary.com/img/hotel_pic/MG.jpg", "https://www.hokkaidolibrary.com/img/hotel_pic/MOON_WY.jpg", "https://www.hokkaidolibrary.com/img/hotel_pic/DOGG_WYSPC.jpg"], "n2-feriendorf": ["https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-42.jpg", "https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-49.jpg", "https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-58.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/479103257.jpg?k=858e8b5fc2be5591a1d592fdda6caff76f2d5a9ff47927f0ce60dffe61c819d1&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/219614820.jpg?k=9853cb1a08b7684dcbe41e20bc0a3a57339d15c9fd3a6ae3efdcf03a57a0a894&o="], "n3-tsuruga": ["https://www.tsuruga.com/rooms/annex/images/img_roo10_1.jpg", "https://www.tsuruga.com/rooms/annex/images/img_roo1_2.jpg", "https://www.tsuruga.com/rooms/rera/images/img_roo1_1.jpg", "https://www.tsuruga.com/rooms/rera/images/img_roo1_2.jpg", "https://ak-d.tripcdn.com/images/02053120008ywsvopA7E8_R_960_660_R5_D.webp"], "n3-aioi": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1425790170855532409/original/5e90a2b3-cbc7-49fc-b074-a1738082941f.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1425790170855532409/original/64b04644-cb11-4e30-a006-b35088fc1081.jpeg"], "n3-tsukushi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/219634586.jpg?k=533501e847b886c83aec151b3a7791db83ceb5f3b9c863a56cbb47184b040ab6&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/519064602.jpg?k=3b02a4aa3dce4d4cdaa50c83ea24f2ed2a0e6bb1c5e934480088a84c84b3e7ed&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/519064751.jpg?k=b0cadb0c72ae2d972b827ee8b77e065b7178fa86afa271d2b9b3e41a3d2f1831&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/541910303.jpg?k=3bef1689229a659ede17304265de27c35597a656fd04b1a8c06e1b9dfd741f20&o=", "https://ac-a.static.booking.cn/xdata/images/hotel/square600/828484613.webp?k=898c12455232207c033ecc4f8f6c79bac43734fb31a6497964582a147c14ce4f&o="], "n4-prince": ["https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2019/08/family-room.jpg", "https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2024/04/014_%E5%B1%88%E6%96%9C%E8%B7%AF_%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC_03.jpg", "https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2019/08/twin-room-B-kussharo-prince-hotel.jpg", "https://uu-beihaidao.tw/wp/wp-content/uploads/2025/01/kussharo-prinnce117-scaled-e1733885947516-1.jpg", "https://uu-beihaidao.tw/wp/wp-content/uploads/2025/01/kussharo-prinnce116-scaled-e1733885870715-1-1024x577.jpg"], "n4-wakkanupuri": ["https://wakkanupuri.com/fure/assets/images/guestroom/slider/01.jpg", "https://wakkanupuri.com/fure/assets/images/guestroom/slider/02.jpg", "https://wakkanupuri.com/fure/assets/images/top/onsen.jpg", "https://wakkanupuri.com/wakkanupuri/assets/images/facility/slider/02.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/674270834.jpg?k=615fdcc5805805c3de6f14f49e89e3af2633ccac7ddde52973b3e150c6941bbe&o="], "n4-teshikaga": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/838564310.jpg?k=7689bde7278293d16dac1f0d496c8b8f6a897e5d9f1cb5579d6737c97f7a76ae&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/759851562.jpg?k=58f06216dedd20917ef30db0a4b4b5fa2b9357ec91019b23dbae42e9ea5f8c19&o=", "https://ak-d.tripcdn.com/images/1ik3712000sl0mlv1D8D3_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1ik4y12000tejblvm033F_R_960_660_R5_D.webp", "https://content.skyscnr.com/available/2625885093/2625885093_WxH.jpg"], "n4-birch": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MDE5OTAyODcyNDQyNzAxMw==/original/6550615d-583d-491a-b457-ef37622774ff.jpeg"], "n56-kiki": ["https://www.kikishiretoko.co.jp/kiki_wp/wp-content/themes/kikishiretoko_2026/imgs/rooms/natural-family-force/rooms_slide1.jpg", "https://www.kikishiretoko.co.jp/kiki_wp/wp-content/themes/kikishiretoko_2026/imgs/rooms/rooms_img10.jpg", "https://static.gltjp.com/glt/data/directory/17000/16296/20241010_090439_8261a99d_w1920.webp", "https://gogojp.tw/wp-content/uploads/2025/10/20251007163711_0_50da93.jpg", "https://img.travel.rakuten.co.jp/share/image_up/16554/LARGE/2c6a4f92d91548f22dd400601b5c25ef41d30d18.47.9.26.3.jpg"], "n56-house": ["https://a0.muscache.com/im/pictures/miso/Hosting-50476382/original/8690c46a-3c4a-4326-95d4-8ac04f9b6a12.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/miso/Hosting-50476382/original/65be7587-bdd5-4c27-b612-70002cbc261a.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/9c89b4ba-8cd4-44e1-8246-0460a801e7eb.jpg"], "n56-utoro2023": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1033168914398570218/original/538ee4e3-28b1-432a-bfaa-a39df9653a9c.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTAzMzE2ODkxNDM5ODU3MDIxOA%3D%3D/original/eb8a7f6b-b2df-4ce5-8d3c-ea2aa8574294.jpeg?im_w=720"], "n7-abashirikoso": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/470274577.jpg?k=db30304a4e520fd56c543429b64e01906b949985002b5ef76953b97cbe323586&o=", "https://pix10.agoda.net/hotelImages/411178/1136208567/214525579da6050371e193b4b27924d0.jpg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/hotelImages/411178/1136208567/e0ca0a5ded8aeb3f33e320c979991f23.jpeg?va=1&ce=3&s=800x600", "https://images.trvl-media.com/lodging/16000000/15420000/15412500/15412482/9e988aac.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://japanese-onsen.com/wp-content/uploads/2024/07/abashirikoso-hotel8.jpg"], "n7-lodge": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/477237105.jpg?k=04d61e2a5fd829a20f4830da578aba6d81602f3a798b1cc270d79e03b8dfe95a&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/475797803.jpg?k=230709a0192c80a5c1c8d13da969dad79ef0a1da2b7f2dc3995633917d7fc9ac&o=", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/05914080.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/b3c82e43.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/5bb58d97.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill"], "n8-higashikawa": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ0NTU4ODU1NTY3NTc4NTY1Mg==/original/eb8ebe37-e693-4184-81ed-291e1d1ad815.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ0NTU4ODU1NTY3NTc4NTY1Mg==/original/e9d87d43-087c-46fa-9aa3-e42ae159c966.jpeg?im_w=720"], "n8-asahidake": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/b5667031-9fcc-4ec1-b969-880e94efc84e.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/f76d606e-7c18-4409-a189-de5558392fe3.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/bb093cb6-8c15-49c9-a6e4-d3eebe1e1c5d.jpeg"], "n9-naturwald": ["https://pix10.agoda.net/hotelImages/336805/7286214/b28114f3b9487751f2274527a87a03f3.jpeg?va=1&ce=3&s=414x232", "https://q-xx.bstatic.com/xdata/images/hotel/max300/825507799.jpg?k=135ca8b7bbbdbb40a5175b25eb064a90663c7814c11707c67362b6984dd78e3c&o=", "https://img.gototravel.tw/2019/Hokkaido/hotel/Hotel-Naturwald-Furano/Hotel-Naturwald-Furano-12.jpg", "https://img.bobblog.tw/2019/Hokkaido/hotel/Hotel-Naturwald-Furano/Hotel-Naturwald-Furano-14.jpg", "https://i0.wp.com/itravelblog.net/wp-content/uploads/2016/05/26873327980_886d0ab59c_b.jpg"], "n9-fenix": ["https://www.powderlife.com/wp-content/uploads/2024/05/fenix-furano-two-bedroom-suite-01.jpg", "https://images.squarespace-cdn.com/content/v1/6551cac2fdcc0c0bcf420e60/1764822333117-AAGN0LZVYZLEF1YOOMQR/FF_02_1BR+Suite.jpg", "https://www.samuraisnow.com/sites/default/files/Fenix-Furano-1-Bedroom-Premier-Apartment-2_0.jpg", "https://www.samuraisnow.com/sites/default/files/Fenix-Furano-1-Bedroom-Premier-Apartment-7_0.jpg", "https://d1he78nyljqsh3.cloudfront.net/properties/Fenix-West/_480x317_crop_center-center_60_line/15-Fenix.jpg"], "n9-freshpowder": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694085.jpg?k=9930f1e7d32c4222f053b98c0f588527223d109453e87bbc642303cea8b085ef&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694795.jpg?k=a2673afb74ecad15ce60cac184dafa10688fa4a4884859825d76b66f38672f65&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694877.jpg?k=9847ab54353ea542d56fb9afe6020c809928619b9b27979ed13ef756499e1b84&o=", "https://images.trvl-media.com/lodging/16000000/15390000/15382500/15382453/b8bd6ade.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://pix10.agoda.net/hotelImages/407966/-1/cf35467d286f410df55e5b8a5a0c7341.jpg?va=1&ca=9&ce=1&s=414x232&ar=16x9"], "n1011-keio": ["https://pix10.agoda.net/property/42890/1315383625/5b62c55cc5df3eda8fd62c39204826eb.jpeg?va=1&ce=3&s=1024x768", "https://ak-d.tripcdn.com/images/1mc5212000lch484pF562_W_750_1624_R5.webp", "https://pix10.agoda.net/hotelImages/42890/4639711/c4d7f9fea501e75d81a64cfa78217fa7.jpeg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/hotelImages/42890/3379511/3a6148a4e9b0adff91cfadc5263c9c8c.jpeg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/generic/7723e2b1339f4e83c943384867705be2.jpeg?va=1&ce=2&s=1024x768"], "n1011-randor-suites": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/291012853.jpg?k=d2f0c4413ca3e2fbc11d624c4ed4dbf71c789329c8e3196e37e567f70b4c4a09&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/291012987.jpg?k=3b359f0ac627fe94d33b8d5a30a82570355c86b6f4ea9c65605dcf46ea7724c0&o=", "https://ak-d.tripcdn.com/images/0225g120009t9wh3p3079_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/0221c120009ta08gg0C70_W_750_1624_R5.webp", "https://ak-d.tripcdn.com/images/0222y120009t9xgxq4DD0_W_750_1624_R5.webp"], "n1011-randor-heritage": ["https://images.trvl-media.com/lodging/128000000/127560000/127552500/127552447/v2/191b9d35.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://imgservice.sonder.com/jpg/500x245/AzRT8xsWDLcQL9frPSuXFfBPP68gnzkfmgGPsxCmnowuVp_VK83QtIkP7Bd-6IIMwiROphjXkWPkqfgA6G3uzOKrlUBOvNimzZ_CJuGLmCA0n6pTjieCCxOX48uLTzep2Jp_MA5Rn-bq0E_K3LKcpMEi9bdGczhGuVq4ns_1yhBYujI2bXIWEBWimD0Wkrd7", "https://imgservice.sonder.com/jpg/960x515/AzRT8xsWDLcQL9frPSuXFfBPP68gnzkfmgGPsxCmnowuVp_VK83QtIkP7Bd-6IIMwiROpx3ZkWDiqfgH6G3uzOsDWZ9tn84Je0tj_FKRqDvagmaTit3eBIjUADu730WddR2mv2hmEbaJW2SjI7uqSI1_FVn3nPg9cTO-P4reVNUUn_7Fmy-DD43O7kdVvZEd?property_id=BC-16015624", "https://www.img-ikyu.com/contents/biz/dg/guide/acc2/00082782/img/a_ss_02_260717.jpg?auto=compress,format&fit=crop&h=500&lossless=0&w=750", "https://q-xx.bstatic.com/xdata/images/hotel/max500/849318647.jpg?k=41ee23c4e831b16ba4d199139549294bc73cdb8ee31ca24cf9839482b561436d&o="], "n1-club-med-tomamu": ["https://assets.dream.clubmed/pm_7531_209_209674-q2in9rbuas-swhr.jpg", "https://cdn.tatlerasia.com/tatlerasia/i/2024/08/27105221-club-med-tomamu-dexlue-room-forest-view_cover_1599x1066.jpg", "https://www.img-ikyu.com/contents/common/image/acc4/00030824/1/org/13053154.jpg?auto=compress,format&fit=crop&h=440&lossless=0&w=750", "https://ak-d.tripcdn.com/images/1mi35224x98lq9h0r337D_Q90.jpg?proc=source/trip", "https://westminstertravel.com/images/travel/travel_products/gallery/WTL/Japan/Hokkaido/Club_Med_Tomamu/Club_Med_Tomamu.jpg"], "n2-tokachigawa-daiichi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/536507833.jpg?k=c907b1aa1057757181fb4d25cdffcffd41eba35856ddc020ac66008b808b439e&o=", "https://images.trvl-media.com/lodging/8000000/7220000/7212900/7212870/df1994fe.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/8000000/7220000/7212900/7212870/2e7b98eb.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://www.img-ikyu.com/contents/common/image/acc7/00000877/2/org/12686088.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596", "https://www.img-ikyu.com/contents/common/image/acc7/00000877/2/org/10004917.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596"], "n7-hokuten-no-oka-tsuruga": ["https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/7433abb9.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/c7e3ea4f.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/7e2cbcb9.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://res.klook.com/klook-hotel/image/upload/w_750,c_fill,q_85/travelapi/5000000/4030000/4022600/4022579/2b39dd93_z.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/498784736.jpg?k=ac5fc275a709b3f04f2925b457a4cf1f6b9b09873fc064512d92392776024502&o="], "n8-hotel-taisetsu": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/166513880.jpg?k=88eec63b5c394f42aedda54d3ef8000305e4980d92ef7002dde91c650d192761&o=", "https://uu-nippon.com/hokkaido/wp/wp-content/uploads/2024/10/taisetsu_room_a02-1.jpg", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/382973142.jpg?k=aef9e1a745c44365e99d69bfb75973a7e8210224a1609d6a68187f3ef1c44487&o=", "https://www.img-ikyu.com/contents/common/image/acc7/00001617/2/org/11726774.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596", "https://selected-ryokan.com/wp-content/uploads/2015/04/hotel-taisetsu_zo002.jpg"]};
+  const STAYS_GALLERY_DATA = {"n1-tower": ["https://www.snowtomamu.jp/winter/hotel/tower/images/type05_room01.jpg", "https://www.snowtomamu.jp/winter/hotel/tower/images/type09_room01.jpg", "https://seascape.com.tw/wp-content/uploads/2026/10/tomamu-the-tower-rooms-2.jpg.webp", "https://lilliansblog.com/wp-content/uploads/2026/10/%E5%8C%97%E6%B5%B7%E9%81%93Tomamu%E6%98%9F%E9%87%8E%E5%BA%A6%E5%81%87%E6%9D%91%EF%BC%9Athe-tower%E6%88%BF%E9%96%93-6.jpg", "https://www.snowtomamu.jp/winter/hotel/tower/images/room_map_family_fourth.png"], "n1-risonare": ["https://www.snowtomamu.jp/winter/en/hotel/risonare/images/type01_pic01.jpg", "https://www.snowtomamu.jp/winter/en/hotel/risonare/images/type01_pic02.jpg", "https://www.snowtomamu.jp/summer/hotel/risonare/images/type03_pic01_02.jpg", "https://www.snowtomamu.jp/summer/hotel/risonare/images/skiers_pic05.jpg", "https://www.snowtomamu.jp/winter/hotel/risonare/images/room01.jpg", "https://powderholidays.com/sites/default/files/2020-12/TM-HRRT-R-bathroom2.JPG"], "n2-kangetsuen": ["https://ak-d.tripcdn.com/images/1mc2x12000d9pj9pz2678_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1mc6512000itktkgx4F63_W_750_1624_R5.webp", "https://www.hokkaidolibrary.com/img/hotel_pic/MG.jpg", "https://www.hokkaidolibrary.com/img/hotel_pic/MOON_WY.jpg", "https://www.hokkaidolibrary.com/img/hotel_pic/DOGG_WYSPC.jpg"], "n2-feriendorf": ["https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-42.jpg", "https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-49.jpg", "https://www.daisyyohoho.com/wp-content/uploads/2019/04/Nakasatsunai-Feriendorf-58.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/479103257.jpg?k=858e8b5fc2be5591a1d592fdda6caff76f2d5a9ff47927f0ce60dffe61c819d1&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/219614820.jpg?k=9853cb1a08b7684dcbe41e20bc0a3a57339d15c9fd3a6ae3efdcf03a57a0a894&o="], "n3-tsuruga": ["https://www.tsuruga.com/rooms/annex/images/img_roo10_1.jpg", "https://www.tsuruga.com/rooms/annex/images/img_roo1_2.jpg", "https://www.tsuruga.com/rooms/rera/images/img_roo1_1.jpg", "https://www.tsuruga.com/rooms/rera/images/img_roo1_2.jpg", "https://ak-d.tripcdn.com/images/02053120008ywsvopA7E8_R_960_660_R5_D.webp"], "n3-aioi": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1425790170855532409/original/5e90a2b3-cbc7-49fc-b074-a1738082941f.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1425790170855532409/original/64b04644-cb11-4e30-a006-b35088fc1081.jpeg"], "n3-tsukushi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/219634586.jpg?k=533501e847b886c83aec151b3a7791db83ceb5f3b9c863a56cbb47184b040ab6&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/519064602.jpg?k=3b02a4aa3dce4d4cdaa50c83ea24f2ed2a0e6bb1c5e934480088a84c84b3e7ed&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/519064751.jpg?k=b0cadb0c72ae2d972b827ee8b77e065b7178fa86afa271d2b9b3e41a3d2f1831&o=", "https://q-xx.bstatic.com/xdata/images/hotel/max300/541910303.jpg?k=3bef1689229a659ede17304265de27c35597a656fd04b1a8c06e1b9dfd741f20&o=", "https://ac-a.static.booking.cn/xdata/images/hotel/square600/828484613.webp?k=898c12455232207c033ecc4f8f6c79bac43734fb31a6497964582a147c14ce4f&o="], "n4-prince": ["https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2019/08/family-room.jpg", "https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2024/04/014_%E5%B1%88%E6%96%9C%E8%B7%AF_%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC_03.jpg", "https://www.princehotels.com/kussharo/wp-content/uploads/sites/45/2019/08/twin-room-B-kussharo-prince-hotel.jpg", "https://uu-beihaidao.tw/wp/wp-content/uploads/2025/01/kussharo-prinnce117-scaled-e1733885947516-1.jpg", "https://uu-beihaidao.tw/wp/wp-content/uploads/2025/01/kussharo-prinnce116-scaled-e1733885870715-1-1024x577.jpg"], "n4-wakkanupuri": ["https://wakkanupuri.com/fure/assets/images/guestroom/slider/01.jpg", "https://wakkanupuri.com/fure/assets/images/guestroom/slider/02.jpg", "https://wakkanupuri.com/fure/assets/images/top/onsen.jpg", "https://wakkanupuri.com/wakkanupuri/assets/images/facility/slider/02.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/674270834.jpg?k=615fdcc5805805c3de6f14f49e89e3af2633ccac7ddde52973b3e150c6941bbe&o="], "n4-teshikaga": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/838564310.jpg?k=7689bde7278293d16dac1f0d496c8b8f6a897e5d9f1cb5579d6737c97f7a76ae&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/759851562.jpg?k=58f06216dedd20917ef30db0a4b4b5fa2b9357ec91019b23dbae42e9ea5f8c19&o=", "https://ak-d.tripcdn.com/images/1ik3712000sl0mlv1D8D3_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/1ik4y12000tejblvm033F_R_960_660_R5_D.webp", "https://content.skyscnr.com/available/2625885093/2625885093_WxH.jpg"], "n4-birch": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ4MDE5OTAyODcyNDQyNzAxMw==/original/6550615d-583d-491a-b457-ef37622774ff.jpeg"], "n56-kiki": ["https://www.kikishiretoko.co.jp/kiki_wp/wp-content/themes/kikishiretoko_2026/imgs/rooms/natural-family-force/rooms_slide1.jpg", "https://www.kikishiretoko.co.jp/kiki_wp/wp-content/themes/kikishiretoko_2026/imgs/rooms/rooms_img10.jpg", "https://static.gltjp.com/glt/data/directory/17000/16296/20241010_090439_8261a99d_w1920.webp", "https://gogojp.tw/wp-content/uploads/2025/10/20251007163711_0_50da93.jpg", "https://img.travel.rakuten.co.jp/share/image_up/16554/LARGE/2c6a4f92d91548f22dd400601b5c25ef41d30d18.47.9.26.3.jpg"], "n56-house": ["https://a0.muscache.com/im/pictures/miso/Hosting-50476382/original/8690c46a-3c4a-4326-95d4-8ac04f9b6a12.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/miso/Hosting-50476382/original/65be7587-bdd5-4c27-b612-70002cbc261a.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/9c89b4ba-8cd4-44e1-8246-0460a801e7eb.jpg"], "n56-utoro2023": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1033168914398570218/original/538ee4e3-28b1-432a-bfaa-a39df9653a9c.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTAzMzE2ODkxNDM5ODU3MDIxOA%3D%3D/original/eb8a7f6b-b2df-4ce5-8d3c-ea2aa8574294.jpeg?im_w=720"], "n7-abashirikoso": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/470274577.jpg?k=db30304a4e520fd56c543429b64e01906b949985002b5ef76953b97cbe323586&o=", "https://pix10.agoda.net/hotelImages/411178/1136208567/214525579da6050371e193b4b27924d0.jpg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/hotelImages/411178/1136208567/e0ca0a5ded8aeb3f33e320c979991f23.jpeg?va=1&ce=3&s=800x600", "https://images.trvl-media.com/lodging/16000000/15420000/15412500/15412482/9e988aac.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://japanese-onsen.com/wp-content/uploads/2024/07/abashirikoso-hotel8.jpg"], "n7-lodge": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/477237105.jpg?k=04d61e2a5fd829a20f4830da578aba6d81602f3a798b1cc270d79e03b8dfe95a&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/475797803.jpg?k=230709a0192c80a5c1c8d13da969dad79ef0a1da2b7f2dc3995633917d7fc9ac&o=", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/05914080.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/b3c82e43.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/97000000/96060000/96052900/96052895/5bb58d97.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill"], "n8-higashikawa": ["https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ0NTU4ODU1NTY3NTc4NTY1Mg==/original/eb8ebe37-e693-4184-81ed-291e1d1ad815.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTQ0NTU4ODU1NTY3NTc4NTY1Mg==/original/e9d87d43-087c-46fa-9aa3-e42ae159c966.jpeg?im_w=720"], "n8-asahidake": ["https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/b5667031-9fcc-4ec1-b969-880e94efc84e.jpeg?im_w=720", "https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/f76d606e-7c18-4409-a189-de5558392fe3.jpeg", "https://a0.muscache.com/im/pictures/hosting/Hosting-1683375344148182778/original/bb093cb6-8c15-49c9-a6e4-d3eebe1e1c5d.jpeg"], "n9-naturwald": ["https://pix10.agoda.net/hotelImages/336805/7286214/b28114f3b9487751f2274527a87a03f3.jpeg?va=1&ce=3&s=414x232", "https://q-xx.bstatic.com/xdata/images/hotel/max300/825507799.jpg?k=135ca8b7bbbdbb40a5175b25eb064a90663c7814c11707c67362b6984dd78e3c&o=", "https://img.gototravel.tw/2019/Hokkaido/hotel/Hotel-Naturwald-Furano/Hotel-Naturwald-Furano-12.jpg", "https://img.bobblog.tw/2019/Hokkaido/hotel/Hotel-Naturwald-Furano/Hotel-Naturwald-Furano-14.jpg", "https://i0.wp.com/itravelblog.net/wp-content/uploads/2016/05/26873327980_886d0ab59c_b.jpg"], "n9-fenix": ["https://www.powderlife.com/wp-content/uploads/2024/05/fenix-furano-two-bedroom-suite-01.jpg", "https://images.squarespace-cdn.com/content/v1/6551cac2fdcc0c0bcf420e60/1764822333117-AAGN0LZVYZLEF1YOOMQR/FF_02_1BR+Suite.jpg", "https://www.samuraisnow.com/sites/default/files/Fenix-Furano-1-Bedroom-Premier-Apartment-2_0.jpg", "https://www.samuraisnow.com/sites/default/files/Fenix-Furano-1-Bedroom-Premier-Apartment-7_0.jpg", "https://d1he78nyljqsh3.cloudfront.net/properties/Fenix-West/_480x317_crop_center-center_60_line/15-Fenix.jpg"], "n9-freshpowder": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694085.jpg?k=9930f1e7d32c4222f053b98c0f588527223d109453e87bbc642303cea8b085ef&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694795.jpg?k=a2673afb74ecad15ce60cac184dafa10688fa4a4884859825d76b66f38672f65&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/204694877.jpg?k=9847ab54353ea542d56fb9afe6020c809928619b9b27979ed13ef756499e1b84&o=", "https://images.trvl-media.com/lodging/16000000/15390000/15382500/15382453/b8bd6ade.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://pix10.agoda.net/hotelImages/407966/-1/cf35467d286f410df55e5b8a5a0c7341.jpg?va=1&ca=9&ce=1&s=414x232&ar=16x9"], "n1011-keio": ["https://pix10.agoda.net/property/42890/1315383625/5b62c55cc5df3eda8fd62c39204826eb.jpeg?va=1&ce=3&s=1024x768", "https://ak-d.tripcdn.com/images/1mc5212000lch484pF562_W_750_1624_R5.webp", "https://pix10.agoda.net/hotelImages/42890/4639711/c4d7f9fea501e75d81a64cfa78217fa7.jpeg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/hotelImages/42890/3379511/3a6148a4e9b0adff91cfadc5263c9c8c.jpeg?va=1&ce=2&s=800x600", "https://pix10.agoda.net/generic/7723e2b1339f4e83c943384867705be2.jpeg?va=1&ce=2&s=1024x768"], "n1011-randor-suites": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/291012853.jpg?k=d2f0c4413ca3e2fbc11d624c4ed4dbf71c789329c8e3196e37e567f70b4c4a09&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/291012987.jpg?k=3b359f0ac627fe94d33b8d5a30a82570355c86b6f4ea9c65605dcf46ea7724c0&o=", "https://ak-d.tripcdn.com/images/0225g120009t9wh3p3079_R_960_660_R5_D.jpg", "https://ak-d.tripcdn.com/images/0221c120009ta08gg0C70_W_750_1624_R5.webp", "https://ak-d.tripcdn.com/images/0222y120009t9xgxq4DD0_W_750_1624_R5.webp"], "n1011-randor-heritage": ["https://images.trvl-media.com/lodging/128000000/127560000/127552500/127552447/v2/191b9d35.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://imgservice.sonder.com/jpg/500x245/AzRT8xsWDLcQL9frPSuXFfBPP68gnzkfmgGPsxCmnowuVp_VK83QtIkP7Bd-6IIMwiROphjXkWPkqfgA6G3uzOKrlUBOvNimzZ_CJuGLmCA0n6pTjieCCxOX48uLTzep2Jp_MA5Rn-bq0E_K3LKcpMEi9bdGczhGuVq4ns_1yhBYujI2bXIWEBWimD0Wkrd7", "https://imgservice.sonder.com/jpg/960x515/AzRT8xsWDLcQL9frPSuXFfBPP68gnzkfmgGPsxCmnowuVp_VK83QtIkP7Bd-6IIMwiROpx3ZkWDiqfgH6G3uzOsDWZ9tn84Je0tj_FKRqDvagmaTit3eBIjUADu730WddR2mv2hmEbaJW2SjI7uqSI1_FVn3nPg9cTO-P4reVNUUn_7Fmy-DD43O7kdVvZEd?property_id=BC-16015624", "https://www.img-ikyu.com/contents/biz/dg/guide/acc2/00082782/img/a_ss_02_260717.jpg?auto=compress,format&fit=crop&h=500&lossless=0&w=750", "https://q-xx.bstatic.com/xdata/images/hotel/max500/849318647.jpg?k=41ee23c4e831b16ba4d199139549294bc73cdb8ee31ca24cf9839482b561436d&o="], "n1-club-med-tomamu": ["https://assets.dream.clubmed/pm_7531_209_209674-q2in9rbuas-swhr.jpg", "https://cdn.tatlerasia.com/tatlerasia/i/2024/08/27105221-club-med-tomamu-dexlue-room-forest-view_cover_1599x1066.jpg", "https://www.img-ikyu.com/contents/common/image/acc4/00030824/1/org/13053154.jpg?auto=compress,format&fit=crop&h=440&lossless=0&w=750", "https://ak-d.tripcdn.com/images/1mi35224x98lq9h0r337D_Q90.jpg?proc=source/trip", "https://westminstertravel.com/images/travel/travel_products/gallery/WTL/Japan/Hokkaido/Club_Med_Tomamu/Club_Med_Tomamu.jpg"], "n2-tokachigawa-daiichi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/536507833.jpg?k=c907b1aa1057757181fb4d25cdffcffd41eba35856ddc020ac66008b808b439e&o=", "https://images.trvl-media.com/lodging/8000000/7220000/7212900/7212870/df1994fe.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/8000000/7220000/7212900/7212870/2e7b98eb.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://www.img-ikyu.com/contents/common/image/acc7/00000877/2/org/12686088.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596", "https://www.img-ikyu.com/contents/common/image/acc7/00000877/2/org/10004917.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596"], "n7-hokuten-no-oka-tsuruga": ["https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/7433abb9.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/c7e3ea4f.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://images.trvl-media.com/lodging/5000000/4030000/4022600/4022579/7e2cbcb9.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://res.klook.com/klook-hotel/image/upload/w_750,c_fill,q_85/travelapi/5000000/4030000/4022600/4022579/2b39dd93_z.jpg", "https://q-xx.bstatic.com/xdata/images/hotel/max500/498784736.jpg?k=ac5fc275a709b3f04f2925b457a4cf1f6b9b09873fc064512d92392776024502&o="], "n8-hotel-taisetsu": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/166513880.jpg?k=88eec63b5c394f42aedda54d3ef8000305e4980d92ef7002dde91c650d192761&o=", "https://uu-nippon.com/hokkaido/wp/wp-content/uploads/2024/10/taisetsu_room_a02-1.jpg", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/382973142.jpg?k=aef9e1a745c44365e99d69bfb75973a7e8210224a1609d6a68187f3ef1c44487&o=", "https://www.img-ikyu.com/contents/common/image/acc7/00001617/2/org/11726774.jpg?auto=compress,format&lossless=0&fit=crop&w=795&h=596", "https://selected-ryokan.com/wp-content/uploads/2015/04/hotel-taisetsu_zo002.jpg"], "n1-ing-tomamu": ["https://cdn.jalan.jp/jalan/images/pict3L/Y6/Y325346/Y325346043.jpg", "https://pix10.agoda.net/hotelImages/951/951151/951151_15082410320034887385.jpg?ca=5&ce=1&s=414x232&ar=16x9", "https://pix1.agoda.net/hotelimages/81202525/0/edb0847085251f2990c2835cdee68342.jpg"], "n1-sahoro-resort": ["https://www.skiing-hokkaido.com/wp/wp-content/uploads/2021/09/Sahoro.05.jpg", "https://sahoro-resort.com/wp-content/uploads/2020/02/111.jpg", "https://sahoro-resort.com/wp-content/uploads/2020/03/sahoro-2199-1024x345.jpg"], "n2-fuji-hotel": ["https://rimage.gnst.jp/livejapan.com/public/article/detail/a/10/00/a1000469/img/basic/a1000469_main.jpg", "https://cdn.jalan.jp/jalan/images/pict3L/Y5/Y311115/Y311115347.jpg", "https://www.jalan.net/jalan/images/pict2L/Y5/Y311115/Y311115326.jpg"], "n2-hokkaido-hotel": ["https://www.hokkaidohotel.co.jp/english/images/03/main07_v4sp.jpg", "https://www.hokkaidohotel.co.jp/obihiro-south/wp-content/themes/south/images/room01.jpg", "https://cf.bstatic.com/xdata/images/hotel/max500/33736683.jpg?k=eb24628b649cc2026c64eec348a2c230f2cbb88be72049c0a77599791dcd2477&o=&hp=1"], "n3-la-vista-akangawa": ["https://cf.bstatic.com/xdata/images/hotel/max500/443446174.jpg?k=fd30210aa624e952efb76702f1ed547afc7bc5af585d210a1d357c8367b1a3f8&o=&hp=1", "https://selected-ryokan.com/wp-content/uploads/2018/08/5780b2b889186cc52a32784f104994d7.jpg", "https://att-ryokan.net/en/wp-content/uploads/sites/4/2024/09/%EF%BC%887%EF%BC%89%E3%83%84%E3%82%A4%E3%83%B3%E3%83%AB%E3%83%BC%E3%83%A0_R.jpg"], "n3-hanayuuka": ["https://cf.bstatic.com/xdata/images/hotel/max500/641675993.jpg?k=4d9b96d3041fa57badd83982d6f80b3e5a75151f762c903eeac7b4b20e416eb2&o=&hp=1", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/217338303.jpg?k=eddbab0f49f70986473cc93455ff5f9a99b9024f58650cefd9137e1af201ff8e&o=", "https://www.theforestakan.com/spa/images/img_bath2.jpg"], "n4-bettei-suikazura": ["https://pix10.agoda.net/hotelImages/31540794/0/0c7243872a80b1cbdbd7f14000ba08ec.jpg?ce=3&s=414x232", "https://pix10.agoda.net/hotelImages/31540794/0/5452db14a92fcd699ac25c749b860a89.jpg?ce=3&s=414x232", "https://www.jalan.net/jalan/images/pict2L/Y0/Y310100/Y310100180.jpg"], "n56-kitakobushi": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/906790328.jpg?k=9f99a98a64738fc6f64c62c6a89b6ad5c3222823870e144a756607be08665f5f&o=", "https://japanese-onsen.com/storage/media/assets/40/f0/f5/kitakobushi-shiretoko-hotel-resort-ocean-view-room.jpg", "https://japanese-onsen.com/storage/media/assets/98/2b/bf/kitakobushi-shiretoko-hotel-resort-ocean-view-onsen.jpg"], "n56-shiretoko-daiichi": ["https://cdn.jalan.jp/jalan/images/pict3L/Y3/Y304893/Y304893Ac4.jpg", "https://images.trvl-media.com/lodging/14000000/13370000/13366500/13366465/v2/4fbf3bf5.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill", "https://selected-ryokan.com/wp-content/uploads/2015/09/shiretoko-daiichi-hotel_azj002.jpg"], "n7-dormy-inn-abashiri": ["https://cf.bstatic.com/xdata/images/hotel/max500/82068377.jpg?k=b4e1fd71423a917b4cedb2a767d9959e195cf54a991efe293c660e5dce70ec31&o=&hp=1", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/72980621.jpg?k=44b1449a5ff0f9465b97ce2c51492ce58bb36dd34d45822b00fc0e3e25f7f6a9&o=", "https://visit-abashiri.jp/assets_c/2022/11/3a51ab6fdf92460ec77b6d26b942a35ed5b1e3e7-thumb-1200x900-129.jpeg"], "n7-kita-no-dandan": ["https://visit-abashiri.jp/assets_c/2022/12/663278e5baeb93173dfe0245a94530fbed0e9a78-thumb-950x515-582.jpg", "https://visit-abashiri.jp/assets_c/2022/12/9a66884647679f91a49113fcd51191647ee27b18-thumb-2012xauto-576.jpg", "https://visit-abashiri.jp/assets_c/2026/03/6f89627cb7efce0c3f26ca1ca112e0d2c9de037c-thumb-2012xauto-3735.jpg"], "n8-lavista-daisetsuzan": ["https://img.letsgojp.com/2026/05/LAVISTA_2026-2000x1124-1779074775.webp", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/927775158.jpg?k=9851d6bfe8a9e5dc708ee21432901f4b9670a837a1f532d0cd01b4a8ce2bf032&o=", "https://selected-ryokan.com/wp-content/uploads/2018/08/d4da647bfcc0fa89f24522e1fd0720df.jpg"], "n8-omo7-asahikawa": ["https://cdn.jalan.jp/jalan/images/pict3L/Y2/Y370482/Y370482100.jpg", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/251359238.jpg?k=09e7fcd87ec50a329533b19758452e3392dd829a274e8f8648a590a83d40d6ef&o=", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/701753330.jpg?k=daa3398bfb29f281464b3096776b642d04bd3650a55366bbe98ada0b5b35d533&o="], "n9-lavista-furano-hills": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/232255375.jpg?k=cb4492a80b1a2f2ad212304b28560a6143be581e9774a95065fc04a61774a3a2&o=", "https://pix10.agoda.net/hotelImages/12549751/854978617/0941c5ff3f52ba81602ac77d1b727bfc.jpg?ce=0&s=414x232&ar=16x9", "https://images.trvl-media.com/lodging/41000000/40140000/40135200/40135184/9308bd33.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill"], "n9-nozo-hotel": ["https://pix10.agoda.net/hotelImages/60906879/0/18d3197dbf28f505c65e0177833c769f.jpg?ce=0&s=414x232&ar=16x9", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/513392934.jpg?k=269c35a6d6f709993e07a1a74149048ccfdf8cee361b45abe53142025db41c27&o=", "https://www.colatour.com.tw/COLA_AppFiles/A03H_Hotel/Images/264892-01.GIF"], "n1011-jr-tower-nikko": ["https://d3g2yh83to8qa2.cloudfront.net/wp-content/uploads/sites/57/2016/04/04064136/exterior_990x590.jpg", "https://cf.bstatic.com/xdata/images/hotel/max1024x768/528621609.jpg?k=ecf97690e42b170f4a0da5909a6cf45f97021c60ce9218d547277d8e4e74cc20&o=", "https://www.jrhotels.co.jp/tower/english/img/3.webp"], "n1011-sapporo-grand": ["https://cf.bstatic.com/xdata/images/hotel/max1024x768/673341825.jpg?k=4d1d4e84d39297c9984e885fe0fc023c2b3b30b408c7670c93db654c4e91337d&o=", "https://grand1934.com/img/stay/executive-large_hollywood-twin-room.jpg", "https://ik.imgkit.net/3vlqs5axxjf/external/ik-seo/https://media.iceportal.com/89238/photos/4863330_XL/Sapporo-Grand-Hotel-Lobby.jpg?tr=w-780%2Ch-437%2Cfo-auto"]};
 
-  function openStayLightbox(src, alt) {
-    const lb = document.getElementById('stayLightbox');
+  let _lbPhotos = [];
+  let _lbIdx = 0;
+  let _lbTitle = '';
+  let _lbTouchX = 0;
+
+  function renderStayLightboxFrame() {
     const im = document.getElementById('stayLightboxImg');
-    if (!lb || !im) return;
-    im.src = src; im.alt = alt || '飯店照片';
+    const titleEl = document.getElementById('stayLbTitle');
+    const cntEl = document.getElementById('stayLbCounter');
+    const prevBtn = document.getElementById('stayLbPrev');
+    const nextBtn = document.getElementById('stayLbNext');
+    const thumbsEl = document.getElementById('stayLbThumbs');
+    if (!im || !_lbPhotos.length) return;
+    _lbIdx = ((_lbIdx % _lbPhotos.length) + _lbPhotos.length) % _lbPhotos.length;
+    im.src = _lbPhotos[_lbIdx];
+    im.alt = `${_lbTitle} 照片 ${_lbIdx + 1}`;
+    if (titleEl) titleEl.textContent = _lbTitle;
+    if (cntEl) cntEl.textContent = `${_lbIdx + 1} / ${_lbPhotos.length}`;
+    const multi = _lbPhotos.length > 1;
+    if (prevBtn) prevBtn.style.display = multi ? 'flex' : 'none';
+    if (nextBtn) nextBtn.style.display = multi ? 'flex' : 'none';
+    if (thumbsEl) {
+      thumbsEl.style.display = multi ? 'flex' : 'none';
+      thumbsEl.innerHTML = _lbPhotos.map((u, i) =>
+        `<img class="stay-lb-thumb${i === _lbIdx ? ' active' : ''}" src="${u}" alt="縮圖 ${i+1}" referrerpolicy="no-referrer" onclick="jumpStayLightbox(${i}, event)">`
+      ).join('');
+    }
+  }
+
+  function openStayLightbox(sidOrSrc, idxOrAlt) {
+    const lb = document.getElementById('stayLightbox');
+    if (!lb) return;
+    if (STAYS_GALLERY_DATA[sidOrSrc] && STAYS_GALLERY_DATA[sidOrSrc].length) {
+      const card = document.querySelector(`.stay-item[data-stay-id="${sidOrSrc}"]`);
+      _lbTitle = card?.querySelector('.stay-name')?.textContent?.trim() || sidOrSrc;
+      _lbPhotos = STAYS_GALLERY_DATA[sidOrSrc].filter(Boolean);
+      _lbIdx = typeof idxOrAlt === 'number' ? idxOrAlt : 0;
+    } else {
+      _lbTitle = typeof idxOrAlt === 'string' ? idxOrAlt : '飯店照片';
+      _lbPhotos = [sidOrSrc];
+      _lbIdx = 0;
+    }
+    renderStayLightboxFrame();
     lb.classList.add('open');
   }
+
+  function stepStayLightbox(dir, e) {
+    if (e) e.stopPropagation();
+    if (_lbPhotos.length <= 1) return;
+    _lbIdx += dir;
+    renderStayLightboxFrame();
+  }
+
+  function jumpStayLightbox(idx, e) {
+    if (e) e.stopPropagation();
+    _lbIdx = idx;
+    renderStayLightboxFrame();
+  }
+
   function closeStayLightbox(e) {
-    if (e && e.target && e.target.id === 'stayLightboxImg') return;
+    if (e && e.target && (
+      e.target.id === 'stayLightboxImg' ||
+      e.target.closest('.stay-lb-nav') ||
+      e.target.closest('.stay-lb-thumbs')
+    )) return;
     const lb = document.getElementById('stayLightbox');
     if (lb) lb.classList.remove('open');
   }
+
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('stayLightbox');
+    if (!lb || !lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeStayLightbox();
+    else if (e.key === 'ArrowLeft') stepStayLightbox(-1);
+    else if (e.key === 'ArrowRight') stepStayLightbox(1);
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const lb = document.getElementById('stayLightbox');
+    if (lb) {
+      lb.addEventListener('touchstart', e => { _lbTouchX = e.changedTouches[0].screenX; }, { passive: true });
+      lb.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].screenX - _lbTouchX;
+        if (Math.abs(dx) > 45) stepStayLightbox(dx > 0 ? -1 : 1);
+      }, { passive: true });
+    }
+  });
+
   function scrollStayGallery(sid, dir) {
     const wrap = document.querySelector(`.stay-gallery-wrap[data-gallery-id="${sid}"]`);
     if (!wrap) return;
@@ -3901,20 +4838,51 @@
     const w = track.clientWidth || 280;
     track.scrollBy({ left: dir * w, behavior: 'smooth' });
   }
+
+  window.handleStayImgError = function(imgEl) {
+    const slide = imgEl.closest('.stay-gallery-slide');
+    const wrap = imgEl.closest('.stay-gallery-wrap');
+    if (slide) slide.remove();
+    if (!wrap) return;
+    const remain = wrap.querySelectorAll('.stay-gallery-slide').length;
+    const counter = wrap.querySelector('.stay-gal-counter');
+    const dotsWrap = wrap.querySelector('.stay-gal-dots');
+    if (counter) counter.textContent = remain ? `1 / ${remain}` : '0 / 0';
+    if (dotsWrap) {
+      dotsWrap.innerHTML = Array.from({ length: remain }, (_, i) =>
+        `<span class="stay-gal-dot${i === 0 ? ' active' : ''}"></span>`
+      ).join('');
+    }
+    wrap.querySelectorAll('.stay-gal-nav').forEach(btn => {
+      btn.style.display = remain > 1 ? '' : 'none';
+    });
+  };
+
   function initStayGalleries() {
     document.querySelectorAll('.stay-gallery-wrap').forEach(wrap => {
       const sid = wrap.dataset.galleryId;
       const card = wrap.closest('.stay-item');
+      const stopId = card?.dataset?.stop || '';
       const name = card?.querySelector('.stay-name')?.textContent?.trim() || '住宿';
       const linkEl = card?.querySelector('.stay-link-btn');
       const url = linkEl?.getAttribute('href') || '#';
       const photos = (STAYS_GALLERY_DATA[sid] || []).filter(Boolean);
 
+      // Inject a quick "地圖定位" button into card links row if not already present
+      const linksRow = card?.querySelector('.stay-links');
+      if (linksRow && !linksRow.querySelector('.stay-card-map-btn') && stopId) {
+        const mBtn = document.createElement('button');
+        mBtn.type = 'button';
+        mBtn.className = 'stay-card-map-btn';
+        mBtn.textContent = '📍 地圖定位';
+        mBtn.onclick = () => window.focusStayOnMap(stopId, sid);
+        linksRow.appendChild(mBtn);
+      }
+
       if (photos.length === 0) {
         wrap.innerHTML = `
           <div class="stay-gallery-empty">
-            <div class="stay-gallery-empty-title">📷 待補齊 5+ 張真實飯店照</div>
-            <div class="stay-gallery-empty-sub">相簿輪播欄位已就緒（<code>${sid}</code>）</div>
+            <div class="stay-gallery-empty-title">📷 待補齊真實飯店照</div>
             <a class="stay-gallery-empty-btn" href="${url}" target="_blank" rel="noopener">查看官方／訂房實景照 →</a>
           </div>`;
         return;
@@ -3922,27 +4890,455 @@
 
       const slides = photos.map((src, i) => `
         <div class="stay-gallery-slide">
-          <img src="${src}" alt="${name} 照片 ${i + 1}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.stay-gallery-slide').remove();" onclick="openStayLightbox('${src}', '${name}')">
+          <img src="${src}" alt="${name} 照片 ${i + 1}" loading="lazy" referrerpolicy="no-referrer" onerror="handleStayImgError(this)" onclick="openStayLightbox('${sid}', ${i})">
         </div>`).join('');
       const dots = photos.map((_, i) => `<span class="stay-gal-dot${i === 0 ? ' active' : ''}"></span>`).join('');
+      const navStyle = photos.length > 1 ? '' : ' style="display:none;"';
       wrap.innerHTML = `
         <div class="stay-gallery-track">${slides}</div>
-        <button class="stay-gal-nav stay-gal-prev" type="button" onclick="scrollStayGallery('${sid}', -1)">‹</button>
-        <button class="stay-gal-nav stay-gal-next" type="button" onclick="scrollStayGallery('${sid}', 1)">›</button>
+        <div class="stay-gal-zoom-hint">🔍 點圖放大</div>
+        <button class="stay-gal-nav stay-gal-prev" type="button"${navStyle} onclick="scrollStayGallery('${sid}', -1)">‹</button>
+        <button class="stay-gal-nav stay-gal-next" type="button"${navStyle} onclick="scrollStayGallery('${sid}', 1)">›</button>
         <div class="stay-gal-dots">${dots}</div>
         <div class="stay-gal-counter">1 / ${photos.length}</div>`;
 
       const track = wrap.querySelector('.stay-gallery-track');
       const counter = wrap.querySelector('.stay-gal-counter');
-      const dotEls = wrap.querySelectorAll('.stay-gal-dot');
       track.addEventListener('scroll', () => {
-        const idx = Math.min(photos.length - 1, Math.max(0, Math.round(track.scrollLeft / (track.clientWidth || 1))));
-        counter.textContent = `${idx + 1} / ${photos.length}`;
+        const dotEls = wrap.querySelectorAll('.stay-gal-dot');
+        const total = dotEls.length || 1;
+        const idx = Math.min(total - 1, Math.max(0, Math.round(track.scrollLeft / (track.clientWidth || 1))));
+        counter.textContent = `${idx + 1} / ${total}`;
         dotEls.forEach((d, di) => d.classList.toggle('active', di === idx));
       });
     });
   }
   document.addEventListener('DOMContentLoaded', initStayGalleries);
 </script>
+
+<script>
+const STAYS_GEO_DATA = {"stops": {"n1": {"label": "N1｜星野 TOMAMU（6/20）", "landmarks": [{"name": "星野雲海纜車乘車處", "lat": 43.063, "lon": 142.6317, "note": "隔早追雲海核心集合點"}, {"name": "微笑海灘／水之教堂", "lat": 43.0612, "lon": 142.6258, "note": "園區親子室內戲水"}]}, "n2": {"label": "N2｜十勝川溫泉／帶廣（6/21）", "landmarks": [{"name": "十勝川溫泉核心區", "lat": 42.9317, "lon": 143.2981, "note": "植物性 Moor 美人湯核心"}, {"name": "帶廣真鍋庭園／滿壽屋麥音", "lat": 42.9052, "lon": 143.1944, "note": "D2 帶廣必訪景點與麵包"}]}, "n3": {"label": "N3｜阿寒湖溫泉（6/22）", "landmarks": [{"name": "阿寒湖溫泉街・幸運之森", "lat": 43.433, "lon": 144.0955, "note": "阿寒湖畔散步與遊覽船碼頭"}]}, "n4": {"label": "N4｜屈斜路湖／弟子屈（6/23）", "landmarks": [{"name": "屈斜路湖 砂湯", "lat": 43.572, "lon": 144.349, "note": "挖沙泡足湯親子必玩"}, {"name": "摩周湖第一展望台", "lat": 43.5495, "lon": 144.5045, "note": "D4 經典藍湖展望"}]}, "n56": {"label": "N5–6｜知床宇登呂（6/24–25・2 晚）", "landmarks": [{"name": "宇登呂港／道之驛知床", "lat": 44.0715, "lon": 144.9912, "note": "知床補給與夕陽核心"}, {"name": "知床五湖高架木道", "lat": 44.1243, "lon": 145.0764, "note": "推車友善世界遺產木道"}]}, "n7": {"label": "N7｜網走湖／網走（6/26）", "landmarks": [{"name": "博物館 網走監獄", "lat": 44.0005, "lon": 144.2374, "note": "D7 必訪歷史園區"}, {"name": "鄂霍次克流冰館", "lat": 43.9985, "lon": 144.2428, "note": "看流冰天使＋天都山展望"}]}, "n8": {"label": "N8｜層雲峽／旭岳／旭川（6/27）", "landmarks": [{"name": "層雲峽 黑岳纜車", "lat": 43.7254, "lon": 142.9465, "note": "層雲峽核心景點"}, {"name": "旭山動物園正門", "lat": 43.7681, "lon": 142.4796, "note": "D9 上午必訪動物園"}]}, "n9": {"label": "N9｜富良野／美瑛（6/28）", "landmarks": [{"name": "森林精靈露台", "lat": 43.321, "lon": 142.3571, "note": "D9 傍晚夢幻木屋散步"}, {"name": "富田農場（薰衣草花田）", "lat": 43.4184, "lon": 142.4271, "note": "D10 上午花田與哈密瓜"}]}, "n1011": {"label": "N10–11｜札幌市區（6/29–30・2 晚）", "landmarks": [{"name": "JR 札幌車站", "lat": 43.0686, "lon": 141.3508, "note": "購物轉乘核心"}, {"name": "大通公園", "lat": 43.0598, "lon": 141.3545, "note": "市區散步與狸小路商圈"}]}}, "stays": {"n1-tower": {"lat": 43.0638, "lon": 142.6305, "drive": "園區內 0 分", "highlight": "園區中心｜300格免費停車｜≤6歲免費"}, "n1-risonare": {"lat": 43.0655, "lon": 142.6395, "drive": "園區內 3 分", "highlight": "100㎡全套房＋展望按摩池｜價位最高"}, "n1-club-med-tomamu": {"lat": 43.062, "lon": 142.6205, "drive": "園區內 2 分", "highlight": "全包式三餐酒水｜單晚較難回本"}, "n1-ing-tomamu": {"lat": 43.048894, "lon": 142.647184, "drive": "距雲海纜車 6 分（4.5km）", "highlight": "高CP民宿｜免費停車｜無冷氣"}, "n1-sahoro-resort": {"lat": 43.166773, "lon": 142.813149, "drive": "距雲海纜車 38 分（33.5km）", "highlight": "全館空調＋大浴場｜近熊山｜免費停車"}, "n2-tokachigawa-daiichi": {"lat": 42.9317, "lon": 143.2981, "drive": "十勝川核心 2 分", "highlight": "Welcome Baby豆陽亭｜一泊二食酒水暢飲"}, "n2-kangetsuen": {"lat": 42.931, "lon": 143.304, "drive": "十勝川核心 2 分", "highlight": "Moor溫泉＋庭園｜一泊二食｜免費停車"}, "n2-feriendorf": {"lat": 42.6952, "lon": 143.1282, "drive": "⚠️ 距十勝川 44 分（40.6km）", "highlight": "100㎡ 1廳3房木屋｜車停門口｜2F陡梯"}, "n2-fuji-hotel": {"lat": 42.932408, "lon": 143.299708, "drive": "十勝川核心 1 分（0.4km）", "highlight": "專人上菜和洋會席｜高CP｜無露天池"}, "n2-hokkaido-hotel": {"lat": 42.910192, "lon": 143.197199, "drive": "帶廣站 5 分／十勝川 22 分", "highlight": "帶廣市區森林溫泉｜覓食最方便"}, "n3-tsuruga": {"lat": 43.4335, "lon": 144.0938, "drive": "阿寒湖溫泉街 1 分", "highlight": "湖畔旗艦溫泉＋豐富自助餐｜接駁停車"}, "n3-aioi": {"lat": 43.5418, "lon": 143.9985, "drive": "⚠️ 距阿寒湖 25 分（24km）", "highlight": "1廳2房獨棟｜近道之驛相生｜安靜"}, "n3-tsukushi": {"lat": 43.2355, "lon": 144.3248, "drive": "⚠️ 距阿寒湖 50 分（鶴居村）", "highlight": "1廳2房獨棟木屋｜近釧路濕原"}, "n3-la-vista-akangawa": {"lat": 43.421543, "lon": 144.14307, "drive": "距溫泉街 7 分（5.4km）", "highlight": "房內天然溫泉檜木池＋宵夜拉麵｜一泊二食"}, "n3-hanayuuka": {"lat": 43.433713, "lon": 144.098839, "drive": "距溫泉街 2 分（0.4km）", "highlight": "鶴雅森林系自助餐｜免費平面停車"}, "n4-teshikaga": {"lat": 43.4882, "lon": 144.4581, "drive": "距砂湯 24 分（22.5km）", "highlight": "91㎡ 1廳2房木屋＋屋內溫泉＋洗烘衣機"}, "n4-prince": {"lat": 43.588, "lon": 144.324, "drive": "屈斜路湖畔 0 分／砂湯 15 分", "highlight": "湖景第一排｜189格免費停車｜≤3歲免費"}, "n4-wakkanupuri": {"lat": 43.575, "lon": 144.356, "drive": "屈斜路湖畔 2 分", "highlight": "100㎡ 1廳3房湖畔獨棟＋24h源泉赤湯"}, "n4-birch": {"lat": 43.628, "lon": 144.364, "drive": "距砂湯 10 分", "highlight": "湖畔北歐風通舖木屋｜需同室睡"}, "n4-bettei-suikazura": {"lat": 43.6368641, "lon": 144.438991, "drive": "距砂湯 9 分（7.8km）", "highlight": "川湯強酸性硫磺泉＋一泊二食｜免費停車"}, "n56-house": {"lat": 44.0725, "lon": 144.9965, "drive": "距宇登呂港 2 分／五湖 18 分", "highlight": "175㎡ 1廳3房雙衛浴＋洗烘衣機｜確認1.9m車庫"}, "n56-kiki": {"lat": 44.0692, "lon": 144.9998, "drive": "距宇登呂港 3 分／五湖 18 分", "highlight": "2023翻新＋球池遊戲室＋飲品暢飲｜一泊二食"}, "n56-utoro2023": {"lat": 44.0675, "lon": 144.989, "drive": "距宇登呂港 3 分", "highlight": "2023全新 1廳2房包棟｜洗烘衣機＋廚房"}, "n56-kitakobushi": {"lat": 44.0720959, "lon": 144.9952456, "drive": "距宇登呂港 2 分／五湖 18 分", "highlight": "知床旗艦海景溫泉｜免費借推車/離乳食"}, "n56-shiretoko-daiichi": {"lat": 44.070195, "lon": 145.004154, "drive": "距宇登呂港 4 分／五湖 20 分", "highlight": "兒童溫水戲水池＋80品自助餐｜2歲¥1,100"}, "n7-hokuten-no-oka-tsuruga": {"lat": 43.9636, "lon": 144.2217, "drive": "距網走監獄 8 分（6.3km）", "highlight": "鶴雅高評溫泉＋自助餐｜80格免費停車"}, "n7-abashirikoso": {"lat": 43.972, "lon": 144.205, "drive": "距網走監獄 7 分", "highlight": "網走湖畔平價一泊二食｜免費平面停車"}, "n7-lodge": {"lat": 43.9585, "lon": 144.212, "drive": "距網走監獄 10 分", "highlight": "1廳2房現代獨棟木屋｜自炊大客廳"}, "n7-dormy-inn-abashiri": {"lat": 44.021824, "lon": 144.2638537, "drive": "距網走監獄 7 分／流冰館 8 分", "highlight": "網走市中心高CP｜海景溫泉＋宵夜拉麵"}, "n7-kita-no-dandan": {"lat": 44.006751, "lon": 144.2363279, "drive": "距網走監獄 2 分（1.3km）", "highlight": "13室極高評美食旅宿｜留意露天池修復"}, "n8-hotel-taisetsu": {"lat": 43.7235, "lon": 142.9488, "drive": "距黑岳纜車 1 分（450m）", "highlight": "層雲峽唯一雙標溫泉飯店｜3大浴場＋一泊二食"}, "n8-higashikawa": {"lat": 43.7025, "lon": 142.511, "drive": "距旭山動物園 15 分／層雲峽 55 分", "highlight": "1廳2房設計獨棟｜近旭山動物園"}, "n8-asahidake": {"lat": 43.6512, "lon": 142.7905, "drive": "距旭岳纜車 2 分／動物園 48 分", "highlight": "1廳2房森林獨棟｜大雪山景觀"}, "n8-lavista-daisetsuzan": {"lat": 43.6480805, "lon": 142.7934555, "drive": "距旭岳纜車 1 分／動物園 49 分", "highlight": "免費貸切湯屋＋宵夜拉麵｜一泊二食"}, "n8-omo7-asahikawa": {"lat": 43.7701376, "lon": 142.3641376, "drive": "距旭山動物園 24 分（9.6km）", "highlight": "旭川市區高CP星野飯店｜動物園講座"}, "n9-fenix": {"lat": 43.3324, "lon": 142.3578, "drive": "距精靈露台 3 分／富田農場 15 分", "highlight": "71㎡ 1廳2房現代公寓＋洗烘衣機＋免費停車"}, "n9-naturwald": {"lat": 43.332, "lon": 142.362, "drive": "距精靈露台 3 分／富田農場 15 分", "highlight": "Welcome Baby遊戲室＋免費借推車｜0–3歲免費"}, "n9-freshpowder": {"lat": 43.3358, "lon": 142.3562, "drive": "距精靈露台 4 分／富田農場 15 分", "highlight": "北之峰 1廳2房寬敞公寓＋廚房洗烘機"}, "n9-lavista-furano-hills": {"lat": 43.3490504, "lon": 142.3894479, "drive": "距精靈露台 12 分／富田農場 14 分", "highlight": "3間免費貸切風呂＋宵夜拉麵｜0–2歲免費"}, "n9-nozo-hotel": {"lat": 43.3427835, "lon": 142.3618269, "drive": "距精靈露台 7 分／富田農場 19 分", "highlight": "2023新開幕＋兒童遊戲室＋洗衣房｜免費停車"}, "n1011-keio": {"lat": 43.0668, "lon": 141.3458, "drive": "距札幌車站 5 分（步行）", "highlight": "限高2.1m 300位車庫＋館內Toyota｜≤5歲早免費"}, "n1011-randor-suites": {"lat": 43.0532, "lon": 141.3475, "drive": "距大通公園 8 分（薄野核心）", "highlight": "57㎡ 1廳2房公寓超便宜｜須另找1.9m停車位"}, "n1011-randor-heritage": {"lat": 43.0558, "lon": 141.3412, "drive": "距大通公園 7 分", "highlight": "寬敞 1廳2房現代公寓｜須另找1.9m停車位"}, "n1011-jr-tower-nikko": {"lat": 43.0682637, "lon": 141.3531705, "drive": "札幌車站直結 0 分", "highlight": "車站直結五星＋限高2.2m車庫¥1,650/晚"}, "n1011-sapporo-grand": {"lat": 43.0626869, "lon": 141.3509469, "drive": "距札幌站 4 分／大通公園 5 分", "highlight": "直結地下道｜戶外大型車位¥3,500/晚｜高CP"}}};
+window._staysMapInit = false;
+let _sMap = null;
+let _sBaseLayers = {};
+let _sCurrentBase = 'street';
+let _sLayerGroup = null;
+let _sMarkerMap = {};
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function initStaysMap() {
+  if (window._staysMapInit) return true;
+  if (typeof L === 'undefined') return false;
+  const el = document.getElementById('staysLeafletMap');
+  if (!el) return false;
+
+  _sMap = L.map('staysLeafletMap', {
+    center: [43.48, 143.35],
+    zoom: 7,
+    zoomControl: true,
+    scrollWheelZoom: false
+  });
+
+  const sPrimary = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=zh-TW&x={x}&y={y}&z={z}', {
+    attribution: '&copy; Google Maps', subdomains: '0123', maxZoom: 20
+  });
+  const sFall1 = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19
+  });
+  const sFall2 = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri', maxZoom: 18
+  });
+  let errCnt = 0, tier = 0;
+  sPrimary.on('tileerror', () => {
+    errCnt++;
+    if (errCnt >= 4 && tier === 0 && _sMap && _sCurrentBase === 'street') {
+      tier = 1; errCnt = 0;
+      if (_sMap.hasLayer(sPrimary)) _sMap.removeLayer(sPrimary);
+      _sBaseLayers.street = sFall1; sFall1.addTo(_sMap);
+    }
+  });
+  sFall1.on('tileerror', () => {
+    errCnt++;
+    if (errCnt >= 4 && tier === 1 && _sMap && _sCurrentBase === 'street') {
+      tier = 2;
+      if (_sMap.hasLayer(sFall1)) _sMap.removeLayer(sFall1);
+      _sBaseLayers.street = sFall2; sFall2.addTo(_sMap);
+    }
+  });
+
+  _sBaseLayers = {
+    street: sPrimary,
+    gsi: L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      attribution: '&copy; 國土地理院 (GSI Japan)', minZoom: 5, maxZoom: 18
+    }),
+    sat: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri', maxZoom: 18
+    })
+  };
+  _sBaseLayers.street.addTo(_sMap);
+  _sLayerGroup = L.layerGroup().addTo(_sMap);
+  window._staysMapInit = true;
+  window.renderStaysMap();
+  return true;
+}
+
+window.setStaysBasemap = function(key) {
+  if (!_sMap || !_sBaseLayers[key]) return;
+  Object.values(_sBaseLayers).forEach(l => { if (_sMap.hasLayer(l)) _sMap.removeLayer(l); });
+  _sBaseLayers[key].addTo(_sMap);
+  _sCurrentBase = key;
+  document.querySelectorAll('.stays-bm-btn').forEach(b => b.classList.toggle('active', b.dataset.sbm === key));
+};
+
+window.ensureStaysMapReady = function() {
+  if (!initStaysMap()) return;
+  _sMap.invalidateSize();
+  window.renderStaysMap();
+  setTimeout(() => {
+    if (_sMap) {
+      _sMap.invalidateSize();
+      window.renderStaysMap();
+    }
+  }, 260);
+};
+
+window.scrollToStayCard = function(stayId) {
+  const card = document.querySelector(`.stay-item[data-stay-id="${stayId}"]`);
+  if (!card) return;
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  card.classList.remove('highlight-flash');
+  void card.offsetWidth;
+  card.classList.add('highlight-flash');
+  setTimeout(() => card.classList.remove('highlight-flash'), 1800);
+};
+
+window.focusStayOnMap = function(stopId, stayId) {
+  const wrap = document.getElementById('staysOverviewMapWrap');
+  if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (staysCurrentStop !== stopId) {
+    filterStaysStop(stopId);
+  }
+  initStaysMap();
+  setTimeout(() => {
+    if (!_sMap) return;
+    _sMap.invalidateSize();
+    const m = _sMarkerMap[stayId];
+    const geo = STAYS_GEO_DATA.stays[stayId];
+    if (geo && m) {
+      _sMap.flyTo([geo.lat, geo.lon], Math.max(_sMap.getZoom(), 12), { duration: 0.55 });
+      setTimeout(() => m.openPopup(), 420);
+    }
+  }, 220);
+};
+
+window.renderStaysMap = function() {
+  if (!_sMap || !_sLayerGroup) return;
+  _sLayerGroup.clearLayers();
+  _sMarkerMap = {};
+
+  const picks = loadStayPicks();
+  const stopVal = staysCurrentStop || 'all';
+  const subEl = document.getElementById('staysMapSubtitle');
+  const stripEl = document.getElementById('staysDistStrip');
+  const pts = [];
+
+  if (stopVal === 'all') {
+    if (subEl) subEl.textContent = '全 9 站總覽模式：顯示各站目前已選首選（👑）與核心景點（📍）；點選上方任一站點按鈕立即展開該站 5 家住宿與景點距離連線！';
+    const pills = [];
+    Object.keys(STAYS_GEO_DATA.stops).forEach((stKey, idx) => {
+      const stInfo = STAYS_GEO_DATA.stops[stKey];
+      const lm = stInfo.landmarks[0];
+      if (lm) {
+        pts.push([lm.lat, lm.lon]);
+        const lmIcon = L.divIcon({
+          className: '',
+          html: '<div class="l-pin-badge" style="background:#e11d48;width:22px;height:22px;font-size:11px;">📍</div>',
+          iconSize: [22, 22], iconAnchor: [11, 11]
+        });
+        L.marker([lm.lat, lm.lon], { icon: lmIcon, zIndexOffset: 200 })
+          .bindPopup(`<div class="l-popup-box"><span class="l-popup-tag" style="background:#e11d48;">${stInfo.label}</span><div class="l-popup-title">${lm.name}</div><div class="l-popup-note">${lm.note}</div><div class="l-popup-actions"><button type="button" class="l-popup-btn l-popup-zoom" onclick="filterStaysStop('${stKey}')">🔍 展開本站 5 家住宿</button></div></div>`)
+          .addTo(_sLayerGroup);
+      }
+      const pickedId = picks[stKey];
+      if (pickedId && STAYS_GEO_DATA.stays[pickedId]) {
+        const g = STAYS_GEO_DATA.stays[pickedId];
+        const card = document.querySelector(`.stay-item[data-stay-id="${pickedId}"]`);
+        const name = card ? (card.querySelector('.stay-name')?.textContent || pickedId) : pickedId;
+        pts.push([g.lat, g.lon]);
+        if (lm) {
+          L.polyline([[g.lat, g.lon], [lm.lat, lm.lon]], { color: '#d97706', weight: 2, dashArray: '4 5', opacity: 0.7 }).addTo(_sLayerGroup);
+        }
+        const pIcon = L.divIcon({
+          className: '',
+          html: `<div class="l-pin-badge l-pin-hotel" style="background:#d97706;width:28px;height:28px;font-size:12px;">👑</div>`,
+          iconSize: [28, 28], iconAnchor: [14, 14]
+        });
+        const m = L.marker([g.lat, g.lon], { icon: pIcon, zIndexOffset: 500 })
+          .bindTooltip(`${stKey.toUpperCase()} ${name}`, { permanent: true, direction: idx % 2 === 0 ? 'top' : 'bottom', offset: idx % 2 === 0 ? [0, -14] : [0, 14], className: 'l-poi-tooltip l-poi-tooltip-hotel' })
+          .bindPopup(`<div class="l-popup-box"><span class="l-popup-tag" style="background:#d97706;">👑 ${stInfo.label} 已選首選</span><div class="l-popup-title">${name}</div><div class="l-popup-note">${g.drive}<br/>${g.highlight}</div><div class="l-popup-actions"><button type="button" class="l-popup-btn l-popup-zoom" onclick="filterStaysStop('${stKey}')">🔍 比較本站 5 家</button><a class="l-popup-btn l-popup-gmaps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' 北海道')}" target="_blank" rel="noopener">🧭 導航</a></div></div>`)
+          .addTo(_sLayerGroup);
+        _sMarkerMap[pickedId] = m;
+        pills.push(`<button type="button" class="sdist-pill is-picked" onclick="filterStaysStop('${stKey}')"><span class="sdist-num" style="background:#d97706;">${idx+1}</span><span>${stKey.toUpperCase()} ${name.split('（')[0]}</span><span style="color:#64748b;">· ${g.drive}</span></button>`);
+      }
+    });
+    if (stripEl) stripEl.innerHTML = pills.join('');
+    if (pts.length) _sMap.fitBounds(L.latLngBounds(pts), { padding: [36, 36], maxZoom: 7 });
+    return;
+  }
+
+  // Single Stop Mode: show all 5 candidate stays + core landmarks + dashed distance lines!
+  const stInfo = STAYS_GEO_DATA.stops[stopVal];
+  if (!stInfo) return;
+  if (subEl) subEl.textContent = `${stInfo.label}：同圖對照 5 間候選住宿位置與核心景點（📍）距離連線，點標記或下方膠囊可直接定位、導航或切換首選！`;
+
+  const primaryLm = stInfo.landmarks[0];
+  stInfo.landmarks.forEach(lm => {
+    pts.push([lm.lat, lm.lon]);
+    const lmIcon = L.divIcon({
+      className: '',
+      html: '<div class="l-pin-badge" style="background:#e11d48;width:30px;height:30px;font-size:14px;">📍</div>',
+      iconSize: [30, 30], iconAnchor: [15, 15]
+    });
+    L.marker([lm.lat, lm.lon], { icon: lmIcon, zIndexOffset: 650 })
+      .bindTooltip(`📍 ${lm.name}`, { permanent: true, direction: 'top', offset: [0, -16], className: 'l-poi-tooltip l-poi-tooltip-food' })
+      .bindPopup(`<div class="l-popup-box"><span class="l-popup-tag" style="background:#e11d48;">核心景點</span><div class="l-popup-title">${lm.name}</div><div class="l-popup-note">${lm.note}</div></div>`)
+      .addTo(_sLayerGroup);
+  });
+
+  const cards = [...document.querySelectorAll(`.stay-item[data-stop="${stopVal}"]`)];
+  const pills = [];
+  cards.forEach((card, i) => {
+    const sid = card.dataset.stayId;
+    const g = STAYS_GEO_DATA.stays[sid];
+    if (!g) return;
+    pts.push([g.lat, g.lon]);
+    const isPicked = (picks[stopVal] === sid);
+    const is2ldk = (card.dataset.layout === '2ldk');
+    const name = card.querySelector('.stay-name')?.textContent || sid;
+    const shortName = name.split('（')[0];
+    const priceTxt = card.querySelector('.stay-price')?.textContent || '';
+    const scoreTxt = card.querySelector('.stay-rating-scores')?.textContent || '';
+    const col = isPicked ? '#d97706' : (is2ldk ? '#0d9488' : '#2563eb');
+    const numTxt = isPicked ? '👑' : String(i + 1);
+
+    if (primaryLm) {
+      const km = haversineKm(g.lat, g.lon, primaryLm.lat, primaryLm.lon);
+      L.polyline([[g.lat, g.lon], [primaryLm.lat, primaryLm.lon]], {
+        color: col, weight: isPicked ? 3.2 : 2, dashArray: isPicked ? '' : '5 6', opacity: isPicked ? 0.9 : 0.6
+      }).addTo(_sLayerGroup);
+      g._straightKm = km < 1 ? `${Math.round(km*1000)}m` : `${km.toFixed(1)}km`;
+    }
+
+    const icon = L.divIcon({
+      className: '',
+      html: `<div class="l-pin-badge" style="background:${col};width:${isPicked ? 32 : 26}px;height:${isPicked ? 32 : 26}px;font-size:${isPicked ? 14 : 12}px;">${numTxt}</div>`,
+      iconSize: [isPicked ? 32 : 26, isPicked ? 32 : 26],
+      iconAnchor: [isPicked ? 16 : 13, isPicked ? 16 : 13]
+    });
+    const m = L.marker([g.lat, g.lon], { icon, zIndexOffset: isPicked ? 800 : 400 + i })
+      .bindTooltip(`${isPicked ? '👑 ' : (i+1)+'. '}${shortName}`, {
+        permanent: true,
+        direction: i % 2 === 0 ? 'bottom' : 'top',
+        offset: i % 2 === 0 ? [0, 15] : [0, -15],
+        className: isPicked ? 'l-poi-tooltip l-poi-tooltip-hotel' : 'l-poi-tooltip'
+      })
+      .bindPopup(`<div class="l-popup-box">
+        <span class="l-popup-tag" style="background:${col};">${isPicked ? '👑 已選首選' : (is2ldk ? '🏡 1 廳 2–3 房' : '🏨 改訂 2 間房')}</span>
+        <div class="l-popup-title">${name}</div>
+        ${(STAYS_GALLERY_DATA[sid] && STAYS_GALLERY_DATA[sid][0]) ? `<div class="l-popup-photo-wrap" onclick="openStayLightbox('${sid}', 0)"><img src="${STAYS_GALLERY_DATA[sid][0]}" alt="${shortName}" referrerpolicy="no-referrer"><span class="l-popup-photo-badge">📷 ${STAYS_GALLERY_DATA[sid].length} 張實拍・點此放大</span></div>` : ''}
+        <div class="l-popup-note"><strong>${priceTxt}</strong><br/>🚗 ${g.drive}（直線約 ${g._straightKm || '-'}）<br/>⭐ ${scoreTxt}</div>
+        <div class="l-popup-actions">
+          <button type="button" class="l-popup-btn l-popup-zoom" onclick="toggleStayPick('${sid}', '${stopVal}')">${isPicked ? '✓ 已是首選' : '★ 設為本站首選'}</button>
+          <button type="button" class="l-popup-btn" style="background:#f1f5f9;color:#1e293b;" onclick="scrollToStayCard('${sid}')">↓ 看詳細卡片</button>
+          <a class="l-popup-btn l-popup-gmaps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' 北海道')}" target="_blank" rel="noopener">🧭 導航</a>
+        </div>
+      </div>`)
+      .addTo(_sLayerGroup);
+    _sMarkerMap[sid] = m;
+
+    pills.push(`<button type="button" class="sdist-pill ${isPicked ? 'is-picked' : ''}" onclick="focusStayOnMap('${stopVal}', '${sid}')"><span class="sdist-num" style="background:${col};">${numTxt}</span><span>${shortName}</span><span style="color:#64748b;">· ${g.drive}</span></button>`);
+  });
+
+  if (stripEl) stripEl.innerHTML = pills.join('');
+  if (pts.length) {
+    _sMap.fitBounds(L.latLngBounds(pts), { padding: [52, 52], maxZoom: 14 });
+  }
+};
+
+let _staysSortMode = 'default';
+
+window.parseStayMinPrice = function(card) {
+  const txt = card?.querySelector('.stay-price')?.textContent || '';
+  const m = txt.replace(/,/g, '').match(/(\d{4,6})/);
+  return m ? parseInt(m[1], 10) : 999999;
+};
+
+window.parseStayGoogleRating = function(card) {
+  const txt = card?.querySelector('.stay-rating-scores')?.textContent || '';
+  const m = txt.match(/Google\s*([0-9.]+)/i) || txt.match(/Airbnb\s*([0-9.]+)/i);
+  return m ? parseFloat(m[1]) : 0;
+};
+
+window.sortStaysView = function(mode) {
+  _staysSortMode = mode || 'default';
+  document.querySelectorAll('.stay-grid').forEach(grid => {
+    const cards = [...grid.querySelectorAll('.stay-item')];
+    cards.forEach((c, i) => { if (!c.dataset.origIdx) c.dataset.origIdx = String(i); });
+    cards.sort((a, b) => {
+      if (_staysSortMode === 'price-asc') return window.parseStayMinPrice(a) - window.parseStayMinPrice(b);
+      if (_staysSortMode === 'price-desc') return window.parseStayMinPrice(b) - window.parseStayMinPrice(a);
+      if (_staysSortMode === 'rating-desc') return window.parseStayGoogleRating(b) - window.parseStayGoogleRating(a);
+      return parseInt(a.dataset.origIdx, 10) - parseInt(b.dataset.origIdx, 10);
+    });
+    cards.forEach(c => grid.appendChild(c));
+  });
+  window.renderStayCompareTables();
+};
+
+window.setStaysViewMode = function(mode) {
+  const tab = document.getElementById('tab-stays');
+  if (tab) tab.classList.toggle('compact-table-mode', mode === 'compact');
+  document.querySelectorAll('.stays-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+};
+
+window.renderStayCompareTables = function() {
+  const picks = loadStayPicks();
+  document.querySelectorAll('.stay-compare-wrap').forEach(wrap => {
+    const stopId = wrap.dataset.compareStop;
+    const cards = [...document.querySelectorAll(`.stay-item[data-stop="${stopId}"]`)];
+    if (!cards.length) return;
+    const rows = cards.map((card, idx) => {
+      const sid = card.dataset.stayId;
+      const isPicked = (picks[stopId] === sid);
+      const layout = card.dataset.layout;
+      const layoutTag = layout === '2ldk'
+        ? '<span class="cmp-tag cmp-tag-2ldk">🏡 1廳2–3房</span>'
+        : (layout === '1room' ? '<span class="cmp-tag cmp-tag-1room">通舖</span>' : '<span class="cmp-tag cmp-tag-2rooms">🛏️ 2間房</span>');
+      const name = card.querySelector('.stay-name')?.textContent || sid;
+      const shortName = name.split('（')[0];
+      const price = (card.querySelector('.stay-price')?.textContent || '依實價').replace(/（.*?）/g, '').replace('預估 ', '').replace('推估 ', '').replace('實時 ', '');
+      const rawScores = card.querySelector('.stay-rating-scores')?.textContent || '';
+      const shortScore = rawScores.split('·').slice(0, 2).join('·').trim();
+      const geo = STAYS_GEO_DATA.stays[sid] || {};
+      const drive = geo.drive || (card.querySelector('.stay-drive-note')?.textContent || '').replace('🚗 ', '');
+      const hl = geo.highlight || '';
+      const photos = (STAYS_GALLERY_DATA[sid] || []).filter(Boolean);
+      const thumbHtml = photos.length
+        ? `<div class="cmp-thumb-wrap" onclick="openStayLightbox('${sid}', 0)" title="點擊放大瀏覽全部 ${photos.length} 張照片"><img src="${photos[0]}" alt="${shortName}" loading="lazy" referrerpolicy="no-referrer"><span class="cmp-thumb-cnt">${photos.length}張</span></div>`
+        : '';
+      return `<tr class="${isPicked ? 'cmp-picked' : ''}">
+        <td><div class="cmp-stay-cell">${thumbHtml}<span class="cmp-name-link" onclick="scrollToStayCard('${sid}')">${isPicked ? '👑 ' : (idx+1)+'. '}${shortName}</span></div></td>
+        <td>${layoutTag}</td>
+        <td style="font-size:11.5px;color:#334155;">${shortScore}</td>
+        <td style="font-weight:700;white-space:nowrap;">${price}</td>
+        <td style="white-space:nowrap;">${drive}</td>
+        <td style="font-size:11.5px;color:#475569;">${hl}</td>
+        <td><div class="cmp-act-group">
+          <button type="button" class="cmp-btn" onclick="focusStayOnMap('${stopId}', '${sid}')" title="在地圖定位">📍地圖</button>
+          <button type="button" class="cmp-btn ${isPicked ? 'cmp-btn-picked' : ''}" onclick="toggleStayPick('${sid}', '${stopId}')">${isPicked ? '★已選' : '☆選這間'}</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+    wrap.innerHTML = `<table class="stay-compare-tbl">
+      <thead><tr><th>本站 5 家快速比較（點縮圖看相簿）</th><th>格局</th><th>評分</th><th>預估總價</th><th>距核心景點</th><th>餐食／停車亮點</th><th>操作</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof window.renderStayCompareTables === 'function') window.renderStayCompareTables();
+  const stTab = document.getElementById('tab-stays');
+  if (stTab && stTab.classList.contains('active')) {
+    window.ensureStaysMapReady();
+  }
+});
+</script>
+
+
+<script>
+const TODDLER_SPOTS_DATA = [{"id": "spot-d2-ecopark", "day": "D2｜6/21（一）", "mode": "replace", "modeLabel": "🔄 強烈建議取代", "name": "北海道立十勝生態公園（十勝エコロジーパーク）", "sub": "十勝川溫泉旁・距第一飯店僅 3–5 分鐘", "action": "建議取代「幸福車站」或縮短「真鍋庭園」：幸福車站對 2 歲偏靜態拍照，這裡有全日本數一數二的巨型白色山丘彈跳床（軟綿綿巨蛋）、淺水戲水區與免費室內原木兒童遊戲區，放電指數破表！", "toddler": "★★★★★｜免費入園・超大平面停車・室內原木遊戲區可當雨備", "info": "09:00–17:00｜門票免費｜距十勝川溫泉 3–5 分鐘", "tags": ["indoor", "play"], "tagLabels": ["室內原木遊戲區", "免費大草皮", "彈跳巨蛋", "推車友善"], "query": "十勝エコロジーパーク 北海道"}, {"id": "spot-d2-hanack", "day": "D2｜6/21（一）", "mode": "add", "modeLabel": "➕ 順路新增", "name": "十勝之丘公園（花鐘 Hanack＋免費足湯）", "sub": "十勝川溫泉區旁・傍晚散步 30 分鐘剛剛好", "action": "可順路加在 D2 下午入住十勝川溫泉前：直徑 18 公尺大花鐘會讓 2 歲小孩看呆，還有木製攀爬遊具與源泉直送免費 Moor 溫泉足湯，大人泡腳、小孩跑草皮。", "toddler": "★★★★☆｜全年齡免費・足湯開放至 17:00", "info": "公園全天開放（足湯 09:00–17:00）｜門票免費｜距溫泉飯店 3 分鐘", "tags": ["play"], "tagLabels": ["免費足湯", "巨型花鐘", "草皮跑跳"], "query": "十勝が丘公園 ハナック"}, {"id": "spot-d2-obihiro-zoo", "day": "D2｜6/21（一）", "mode": "add", "modeLabel": "➕ 動物控替代／新增", "name": "帶廣動物園＋綠之丘公園 Green Park", "sub": "帶廣市區平緩動物園・結合 400m 長椅與幼兒淺水道", "action": "若怕 D9 旭山動物園山坡太陡，D2 中午在帶廣吃完午餐可改去這裡！園區完全平緩好推車，有大象、北極熊與復古小摩天輪，隔壁 Green Park 還有幼兒淺水道與洞穴隧道。", "toddler": "★★★★★｜平緩推車神友善・門票超便宜", "info": "09:00–16:30｜大人 ¥420・國中以下免費｜距帶廣站 10 分鐘", "tags": ["animal", "play"], "tagLabels": ["動物互動", "平緩推車友善", "復古遊樂園", "幼兒免費"], "query": "おびひろ動物園 北海道"}, {"id": "spot-d2-tokachi-forest", "day": "D2｜6/21（一）", "mode": "add", "modeLabel": "➕ 順路新增", "name": "十勝千年之森（山羊牧場）", "sub": "星野 TOMAMU → 帶廣高速途中順路", "action": "若 D2 早上星野農場玩完還有餘裕，開車往帶廣順路可停 1 小時：農之庭有山羊牧場可近距離看山羊，配日高山脈超大草坡與花園咖啡廳。", "toddler": "★★★★☆｜未就學兒童免費・開闊草坡", "info": "09:30–17:00｜大人 ¥1,200・學齡前免費｜距帶廣約 45 分鐘", "tags": ["animal"], "tagLabels": ["山羊牧場", "大草坡", "幼兒免費"], "query": "十勝千年の森 北海道"}, {"id": "spot-d3-onnenai", "day": "D3｜6/22（二）", "mode": "replace", "modeLabel": "🔄 推車友善取代", "name": "釧路濕原・溫根內木道＆遊客中心", "sub": "親子前輩公認「最平坦好推車」的濕原入口", "action": "建議取代「細岡展望台」：細岡展望台主要是居高看遠景，溫根內木道全程平坦無階梯、可直接推嬰兒車走進濕原看花鳥，旁邊遊客中心有冷氣與換尿布空間（提醒：夏天需備防蚊液）。", "toddler": "★★★★☆｜無障礙木道・遊客中心可吹冷氣換尿布", "info": "遊客中心 09:00–17:00（週二公休請留意，戶外木道仍開放）｜免費", "tags": ["play"], "tagLabels": ["推車無障礙", "免費木道", "親子濕原首選"], "query": "温根内ビジターセンター 釧路湿原"}, {"id": "spot-d3-crane", "day": "D3｜6/22（二）", "mode": "add", "modeLabel": "➕ 順路新增（0 繞路）", "name": "阿寒國際丹頂鶴中心 GRUS", "sub": "釧路 → 阿寒湖國道 240 號必經順路點", "action": "直接加在 D3 下午往阿寒湖途中（停留 30–40 分鐘）：夏季也有常駐丹頂鶴可近距離觀察，2 歲小孩看到跟人一樣高的大鳥會超驚奇！室內展館有冷氣與哺乳室。", "toddler": "★★★★☆｜0 繞路順停・室內冷氣＋近距離看大鳥", "info": "09:00–17:00｜大人 ¥480・學齡前免費｜距阿寒湖約 45 分鐘", "tags": ["animal", "indoor"], "tagLabels": ["近看丹頂鶴", "0繞路", "室內冷氣"], "query": "阿寒国際ツルセンター グルス"}, {"id": "spot-d4-wakoto", "day": "D4｜6/23（三）", "mode": "replace", "modeLabel": "🔄 節奏優化取代", "name": "屈斜路湖・和琴半島湖畔＋天鵝船／砂湯挖沙", "sub": "道東三湖中「對 2 歲最有趣」的互動湖區", "action": "建議取代「遠內多湖 (Onneto)」：遠內多湖來回繞山路且偏靜態拍照；把 1.5 小時省下來給屈斜路湖砂湯（自備小鏟子挖沙冒溫泉！）＋和琴半島平緩湖岸跑跳與搭天鵝船，2 歲玩到不想走。", "toddler": "★★★★★｜挖沙玩水＋搭船・完全不無聊", "info": "砂湯／和琴半島免費（天鵝船另計）｜距弟子屈住宿約 15–24 分鐘", "tags": ["play"], "tagLabels": ["挖沙泡足湯", "天鵝船", "減少山路拉車"], "query": "屈斜路湖 砂湯 和琴半島"}, {"id": "spot-d6-shiretoko-center", "day": "D6｜6/25（五）", "mode": "replace", "modeLabel": "🔄 強烈建議取代", "name": "知床自然中心室內影院＋宇登呂世界遺產中心", "sub": "取代無法推車的「乙女之淚」泥土碎石步道", "action": "強烈建議取代「乙女之淚步道」：親子實測乙女之淚為碎石土路來回 40 分且無法推車，2 歲易討抱！改在知床自然中心吹冷氣看巨幕短片，加上宇登呂世界遺產中心摸真實棕熊皮毛模型，再接推車無障礙的「知床五湖高架木道」＋「極光號大船」最輕鬆。", "toddler": "★★★★★｜全室內冷氣・免費摸動物模型・推車零壓力", "info": "08:00–17:30｜世界遺產中心免費・自然中心大銀幕另計", "tags": ["indoor", "animal"], "tagLabels": ["室內避暑雨備", "動物模型互動", "推車友善"], "query": "知床世界遺産センター ウトロ"}, {"id": "spot-d7-chipmunk", "day": "D7｜6/26（六）", "mode": "replace", "modeLabel": "🔥 最強 2 歲取代首選", "name": "鄂霍次克花栗鼠公園（オホーツクシマリス公園）", "sub": "網走湖畔親子人間天堂・6 月中旬起小花栗鼠寶寶登場！", "action": "強烈建議取代「網走監獄」！多位家長實測提醒網走監獄內蠟像人偶太逼真，極易嚇哭 2 歲幼童；花栗鼠公園週二三休，D7 是週六完美營業！滿園超萌小花栗鼠會跳到手掌吃葵花籽，離網走湖飯店僅 5–10 分鐘。", "toddler": "★★★★★｜6月剛好遇小松鼠寶寶・免費停車・大人小孩都融化", "info": "10:00–16:00（週二三休，D7 週六✅開園）｜大人 ¥800（含幼兒規定依現場）", "tags": ["animal"], "tagLabels": ["親手餵花栗鼠", "D7週六有開", "取代網走監獄"], "query": "オホーツクシマリス公園 網走"}, {"id": "spot-d8-aquarium", "day": "D8｜6/27（日）", "mode": "add", "modeLabel": "🔥 0 繞路必加神點", "name": "北之大地水族館（山之水族館）＋果夢林木育遊戲館", "sub": "就在 D8 行程「溫根湯溫泉道之驛」同一園區內！", "action": "直接加在 D8 中途休息站（走路 1 分鐘、0 繞路）：水族館有夢幻「瀑布底下看魚游」水槽與巨型幻之魚；旁邊「果夢林之館」有木頭球池與原木滑梯，讓悠悠在網走→層雲峽長途拉車中段徹底放電！", "toddler": "★★★★★｜0 繞路・室內吹冷氣・水族館＋木球池雙享受", "info": "08:30–17:00（D8 週日✅開館）｜水族館大人 ¥670・幼兒免費", "tags": ["animal", "indoor"], "tagLabels": ["瀑布水槽", "原木球池", "0繞路中繼站", "雨天備案"], "query": "北の大地の水族館 山の水族館 温根湯"}, {"id": "spot-d9-chiyoda", "day": "D9｜6/28（一）", "mode": "add", "modeLabel": "➕ 順路新增／取代青池", "name": "美瑛 Farms 千代田互動牧場＆農場餐廳", "sub": "免費入園餵小動物＋超美味美瑛和牛漢堡排", "action": "可加在 D9 下午美瑛段（若覺白金青池停車漲至 ¥1,000 且 2 歲對看水無感，可直接取代或串聯）：免費入場餵羊、小馬與小牛（飼料 ¥100–200），餐廳有兒童拼盤與濃郁澤西牛奶霜淇淋。", "toddler": "★★★★★｜全年無休・免費入園停車・餵動物＋晚餐一站搞定", "info": "09:00–17:00（D9 週一✅營業）｜免費入園（餵食 ¥100–200）", "tags": ["animal"], "tagLabels": ["餵小動物", "免費入園", "美瑛和牛餐廳"], "query": "ファームズ千代田 ふれあい牧場 美瑛"}, {"id": "spot-d9-kamui-warn", "day": "D9｜6/28（一）", "mode": "warn", "modeLabel": "⚠️ 避雷提醒（週一休館）", "name": "旭川神威之森公園（わくわくエッグ 免費室內館）", "sub": "超人氣木珠沙池室內館 — 但 D9 週一公休！", "action": "網路超高人氣免費室內遊戲場，但特別幫你查過公休日：每週一休館（D9 6/28 剛好是週一！）。戶外滾輪溜滑梯雖開放，但室內吹冷氣館不會開，若想排進來只能調整到 D10 週二繞回去，建議 D9 專心玩旭山動物園（從東門進場由上往下走最省力）＋千代田牧場即可。", "toddler": "⚠️ 週一休館避雷｜D9 6/28 室內館不開放", "info": "09:00–17:00（逢週一休館）｜免費入場", "tags": ["indoor"], "tagLabels": ["週一休館提醒", "避雷情報"], "query": "カムイの杜公園 わくわくエッグ 旭川"}, {"id": "spot-d10-anpanman", "day": "D10｜6/29（二）", "mode": "add", "modeLabel": "🔥 2 歲男寶神級新增", "name": "富良野果醬園＋麵包超人專賣店", "sub": "全日本唯二獨立專賣店・1F 室內遊戲區＋門口戲水池", "action": "強烈建議加在 D10 早上（從 Fenix Furano 開車約 25 分鐘）：1F 有滿滿麵包超人玩具試玩區、門口有小噴水戲水區、2F 有繪本展示，對剛滿 2 歲的悠悠簡直是終極天堂！（注意：小心爸媽荷包失守）", "toddler": "★★★★★｜免費入園停車・室內玩具試玩＋戲水", "info": "09:00–17:30（D10 週二✅營業）｜免費入園", "tags": ["indoor", "play"], "tagLabels": ["麵包超人", "室內玩具區", "免費入園"], "query": "アンパンマンショップ ふらの店 富良野ジャム園"}, {"id": "spot-d10-tractor", "day": "D10｜6/29（二）", "mode": "add", "modeLabel": "➕ 必加體驗升級", "name": "四季彩之丘「Norokko 號」拖拉機遊園車＋羊駝牧場", "sub": "2 歲車迷必搭！免曬太陽走 15 公頃花海", "action": "就在原行程 D10 的四季彩之丘內：千萬別推車硬走大斜坡，直接搭農耕車改裝的拖拉機巴士繞花田 15 分鐘（學齡前免費！），再去旁邊餵草泥馬（提醒：園內乘車與餵食僅收現金日圓）。", "toddler": "★★★★★｜學齡前免費搭車・省腿力又超興奮", "info": "08:40–17:00｜拖拉機大人 ¥500・學齡前免費（只收現金）", "tags": ["animal", "play"], "tagLabels": ["農耕小火車", "餵羊駝", "學齡前免費"], "query": "四季彩の丘 美瑛"}, {"id": "spot-d11-aoao", "day": "D11｜6/30（三）", "mode": "add", "modeLabel": "➕ 札幌必加／雨備首選", "name": "AOAO SAPPORO（大通 moyuk 都市水族館）", "sub": "開到晚上 22:00・近距離看北跳岩企鵝＋哺乳室完善", "action": "加在 D11 下午逛街累了、下雨天，或晚餐後散步！在大通站走路 3 分鐘（狸小路旁），全室內冷氣推車超順，近距離看企鵝跳水＋夢幻水草缸，2 歲小孩百看不膩。（補充：D11 6/30 是 6 月第 5 個週三，圓山動物園也✅有開園！）", "toddler": "★★★★★｜開到 22:00・全室內推車友善・哺乳室齊全", "info": "10:00–22:00（最終入館 21:00）｜大人 ¥2,000–2,200・3 歲以下免費", "tags": ["animal", "indoor"], "tagLabels": ["企鵝互動", "全室內雨備", "3歲以下免費", "開到22點"], "query": "AOAO SAPPORO moyuk"}, {"id": "spot-d12-cts", "day": "D12｜7/01（四）", "mode": "add", "modeLabel": "➕ 登機前完美放電", "name": "新千歲機場 3F 哆啦A夢免費遊戲區＋Royce' 巧克力世界＋4F 看飛機", "sub": "11:15 還車後 → 15:05 起飛前・機場內 0 繞路收尾", "action": "直接加在 D12 還車後與登機前：國內線 3F 聯絡通道有免費幼兒遊戲區、哆啦A夢打卡牆、Royce' 現場看機器做巧克力，4F 展望台還能近距離看飛機起降！讓悠悠徹底放完電，上 CI131 直接秒睡回台灣。", "toddler": "★★★★★｜全室內吹冷氣・免費放電・上機秒睡神器", "info": "10:00–18:00｜免費參觀與遊戲區（付費樂園另計）", "tags": ["indoor", "play"], "tagLabels": ["免費遊戲區", "看飛機起降", "登機前放電"], "query": "新千歳空港 ドラえもん わくわくスカイパーク"}];
+const SPOTS_SAVE_KEY = 'hokkaido_2027_12d_saved_spots_v1';
+let _spotsFilter = 'all';
+
+function loadSavedSpots() {
+  try { return JSON.parse(localStorage.getItem(SPOTS_SAVE_KEY) || '[]'); } catch (e) { return []; }
+}
+function saveSpotsList(arr) {
+  try { localStorage.setItem(SPOTS_SAVE_KEY, JSON.stringify(arr)); } catch (e) {}
+}
+
+window.toggleSpotSave = function(id) {
+  const saved = loadSavedSpots();
+  const i = saved.indexOf(id);
+  if (i >= 0) saved.splice(i, 1);
+  else saved.push(id);
+  saveSpotsList(saved);
+  window.renderToddlerSpots();
+};
+
+window.filterToddlerSpots = function(f) {
+  _spotsFilter = f;
+  document.querySelectorAll('#spotsFilterBar .spot-chip').forEach(b => {
+    b.classList.toggle('active', b.dataset.sfilter === f);
+  });
+  window.renderToddlerSpots();
+};
+
+window.renderToddlerSpots = function() {
+  const grid = document.getElementById('toddlerSpotsGrid');
+  if (!grid) return;
+  const saved = loadSavedSpots();
+  const cntEl = document.getElementById('spotsSavedCount');
+  if (cntEl) cntEl.textContent = String(saved.length);
+
+  grid.innerHTML = TODDLER_SPOTS_DATA.map(sp => {
+    const isSaved = saved.includes(sp.id);
+    let visible = true;
+    if (_spotsFilter === 'replace') visible = (sp.mode === 'replace');
+    else if (_spotsFilter === 'add') visible = (sp.mode === 'add');
+    else if (_spotsFilter === 'animal') visible = sp.tags.includes('animal');
+    else if (_spotsFilter === 'indoor') visible = sp.tags.includes('indoor');
+    else if (_spotsFilter === 'saved') visible = isSaved;
+
+    const modeCls = sp.mode === 'replace' ? 'spot-badge-replace' : (sp.mode === 'warn' ? 'spot-badge-warn' : 'spot-badge-add');
+    const miniTags = sp.tagLabels.map(t => `<span class="spot-mini-tag">#${t}</span>`).join('');
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sp.query)}`;
+
+    return `<article class="spot-card${isSaved ? ' saved' : ''}${visible ? '' : ' hidden'}" data-mode="${sp.mode}">
+      <div>
+        <div class="spot-top-badges">
+          <span class="spot-badge spot-badge-day">${sp.day}</span>
+          <span class="spot-badge ${modeCls}">${sp.modeLabel}</span>
+        </div>
+        <h3 class="spot-title">${sp.name}</h3>
+        <div class="spot-sub">${sp.sub}</div>
+      </div>
+      <div class="spot-action-box">${sp.action}</div>
+      <div class="spot-meta-list">
+        <div>👶 <strong>2歲友善度：</strong>${sp.toddler}</div>
+        <div>🕒 <strong>營業／門票：</strong>${sp.info}</div>
+      </div>
+      <div class="spot-tags">${miniTags}</div>
+      <div class="spot-footer">
+        <button type="button" class="spot-save-btn" onclick="toggleSpotSave('${sp.id}')">${isSaved ? '★ 已收藏進口袋名單' : '☆ 收藏進口袋名單'}</button>
+        <a class="spot-map-link" href="${mapUrl}" target="_blank" rel="noopener">🧭 Google Maps →</a>
+      </div>
+    </article>`;
+  }).join('');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof window.renderToddlerSpots === 'function') window.renderToddlerSpots();
+});
+</script>
+
 </body>
 </html>
